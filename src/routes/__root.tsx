@@ -23,6 +23,13 @@ export const Route = createRootRoute({
 				rel: "icon",
 				href: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E",
 			},
+			...["press-start-2p", "atkinson-hyperlegible-next"].map((font) => ({
+				rel: "preload",
+				as: "font",
+				type: "font/woff2",
+				href: `/assets/fonts/${font}.woff2`,
+				crossOrigin: "anonymous" as const,
+			})),
 			{
 				rel: "stylesheet",
 				href: appCss,

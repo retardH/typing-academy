@@ -1,0 +1,11 @@
+import type { ComponentProps } from "react";
+import { cn } from "#/lib/utils";
+
+export function Panel({ className, ...props }: ComponentProps<"section">) {
+	return (
+		<section
+			className={cn("pixel-box m-1 bg-paper p-6", className)}
+			{...props}
+		/>
+	);
+}
