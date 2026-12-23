@@ -12,10 +12,12 @@ function setup() {
 	session.start();
 	const onCapsLock = vi.fn();
 	const onOtherLayout = vi.fn();
+	const onBackspace = vi.fn();
 	const disconnect = connectKeyboard(session, {
 		win: win as unknown as Window,
 		onCapsLock,
 		onOtherLayout,
+		onBackspace,
 	});
 
 	/** Returns true when the page's default action was prevented. */
@@ -29,7 +31,16 @@ function setup() {
 		return event.defaultPrevented;
 	}
 
-	return { doc, win, session, press, disconnect, onCapsLock, onOtherLayout };
+	return {
+		doc,
+		win,
+		session,
+		press,
+		disconnect,
+		onBackspace,
+		onCapsLock,
+		onOtherLayout,
+	};
 }
 
 test("sends typed characters and stops the page reacting to them", () => {
@@ -67,11 +78,13 @@ test("Escape pauses, and keys are then left alone", () => {
 	expect(press(" ")).toBe(false);
 });
 
-test("Backspace releases the current word", () => {
-	const { session, press } = setup();
+test("Backspace is reported, and is not a mistake", () => {
+	const { session, press, onBackspace } = setup();
 	press("f");
 	press("Backspace");
-	expect(session.getState().lockedId).toBeNull();
+	expect(onBackspace).toHaveBeenCalledTimes(1);
+	expect(session.getState()).toMatchObject({ correct: 1, mistakes: 0 });
+	expect(session.getState().targets[0].typed).toBe(1);
 });
 
 test("losing focus pauses", () => {

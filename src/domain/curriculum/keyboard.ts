@@ -1,0 +1,29 @@
+/** The keys lessons teach, by row, on a US QWERTY keyboard. */
+export const KEY_ROWS = ["qwertyuiop", "asdfghjkl;", "zxcvbnm,./"];
+
+export type Finger = {
+	hand: "left" | "right" | "either";
+	name: "little" | "ring" | "middle" | "pointing" | "thumb";
+};
+
+const FINGER_KEYS: [Finger["hand"], Finger["name"], string][] = [
+	["left", "little", "qaz"],
+	["left", "ring", "wsx"],
+	["left", "middle", "edc"],
+	["left", "pointing", "rfvtgb"],
+	["right", "pointing", "yhnujm"],
+	["right", "middle", "ik,"],
+	["right", "ring", "ol."],
+	["right", "little", "p;/"],
+	["either", "thumb", " "],
+];
+
+export function fingerFor(char: string): Finger | null {
+	const key = char.toLowerCase();
+	const found = FINGER_KEYS.find(([, , keys]) => keys.includes(key));
+	return found ? { hand: found[0], name: found[1] } : null;
+}
+
+export function describeFinger({ hand, name }: Finger) {
+	return hand === "either" ? name : `${hand} ${name} finger`;
+}

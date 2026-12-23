@@ -3,6 +3,8 @@ import type { TypingSession } from "#/domain/typing/session";
 type Options = {
 	/** Called when Caps Lock is seen to change, starting from off. */
 	onCapsLock?: (on: boolean) => void;
+	/** Lessons ignore Backspace. Games pass this to let go of a word. */
+	onBackspace?: () => void;
 	/** Called once if a letter is not where US QWERTY puts it. */
 	onOtherLayout?: () => void;
 	win?: Window;
@@ -27,7 +29,7 @@ function isOtherLayout({ code, key }: KeyboardEvent) {
  */
 export function connectKeyboard(
 	session: TypingSession,
-	{ onCapsLock, onOtherLayout, win = window }: Options = {},
+	{ onBackspace, onCapsLock, onOtherLayout, win = window }: Options = {},
 ) {
 	let capsLock = false;
 	let layoutReported = false;
@@ -55,7 +57,7 @@ export function connectKeyboard(
 		if (event.key === "Escape") {
 			session.pause(event.timeStamp);
 		} else if (event.key === "Backspace") {
-			session.release();
+			onBackspace?.();
 		} else {
 			if (!layoutReported && isOtherLayout(event)) {
 				layoutReported = true;

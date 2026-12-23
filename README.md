@@ -1,8 +1,8 @@
 # Retro Typing Academy
 
-A free, ad-free, pixel-art typing course for beginners. Working title.
+A free, ad-free, retro-styled typing course for beginners. Working title.
 
-**Status:** the typing engine, statistics and keyboard input are built and tested. The look and feel is in place: run `pnpm dev` and open `/styles` to see every component. No lessons or games exist yet.
+**Status:** lesson 1 works from start to finish, with players and saved stars. The look and feel is in place: run `pnpm dev` and open `/styles` to see every component. The other lessons and the games are not built yet.
 
 ## Commands
 

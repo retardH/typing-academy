@@ -4,8 +4,8 @@
 @import 'tw-animate-css';
 
 @font-face {
-  font-family: 'Press Start 2P';
-  src: url('/assets/fonts/press-start-2p.woff2') format('woff2');
+  font-family: 'Righteous';
+  src: url('/assets/fonts/righteous.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -17,64 +17,109 @@
   font-display: swap;
 }
 
-/* The palette. styles.test.ts checks the contrast of the pairs we use. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('/assets/fonts/atkinson-hyperlegible-mono.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* The palette. styles.test.ts checks the contrast of the pairs we use.
+   A "-deep" colour is the lower edge of a raised part. */
 :root {
   color-scheme: light;
 
-  --ink: #1f1a3d;
-  --ink-soft: #4f4a70;
-  --paper: #ffffff;
-  --mist: #e6f4fb;
-  --sky: #9adcf7;
-  --sun: #ffc933;
-  --sun-deep: #d99a00;
-  --coral: #ff7a66;
-  --coral-deep: #b5311d;
-  --leaf: #58c46a;
-  --leaf-deep: #1f6b35;
-  --grape: #6243cf;
-  --grape-deep: #43299e;
+  --focus: var(--cap);
+
+  --teal: #1a7b86;
+  --teal-deep: #115560;
+  --ink: #2a2433;
+  --ink-soft: #5a5163;
+
+  /* Plastic */
+  --case: #ede4d0;
+  --case-deep: #c4b693;
+  --cap: #fbf7ec;
+  --cap-deep: #cabd9f;
+  --blank: #ddd2ba;
+  --blank-deep: #bbae8f;
+
+  /* The computer's screen */
+  --screen: #13261f;
+  --glow: #dcf9d6;
+  --glow-dim: #86bf94;
+
+  /* Mistakes only, so red always means the same thing */
+  --red: #f5705f;
+  --red-deep: #bd3f2e;
+  --red-light: #ffb8ad;
+
+  /* One colour for each finger, and the stripes */
+  --orange: #f58b3d;
+  --orange-deep: #b9570f;
+  --yellow: #fbcb45;
+  --yellow-deep: #c79212;
+  --green: #78c96f;
+  --green-deep: #438c42;
+  --blue: #62b6e6;
+  --blue-deep: #2c7dae;
+  --violet: #b9a0ea;
+  --violet-deep: #7d61b6;
 
   /* Names that shadcn components expect. */
-  --background: var(--sky);
-  --foreground: var(--ink);
-  --card: var(--paper);
+  --background: var(--teal);
+  --foreground: var(--cap);
+  --card: var(--case);
   --card-foreground: var(--ink);
-  --popover: var(--paper);
+  --popover: var(--case);
   --popover-foreground: var(--ink);
-  --primary: var(--grape);
-  --primary-foreground: var(--paper);
-  --secondary: var(--sun);
+  --primary: var(--yellow);
+  --primary-foreground: var(--ink);
+  --secondary: var(--cap);
   --secondary-foreground: var(--ink);
-  --muted: var(--mist);
+  --muted: var(--blank);
   --muted-foreground: var(--ink-soft);
-  --accent: var(--mist);
+  --accent: var(--blank);
   --accent-foreground: var(--ink);
-  --destructive: var(--coral-deep);
-  --destructive-foreground: var(--paper);
+  --destructive: var(--red-deep);
+  --destructive-foreground: var(--cap);
   --border: var(--ink);
   --input: var(--ink);
   --ring: var(--ink);
-  --radius: 0;
+  --radius: 1rem;
 }
 
 @theme inline {
   --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: 'Press Start 2P', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Righteous', ui-rounded, system-ui, sans-serif;
+  --font-screen: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
 
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-paper: var(--paper);
-  --color-mist: var(--mist);
-  --color-sky: var(--sky);
-  --color-sun: var(--sun);
-  --color-sun-deep: var(--sun-deep);
-  --color-coral: var(--coral);
-  --color-coral-deep: var(--coral-deep);
-  --color-leaf: var(--leaf);
-  --color-leaf-deep: var(--leaf-deep);
-  --color-grape: var(--grape);
-  --color-grape-deep: var(--grape-deep);
+  --color-case: var(--case);
+  --color-case-deep: var(--case-deep);
+  --color-cap: var(--cap);
+  --color-cap-deep: var(--cap-deep);
+  --color-blank: var(--blank);
+  --color-blank-deep: var(--blank-deep);
+  --color-screen: var(--screen);
+  --color-glow: var(--glow);
+  --color-glow-dim: var(--glow-dim);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-light: var(--red-light);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-yellow: var(--yellow);
+  --color-yellow-deep: var(--yellow-deep);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-violet: var(--violet);
+  --color-violet-deep: var(--violet-deep);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -98,11 +143,19 @@
 
   /* Moves `left`, not `transform`, so it also works on inline text. The
      element must be position: relative. */
-  --animate-nudge: nudge 240ms steps(4);
+  --animate-nudge: nudge 220ms ease-in-out;
+
+  /* The same movement for SVG, which has no `left`. */
+  --animate-shake: shake 220ms ease-in-out;
+
+  @keyframes shake {
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
 
   @keyframes nudge {
-    25% { left: -4px; }
-    75% { left: 4px; }
+    25% { left: -5px; }
+    75% { left: 5px; }
   }
 }
 
@@ -124,37 +177,29 @@
     text-wrap: balance;
   }
 
+  /* One soft ring. Light on the teal page, teal on plastic. */
   :focus-visible {
-    outline: 4px solid var(--ink);
-    outline-offset: 8px;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 }
 
-/* Drawn on an 8px grid: sizes in multiples of 0.5rem stay crispest.
-   Repeats from-font because the inherited value is the body font's ratio. */
-@utility font-pixel {
-  font-family: var(--font-pixel);
+/* These repeat from-font because the inherited value is the body font's. */
+@utility font-display {
+  font-family: var(--font-display);
   font-size-adjust: from-font;
   font-synthesis: none;
 }
 
-/* A 4px outline with the corner pixels missing. It draws outside the box, so
-   leave a gap around it. Forced colours drop shadows but show the outline. */
-@utility pixel-box {
-  --pixel-inset: 0 0 transparent;
-  box-shadow:
-    0 -4px 0 0 var(--ink),
-    0 4px 0 0 var(--ink),
-    -4px 0 0 0 var(--ink),
-    4px 0 0 0 var(--ink),
-    inset var(--pixel-inset);
-
-  @media (forced-colors: active) {
-    outline: 2px solid;
-  }
+@utility font-screen {
+  font-family: var(--font-screen);
+  font-size-adjust: from-font;
 }
 
-/* A darker bottom edge, so a pixel-box looks raised. */
-@utility pixel-raised-* {
-  --pixel-inset: 0 -6px 0 0 --value(--color-*);
+/* A raised plastic part. The border is only seen in forced colours, which
+   drop shadows. */
+@utility plastic {
+  --focus: var(--teal);
+  border: 2px solid transparent;
+  background-clip: border-box;
 }

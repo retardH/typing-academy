@@ -8,20 +8,21 @@ type TypingLineProps = {
 	missed?: boolean;
 };
 
+/** Text to type, for use on a dark screen. */
 export function TypingLine({ text, typed, missed = false }: TypingLineProps) {
 	return (
-		<p className="whitespace-pre-wrap text-5xl leading-relaxed">
+		<p className="whitespace-pre-wrap font-screen text-5xl leading-normal">
 			{[...text].map((char, index) => (
 				<span
 					// biome-ignore lint/suspicious/noArrayIndexKey: position is identity here
 					key={index}
 					className={cn(
-						"relative border-transparent border-b-6 px-1",
-						index < typed && "text-leaf-deep",
-						index === typed && "border-ink bg-sun",
+						"relative rounded-md px-1",
+						index < typed && "text-glow-dim",
+						index === typed && "bg-glow text-screen",
 						index === typed &&
 							missed &&
-							"bg-coral outline-4 outline-ink -outline-offset-4 motion-safe:animate-nudge",
+							"bg-red underline decoration-4 underline-offset-8 motion-safe:animate-nudge",
 					)}
 				>
 					{char}

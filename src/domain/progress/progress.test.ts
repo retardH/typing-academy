@@ -1,0 +1,111 @@
+import { describe, expect, test } from "vitest";
+import { parseProgress } from "./parse";
+import {
+	activeProfile,
+	addProfile,
+	emptyProgress,
+	MAX_PROFILES,
+	recordLesson,
+	removeProfile,
+	renameProfile,
+	selectProfile,
+	starsFor,
+} from "./progress";
+
+const sam = addProfile(emptyProgress, { name: " Sam ", avatar: "cat" });
+const both = addProfile(sam, { name: "Ada", avatar: "owl" });
+
+const run = (correct: number, mistakes: number, activeMs = 60_000) => ({
+	correct,
+	mistakes,
+	activeMs,
+	completedTargets: 1,
+	keyAttempts: { f: [true] },
+});
+
+describe("profiles", () => {
+	test("adding trims the name and makes the profile active", () => {
+		expect(activeProfile(sam)?.name).toBe("Sam");
+		expect(activeProfile(both)?.name).toBe("Ada");
+	});
+
+	test("blank names and a fifth profile are refused", () => {
+		expect(addProfile(sam, { name: "  ", avatar: "cat" })).toBe(sam);
+		let full = emptyProgress;
+		for (let i = 0; i < MAX_PROFILES; i++)
+			full = addProfile(full, { name: "x", avatar: "cat" });
+		expect(addProfile(full, { name: "y", avatar: "cat" })).toBe(full);
+	});
+
+	test("rename, select and remove touch only one profile", () => {
+		expect(renameProfile(both, "1", "Max").profiles.map((p) => p.name)).toEqual(
+			["Max", "Ada"],
+		);
+		expect(selectProfile(both, "1").activeProfileId).toBe("1");
+		expect(selectProfile(both, "9")).toBe(both);
+		expect(removeProfile(both, "1").activeProfileId).toBe("2");
+		expect(removeProfile(both, "2").activeProfileId).toBeNull();
+	});
+});
+
+describe("lessons", () => {
+	test("stars come from accuracy", () => {
+		expect(starsFor(run(95, 5))).toBe(3);
+		expect(starsFor(run(94, 6))).toBe(2);
+		expect(starsFor(run(85, 15))).toBe(2);
+		expect(starsFor(run(84, 16))).toBe(1);
+	});
+
+	test("stars and bests never go down", () => {
+		const good = recordLesson(sam, "1", "1", run(100, 0));
+		const worse = recordLesson(good, "1", "1", run(50, 50));
+		const short = recordLesson(worse, "1", "1", run(5, 0, 1_000));
+		expect(short.profiles[0].lessons["1"]).toEqual({
+			stars: 3,
+			bestAccuracy: 1,
+			bestWpm: 20,
+		});
+		expect(short.profiles[0].keyAttempts.f).toHaveLength(3);
+	});
+});
+
+describe("parsing", () => {
+	const saved = recordLesson(both, "2", "1", run(90, 10));
+
+	test("a round trip keeps everything", () => {
+		expect(parseProgress(JSON.stringify(saved))).toEqual(saved);
+	});
+
+	test.each<[string, unknown]>([
+		["a newer version", { ...saved, version: 2 }],
+		["an unknown active profile", { ...saved, activeProfileId: "9" }],
+		[
+			"repeated ids",
+			{ ...saved, profiles: [sam.profiles[0], sam.profiles[0]] },
+		],
+		[
+			"a bad avatar",
+			{ ...sam, profiles: [{ ...sam.profiles[0], avatar: "x" }] },
+		],
+		[
+			"a bad score",
+			{
+				...sam,
+				profiles: [
+					{
+						...sam.profiles[0],
+						lessons: { 1: { stars: 9, bestAccuracy: 1, bestWpm: null } },
+					},
+				],
+			},
+		],
+		["a list", []],
+		["null", null],
+	])("refuses %s", (_name, data) => {
+		expect(parseProgress(JSON.stringify(data))).toBeNull();
+	});
+
+	test("refuses broken JSON", () => {
+		expect(parseProgress("{oops")).toBeNull();
+	});
+});

@@ -14,15 +14,15 @@ export type AssetEntry = {
 /** Every file in public/assets must be listed here; a test checks this. */
 export const assets: AssetEntry[] = [
 	{
-		name: "Press Start 2P",
-		author: "The Press Start 2P Project Authors (cody@zone38.net)",
-		sourceUrl: "https://fonts.google.com/specimen/Press+Start+2P",
+		name: "Righteous",
+		author: "Astigmatic",
+		sourceUrl: "https://fonts.google.com/specimen/Righteous",
 		license: "OFL-1.1",
 		licenseUrl: "https://openfontlicense.org",
 		checkedOn: "2026-12-23",
 		files: [
-			"public/assets/fonts/press-start-2p.woff2",
-			"public/assets/fonts/press-start-2p-OFL.txt",
+			"public/assets/fonts/righteous.woff2",
+			"public/assets/fonts/righteous-OFL.txt",
 		],
 		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
 	},
@@ -36,6 +36,19 @@ export const assets: AssetEntry[] = [
 		files: [
 			"public/assets/fonts/atkinson-hyperlegible-next.woff2",
 			"public/assets/fonts/atkinson-hyperlegible-next-OFL.txt",
+		],
+		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
+	},
+	{
+		name: "Atkinson Hyperlegible Mono",
+		author: "The Atkinson Hyperlegible Mono Project Authors",
+		sourceUrl: "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+		license: "OFL-1.1",
+		licenseUrl: "https://openfontlicense.org",
+		checkedOn: "2026-12-23",
+		files: [
+			"public/assets/fonts/atkinson-hyperlegible-mono.woff2",
+			"public/assets/fonts/atkinson-hyperlegible-mono-OFL.txt",
 		],
 		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
 	},

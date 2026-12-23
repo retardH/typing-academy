@@ -1,46 +1,28 @@
-import { PixelArt } from "#/components/pixel-art";
+const STAR =
+	"M20 3.5 25 14.2 36.7 15.7 28.1 23.8 30.3 35.4 20 29.7 9.7 35.4 11.9 23.8 3.3 15.7 15 14.2Z";
 
-const FILLED = [
-	"000010000",
-	"000111000",
-	"000111000",
-	"111111111",
-	"011111110",
-	"001111100",
-	"011111110",
-	"011101110",
-	"110000011",
-];
-const OUTLINE = [
-	"000010000",
-	"000101000",
-	"000101000",
-	"111000111",
-	"010000010",
-	"001000100",
-	"010010010",
-	"010101010",
-	"110000011",
-];
-
+/** Earned stars are filled; the rest are outlines in the text colour. */
 export function Stars({ earned }: { earned: 0 | 1 | 2 | 3 }) {
 	return (
 		<span
 			role="img"
 			aria-label={`${earned} of 3 stars`}
-			className="inline-flex gap-3"
+			className="inline-flex gap-1"
 		>
 			{[1, 2, 3].map((star) => (
-				<span key={star} className="relative">
-					{star <= earned && (
-						<span className="absolute text-sun">
-							<PixelArt rows={FILLED} pixel={5} />
-						</span>
-					)}
-					<span className="relative">
-						<PixelArt rows={OUTLINE} pixel={5} />
-					</span>
-				</span>
+				<svg
+					key={star}
+					aria-hidden="true"
+					viewBox="0 0 40 40"
+					className="size-11 stroke-current"
+					strokeWidth={3.5}
+					strokeLinejoin="round"
+				>
+					<path
+						d={STAR}
+						className={star <= earned ? "fill-yellow" : "fill-none"}
+					/>
+				</svg>
 			))}
 		</span>
 	);

@@ -47,3 +47,22 @@ export function weakKeys(history: KeyAttempts): string[] {
 		.sort((a, b) => b.missRate - a.missRate)
 		.map(({ key }) => key);
 }
+
+/** Adds up the parts of one activity. */
+export function combineResults(results: SessionResult[]): SessionResult {
+	const total: SessionResult = {
+		correct: 0,
+		mistakes: 0,
+		completedTargets: 0,
+		activeMs: 0,
+		keyAttempts: {},
+	};
+	for (const result of results) {
+		total.correct += result.correct;
+		total.mistakes += result.mistakes;
+		total.completedTargets += result.completedTargets;
+		total.activeMs += result.activeMs;
+		total.keyAttempts = mergeKeyAttempts(total.keyAttempts, result.keyAttempts);
+	}
+	return total;
+}

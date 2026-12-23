@@ -1,5 +1,11 @@
 import { expect, test } from "vitest";
-import { accuracy, mergeKeyAttempts, weakKeys, wordsPerMinute } from "./stats";
+import {
+	accuracy,
+	combineResults,
+	mergeKeyAttempts,
+	weakKeys,
+	wordsPerMinute,
+} from "./stats";
 
 const attempts = (hits: number, misses: number) => [
 	...Array<boolean>(hits).fill(true),
@@ -41,4 +47,22 @@ test("weak keys need enough attempts and come weakest first", () => {
 			d: attempts(0, 9),
 		}),
 	).toEqual(["b", "a"]);
+});
+
+test("combining results adds everything up", () => {
+	const part = {
+		correct: 4,
+		mistakes: 1,
+		completedTargets: 2,
+		activeMs: 6_000,
+		keyAttempts: { f: [true, false] },
+	};
+	expect(combineResults([part, part])).toEqual({
+		correct: 8,
+		mistakes: 2,
+		completedTargets: 4,
+		activeMs: 12_000,
+		keyAttempts: { f: [true, false, true, false] },
+	});
+	expect(combineResults([]).correct).toBe(0);
 });

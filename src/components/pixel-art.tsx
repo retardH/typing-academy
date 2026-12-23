@@ -1,11 +1,21 @@
-/** Draws a small picture from rows of 0s and 1s. */
-export function PixelArt({ rows, pixel }: { rows: string[]; pixel: number }) {
+/** Draws a small picture from rows of characters. Unlisted ones are clear. */
+export function PixelArt({
+	rows,
+	pixel,
+	colors = { "1": "fill-current" },
+}: {
+	rows: string[];
+	pixel: number;
+	/** The fill class for each character. */
+	colors?: Record<string, string>;
+}) {
 	const width = rows[0].length;
-	const path = rows
-		.flatMap((row, y) =>
-			[...row].map((cell, x) => (cell === "1" ? `M${x} ${y}h1v1h-1z` : "")),
-		)
-		.join("");
+	const pathFor = (color: string) =>
+		rows
+			.flatMap((row, y) =>
+				[...row].map((cell, x) => (cell === color ? `M${x} ${y}h1v1h-1z` : "")),
+			)
+			.join("");
 	return (
 		<svg
 			aria-hidden="true"
@@ -13,9 +23,10 @@ export function PixelArt({ rows, pixel }: { rows: string[]; pixel: number }) {
 			height={rows.length * pixel}
 			viewBox={`0 0 ${width} ${rows.length}`}
 			shapeRendering="crispEdges"
-			fill="currentColor"
 		>
-			<path d={path} />
+			{Object.entries(colors).map(([color, fill]) => (
+				<path key={color} d={pathFor(color)} className={fill} />
+			))}
 		</svg>
 	);
 }

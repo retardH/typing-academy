@@ -4,6 +4,7 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { lessons } from "./src/domain/curriculum/lessons.ts";
 
 export default defineConfig({
 	resolve: { tsconfigPaths: true },
@@ -12,6 +13,8 @@ export default defineConfig({
 		tailwindcss(),
 		// Every page is rendered to HTML at build time; there is no runtime server.
 		tanstackStart({
+			// Listed because no pre-rendered page links to them.
+			pages: lessons.map(({ id }) => ({ path: `/lessons/${id}` })),
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

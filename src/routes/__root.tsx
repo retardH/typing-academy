@@ -1,5 +1,10 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+	createRootRoute,
+	HeadContent,
+	Link,
+	Scripts,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import appCss from "../styles.css?url";
@@ -23,7 +28,11 @@ export const Route = createRootRoute({
 				rel: "icon",
 				href: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E",
 			},
-			...["press-start-2p", "atkinson-hyperlegible-next"].map((font) => ({
+			...[
+				"righteous",
+				"atkinson-hyperlegible-next",
+				"atkinson-hyperlegible-mono",
+			].map((font) => ({
 				rel: "preload",
 				as: "font",
 				type: "font/woff2",
@@ -37,6 +46,7 @@ export const Route = createRootRoute({
 		],
 	}),
 	shellComponent: RootDocument,
+	notFoundComponent: NotFound,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -61,5 +71,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<Scripts />
 			</body>
 		</html>
+	);
+}
+
+function NotFound() {
+	return (
+		<main className="p-10 text-center">
+			<h1 className="mb-6 font-display text-4xl">This page is not here</h1>
+			<Link to="/" className="text-xl underline">
+				Go home
+			</Link>
+		</main>
 	);
 }

@@ -1,68 +1,84 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Keycap } from "#/components/keycap";
-import { PixelArt } from "#/components/pixel-art";
-import { PixelHills } from "#/components/pixel-hills";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Computer } from "#/components/computer/computer";
+import { Keyboard } from "#/components/computer/keyboard";
+import { Stars } from "#/components/stars";
+import { Stripes } from "#/components/stripes";
+import { buttonVariants } from "#/components/ui/button";
+import { KEY_ROWS } from "#/domain/curriculum/keyboard";
+import { lessons } from "#/domain/curriculum/lessons";
+import { activeProfile } from "#/domain/progress/progress";
+import { AvatarPicture } from "#/features/players/avatar-picture";
+import { useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/")({ component: Home });
 
-const CLOUD = [
-	"0000011100000",
-	"0001111111000",
-	"0111111111110",
-	"1111111111111",
-	"0111111111110",
-];
+const ALL_KEYS = `${KEY_ROWS.join("")} `;
 
 function Home() {
-	const held = useHeldKeys();
+	const { loaded, progress } = useProgress();
+	const profile = activeProfile(progress);
+	const [lesson] = lessons;
+	const learned = lessons
+		.filter(({ id }) => profile?.lessons[id])
+		.map(({ keys }) => keys)
+		.join("");
 	return (
-		<main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-6 pt-10 pb-24 text-center">
-			<p className="font-pixel text-base">Retro Typing Academy</p>
-			<h1 className="mt-10 max-w-4xl font-pixel text-[clamp(1.5rem,0.5rem+2.8vw,3rem)] leading-tight">
-				Find the two keys with bumps
+		<main className="relative isolate grid min-h-dvh content-center gap-6 overflow-hidden px-6 py-8">
+			<Stripes className="absolute inset-x-0 top-1/2 -z-10 h-40" />
+			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
+				Retro Typing Academy
 			</h1>
-			<p className="mt-5 max-w-[45ch] text-xl">
-				Rest your pointing fingers on F and J. Press them and watch.
-			</p>
-			<div className="relative z-10 mt-auto flex gap-10 pt-12">
-				<Keycap label="F" size="giant" pressed={held.has("f")} />
-				<Keycap label="J" size="giant" pressed={held.has("j")} />
-			</div>
-			<span className="absolute top-[18%] left-[5%] text-paper">
-				<PixelArt rows={CLOUD} pixel={8} />
-			</span>
-			<span className="absolute top-[40%] right-[6%] text-paper">
-				<PixelArt rows={CLOUD} pixel={12} />
-			</span>
-			<PixelHills className="absolute inset-x-0 bottom-0 h-[32vh] w-full" />
+			<Computer
+				screen={
+					profile ? (
+						<div className="flex flex-wrap items-center justify-center gap-6 text-left">
+							<AvatarPicture avatar={profile.avatar} pixel={6} />
+							<div>
+								<p className="font-screen text-4xl">Hello, {profile.name}!</p>
+								<p className="mt-1 text-glow-dim text-lg">
+									{learned
+										? "Coloured keys are the ones you know."
+										: "Learn keys to colour in your keyboard."}
+								</p>
+							</div>
+							<Stars earned={profile.lessons[lesson.id]?.stars ?? 0} />
+						</div>
+					) : (
+						<>
+							<p className="font-screen text-4xl">Ready to type?</p>
+							<p className="text-glow-dim text-lg">
+								Find F and J, the two keys with bumps. Press them and watch.
+							</p>
+						</>
+					)
+				}
+				controls={
+					// Left out until saved progress is read, so the buttons do not change.
+					loaded &&
+					(profile ? (
+						<>
+							<Link
+								to="/players"
+								className={buttonVariants({ variant: "quiet", size: "small" })}
+							>
+								Change player
+							</Link>
+							<Link
+								to="/lessons/$lessonId"
+								params={{ lessonId: lesson.id }}
+								className={buttonVariants({ size: "small" })}
+							>
+								Start lesson {lesson.id}
+							</Link>
+						</>
+					) : (
+						<Link to="/players" className={buttonVariants({ size: "small" })}>
+							Start
+						</Link>
+					))
+				}
+				keyboard={<Keyboard coloured={profile ? learned : ALL_KEYS} />}
+			/>
 		</main>
 	);
-}
-
-function useHeldKeys() {
-	const [held, setHeld] = useState<ReadonlySet<string>>(new Set());
-	useEffect(() => {
-		const down = (event: KeyboardEvent) => {
-			if (event.repeat) return;
-			setHeld((keys) => new Set(keys).add(event.key.toLowerCase()));
-		};
-		const up = (event: KeyboardEvent) =>
-			setHeld((keys) => {
-				const next = new Set(keys);
-				next.delete(event.key.toLowerCase());
-				return next;
-			});
-		// The key-up never arrives if the window loses focus first.
-		const clear = () => setHeld(new Set());
-		window.addEventListener("keydown", down);
-		window.addEventListener("keyup", up);
-		window.addEventListener("blur", clear);
-		return () => {
-			window.removeEventListener("keydown", down);
-			window.removeEventListener("keyup", up);
-			window.removeEventListener("blur", clear);
-		};
-	}, []);
-	return held;
 }

@@ -22,18 +22,32 @@ function contrast(a: string, b: string) {
 
 // Text on background. WCAG AA asks for 4.5.
 test.each([
-	["ink", "paper"],
-	["ink", "mist"],
-	["ink", "sky"],
-	["ink", "sun"],
-	["ink", "coral"],
-	["ink", "leaf"],
-	["ink-soft", "paper"],
-	["ink-soft", "mist"],
-	["ink-soft", "sky"],
-	["leaf-deep", "paper"],
-	["coral-deep", "paper"],
-	["paper", "grape"],
+	["cap", "teal"],
+	["ink", "case"],
+	["ink", "cap"],
+	["ink", "blank"],
+	["ink-soft", "case"],
+	["ink-soft", "cap"],
+	["ink-soft", "blank"],
+	["ink", "red"],
+	["ink", "red-light"],
+	["ink", "orange"],
+	["ink", "yellow"],
+	["ink", "green"],
+	["ink", "blue"],
+	["ink", "violet"],
+	["glow", "screen"],
+	["glow-dim", "screen"],
+	["screen", "glow"],
+	["screen", "red"],
 ])("%s text is readable on %s", (text, background) => {
 	expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+});
+
+// Focus rings against what is behind them. WCAG AA asks for 3.
+test.each([
+	["teal", "case"],
+	["cap", "teal"],
+])("a %s focus ring shows on %s", (ring, background) => {
+	expect(contrast(ring, background)).toBeGreaterThanOrEqual(3);
 });
