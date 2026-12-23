@@ -2,7 +2,7 @@
 
 A free, ad-free, pixel-art typing course for beginners. Working title.
 
-**Status:** foundations only. Specs are in `docs/` and await review; no lessons or games exist yet.
+**Status:** the typing engine, statistics and keyboard input are built and tested. No lessons or games exist yet.
 
 ## Commands
 
