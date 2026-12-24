@@ -4,9 +4,18 @@ import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Stars } from "#/components/stars";
 import { Button, buttonVariants } from "#/components/ui/button";
-import { type LessonRecord, starsFor } from "#/domain/progress/progress";
+import { keyLabel } from "#/domain/curriculum/keyboard";
+import { type Lesson, lessonAfter } from "#/domain/curriculum/lessons";
+import {
+	type LessonRecord,
+	type Profile,
+	skipLesson,
+	starsFor,
+} from "#/domain/progress/progress";
+import { isOpen } from "#/domain/progress/unlock";
 import { accuracy, weakKeys, wordsPerMinute } from "#/domain/stats/stats";
 import type { SessionResult } from "#/domain/typing/session";
+import { updateProgress } from "#/features/progress/use-progress";
 
 const HEADLINES = {
 	1: "You finished!",
@@ -15,8 +24,9 @@ const HEADLINES = {
 };
 
 type LessonResultsProps = {
-	/** The lesson's keys, shown coloured in. */
-	keys: string;
+	lesson: Lesson;
+	/** With this run already saved. */
+	profile: Profile;
 	result: SessionResult;
 	/** The learner's record before this run, if they had one. */
 	before: LessonRecord | undefined;
@@ -24,7 +34,8 @@ type LessonResultsProps = {
 };
 
 export function LessonResults({
-	keys,
+	lesson,
+	profile,
 	result,
 	before,
 	onAgain,
@@ -35,9 +46,9 @@ export function LessonResults({
 	const stars = starsFor(result);
 	const score = accuracy(result) ?? 0;
 	const wpm = wordsPerMinute(result);
-	const practise = weakKeys(result.keyAttempts).map((key) =>
-		key === " " ? "Space" : key.toUpperCase(),
-	);
+	const practise = weakKeys(result.keyAttempts).map(keyLabel);
+	const next = lessonAfter(lesson.id);
+	const nextIsOpen = next !== undefined && isOpen(profile, next.id);
 	const isBest = before !== undefined && score > before.bestAccuracy;
 
 	return (
@@ -77,17 +88,44 @@ export function LessonResults({
 			controls={
 				<>
 					<Link
-						to="/"
+						to="/lessons"
 						className={buttonVariants({ variant: "quiet", size: "inline" })}
 					>
-						Home
+						Lessons
 					</Link>
-					<Button size="inline" onClick={onAgain}>
+					{next && !nextIsOpen && (
+						<Link
+							to="/lessons/$lessonId"
+							params={{ lessonId: next.id }}
+							onClick={() =>
+								updateProgress((latest) =>
+									skipLesson(latest, profile.id, lesson.id),
+								)
+							}
+							className={buttonVariants({ variant: "quiet", size: "inline" })}
+						>
+							Skip ahead
+						</Link>
+					)}
+					<Button
+						variant={nextIsOpen ? "quiet" : "primary"}
+						size="inline"
+						onClick={onAgain}
+					>
 						Go again
 					</Button>
+					{next && nextIsOpen && (
+						<Link
+							to="/lessons/$lessonId"
+							params={{ lessonId: next.id }}
+							className={buttonVariants({ size: "inline" })}
+						>
+							Next lesson
+						</Link>
+					)}
 				</>
 			}
-			keyboard={<Keyboard coloured={keys} />}
+			keyboard={<Keyboard coloured={lesson.keys} />}
 		/>
 	);
 }

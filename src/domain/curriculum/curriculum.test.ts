@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
-import { lessonKeys } from "./key-order";
+import { MAX_LINE_LENGTH } from "#/domain/challenges/generate";
 import { describeFinger, fingerFor, KEY_ROWS } from "./keyboard";
-import { lessons } from "./lessons";
+import { buildParts } from "./lesson-parts";
+import { lessonAfter, lessons } from "./lessons";
 import { createLineSession } from "./line-session";
 
 test("every taught key has a finger", () => {
@@ -12,21 +13,35 @@ test("every taught key has a finger", () => {
 	expect(describeFinger({ hand: "either", name: "thumb" })).toBe("thumb");
 });
 
-test.each(lessons)("lesson $id asks only for its own keys", (lesson) => {
-	const asked = lesson.parts.flatMap((part) => part.lines).join("");
-	expect([...asked].filter((char) => !lesson.keys.includes(char))).toEqual([]);
-});
-
 test("20 lessons bring in each key once, and all but the slash", () => {
-	expect(lessonKeys).toHaveLength(20);
-	const met = lessonKeys.flatMap(({ newKeys }) => [...newKeys]);
+	expect(lessons).toHaveLength(20);
+	const met = lessons.flatMap(({ newKeys }) => [...newKeys]);
 	const taught = [...KEY_ROWS.join("")].filter((key) => key !== "/");
 	expect(met.sort()).toEqual(taught.sort());
 });
 
-test.each(lessons)("lesson $id has the keys the order gives it", (lesson) => {
-	const planned = lessonKeys.find(({ id }) => id === lesson.id);
-	expect(lesson.keys).toBe(planned?.keys);
+test.each(lessons)("lesson $id asks only for its own keys", (lesson) => {
+	for (let seed = 0; seed < 100; seed += 1) {
+		const parts = buildParts(lesson, seed);
+		expect(parts.length).toBeGreaterThanOrEqual(2);
+		expect(parts.some(({ scored }) => scored)).toBe(true);
+		const lines = parts.flatMap((part) => part.lines);
+		const asked = [...lines.join("")];
+		expect(asked.filter((char) => !lesson.keys.includes(char))).toEqual([]);
+		expect(lines.filter((line) => line.length > MAX_LINE_LENGTH)).toEqual([]);
+	}
+});
+
+test("parts follow the lesson's kind", () => {
+	const titles = (id: number) =>
+		buildParts(lessons[id - 1], 1).map(({ title }) => title);
+	expect(titles(1)).toEqual(["Meet the keys", "Try them", "Mix them up"]);
+	expect(titles(4)).toHaveLength(4);
+	expect(titles(6)).toEqual(["Mix them up", "Real words"]);
+	expect(titles(18)).toEqual(["Short words", "More short words"]);
+	expect(titles(20)).toEqual(["Long words", "Phrases"]);
+	expect(lessonAfter("1")?.id).toBe("2");
+	expect(lessonAfter("20")).toBeUndefined();
 });
 
 test("a line session goes through each line, then finishes", () => {

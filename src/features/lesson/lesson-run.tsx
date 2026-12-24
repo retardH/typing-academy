@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Button } from "#/components/ui/button";
+import { buildParts } from "#/domain/curriculum/lesson-parts";
 import type { Lesson } from "#/domain/curriculum/lessons";
 import {
 	type LessonRecord,
@@ -26,15 +27,18 @@ type LessonRunProps = {
 };
 
 export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
+	const [parts] = useState(() =>
+		buildParts(lesson, Math.floor(Math.random() * 1_000_000)),
+	);
 	const [partIndex, setPartIndex] = useState(0);
 	const [results, setResults] = useState<SessionResult[]>([]);
 	const [stage, setStage] = useState<Stage>({ name: "typing" });
-	const part = lesson.parts[partIndex];
+	const part = parts[partIndex];
 
 	function finishPart(result: SessionResult) {
 		const scored = part.scored ? [...results, result] : results;
 		setResults(scored);
-		if (partIndex < lesson.parts.length - 1) {
+		if (partIndex < parts.length - 1) {
 			setStage({ name: "between" });
 			return;
 		}
@@ -57,7 +61,8 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 	if (stage.name === "results")
 		return (
 			<LessonResults
-				keys={lesson.keys}
+				lesson={lesson}
+				profile={profile}
 				result={stage.result}
 				before={stage.before}
 				onAgain={onAgain}
@@ -70,9 +75,7 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 				screen={
 					<>
 						<h2 className="font-screen text-[2.25em]">Good work!</h2>
-						<p className="text-[1.25em]">
-							Next: {lesson.parts[partIndex + 1].title}
-						</p>
+						<p className="text-[1.25em]">Next: {parts[partIndex + 1].title}</p>
 					</>
 				}
 				controls={
@@ -87,7 +90,7 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 	return (
 		<Exercise
 			key={partIndex}
-			heading={`Part ${partIndex + 1} of ${lesson.parts.length}: ${part.title}`}
+			heading={`Part ${partIndex + 1} of ${parts.length}: ${part.title}`}
 			part={part}
 			keys={lesson.keys}
 			onDone={finishPart}

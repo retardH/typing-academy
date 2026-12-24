@@ -38,10 +38,16 @@ function isProfile(value: unknown): value is Profile {
 		(AVATARS as readonly unknown[]).includes(value.avatar) &&
 		isObject(value.lessons) &&
 		Object.values(value.lessons).every(isLessonRecord) &&
+		Array.isArray(value.skippedLessons) &&
+		value.skippedLessons.every((id) => typeof id === "string") &&
 		isObject(value.keyAttempts) &&
 		Object.values(value.keyAttempts).every(isAttemptList)
 	);
 }
+
+/** Saves made before lessons could be skipped do not have the list. */
+const withSkipped = (value: unknown) =>
+	isObject(value) ? { skippedLessons: [], ...value } : value;
 
 /**
  * Reads saved progress, or returns null if any of it is not as expected.
@@ -55,8 +61,10 @@ export function parseProgress(json: string): Progress | null {
 		return null;
 	}
 	if (!isObject(data) || data.version !== 1) return null;
-	const { profiles, activeProfileId } = data;
-	if (!Array.isArray(profiles) || profiles.length > MAX_PROFILES) return null;
+	const { activeProfileId } = data;
+	if (!Array.isArray(data.profiles) || data.profiles.length > MAX_PROFILES)
+		return null;
+	const profiles = data.profiles.map(withSkipped);
 	if (!profiles.every(isProfile)) return null;
 	const ids = profiles.map((profile) => profile.id);
 	if (new Set(ids).size !== ids.length) return null;

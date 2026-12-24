@@ -27,3 +27,15 @@ export function fingerFor(char: string): Finger | null {
 export function describeFinger({ hand, name }: Finger) {
 	return hand === "either" ? name : `${hand} ${name} finger`;
 }
+
+const KEY_NAMES: Record<string, string> = {
+	" ": "Space",
+	";": "; (semicolon)",
+	",": ", (comma)",
+	".": ". (dot)",
+};
+
+/** Marks are hard to tell apart in a sentence, so they come with a name. */
+export function keyLabel(char: string) {
+	return KEY_NAMES[char] ?? char.toUpperCase();
+}

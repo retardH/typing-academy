@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
-import { Stars } from "#/components/stars";
 import { buttonVariants } from "#/components/ui/button";
 import { KEY_ROWS } from "#/domain/curriculum/keyboard";
-import { lessons } from "#/domain/curriculum/lessons";
 import { activeProfile } from "#/domain/progress/progress";
+import { learnedKeys, nextLesson } from "#/domain/progress/unlock";
 import { AvatarPicture } from "#/features/players/avatar-picture";
 import { useProgress } from "#/features/progress/use-progress";
 
@@ -16,11 +15,8 @@ const ALL_KEYS = `${KEY_ROWS.join("")} `;
 function Home() {
 	const { loaded, progress } = useProgress();
 	const profile = activeProfile(progress);
-	const [lesson] = lessons;
-	const learned = lessons
-		.filter(({ id }) => profile?.lessons[id])
-		.map(({ keys }) => keys)
-		.join("");
+	const next = profile && nextLesson(profile);
+	const learned = profile ? learnedKeys(profile) : "";
 	return (
 		<main className="grid min-h-dvh content-center gap-6 px-4 py-6 md:px-0">
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
@@ -41,7 +37,6 @@ function Home() {
 										: "Learn keys to colour in your keyboard."}
 								</p>
 							</div>
-							<Stars earned={profile.lessons[lesson.id]?.stars ?? 0} />
 						</div>
 					) : (
 						<>
@@ -64,12 +59,23 @@ function Home() {
 								Change player
 							</Link>
 							<Link
-								to="/lessons/$lessonId"
-								params={{ lessonId: lesson.id }}
-								className={buttonVariants({ size: "inline" })}
+								to="/lessons"
+								className={buttonVariants({
+									variant: next ? "quiet" : "primary",
+									size: "inline",
+								})}
 							>
-								Start lesson {lesson.id}
+								Lessons
 							</Link>
+							{next && (
+								<Link
+									to="/lessons/$lessonId"
+									params={{ lessonId: next.id }}
+									className={buttonVariants({ size: "inline" })}
+								>
+									Start lesson {next.id}
+								</Link>
+							)}
 						</>
 					) : (
 						<Link to="/players" className={buttonVariants({ size: "inline" })}>

@@ -14,7 +14,10 @@ export default defineConfig({
 		// Every page is rendered to HTML at build time; there is no runtime server.
 		tanstackStart({
 			// Listed because no pre-rendered page links to them.
-			pages: lessons.map(({ id }) => ({ path: `/lessons/${id}` })),
+			pages: [
+				{ path: "/lessons" },
+				...lessons.map(({ id }) => ({ path: `/lessons/${id}` })),
+			],
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

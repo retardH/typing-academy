@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { lessons } from "#/domain/curriculum/lessons";
 import { parseProgress } from "./parse";
 import {
 	activeProfile,
@@ -9,8 +10,10 @@ import {
 	removeProfile,
 	renameProfile,
 	selectProfile,
+	skipLesson,
 	starsFor,
 } from "./progress";
+import { hasPassed, isOpen, learnedKeys, nextLesson } from "./unlock";
 
 const sam = addProfile(emptyProgress, { name: " Sam ", avatar: "cat" });
 const both = addProfile(sam, { name: "Ada", avatar: "owl" });
@@ -69,6 +72,43 @@ describe("lessons", () => {
 	});
 });
 
+describe("unlocking", () => {
+	const [start] = sam.profiles;
+	const withScore = (id: string, correct: number, from = sam) =>
+		recordLesson(from, "1", id, run(correct, 100 - correct));
+
+	test("a new learner has only the first lesson and no keys", () => {
+		expect(nextLesson(start)?.id).toBe("1");
+		expect(isOpen(start, "1")).toBe(true);
+		expect(isOpen(start, "2")).toBe(false);
+		expect(learnedKeys(start)).toBe("");
+	});
+
+	test("85% opens the next lesson, and less does not", () => {
+		expect(isOpen(withScore("1", 84).profiles[0], "2")).toBe(false);
+		const [passed] = withScore("1", 85).profiles;
+		expect(isOpen(passed, "2")).toBe(true);
+		expect(isOpen(passed, "3")).toBe(false);
+		expect(learnedKeys(passed)).toBe("fj ");
+	});
+
+	test("skipping opens the next lesson and its keys, but is not a pass", () => {
+		const skipped = skipLesson(sam, "1", "1");
+		expect(skipLesson(skipped, "1", "1")).toEqual(skipped);
+		const [profile] = skipped.profiles;
+		expect(nextLesson(profile)?.id).toBe("2");
+		expect(hasPassed(profile, "1")).toBe(false);
+		expect(isOpen(profile, "1")).toBe(true);
+		expect(learnedKeys(profile)).toBe("fj ");
+	});
+
+	test("everything is open when no lesson is left", () => {
+		const all = lessons.reduce((from, { id }) => withScore(id, 100, from), sam);
+		expect(nextLesson(all.profiles[0])).toBeUndefined();
+		expect(isOpen(all.profiles[0], "20")).toBe(true);
+	});
+});
+
 describe("parsing", () => {
 	const saved = recordLesson(both, "2", "1", run(90, 10));
 
@@ -103,6 +143,17 @@ describe("parsing", () => {
 		["null", null],
 	])("refuses %s", (_name, data) => {
 		expect(parseProgress(JSON.stringify(data))).toBeNull();
+	});
+
+	test("reads saves made before lessons could be skipped", () => {
+		const { skippedLessons: _, ...old } = sam.profiles[0];
+		expect(parseProgress(JSON.stringify({ ...sam, profiles: [old] }))).toEqual(
+			sam,
+		);
+		const bad = { ...old, skippedLessons: [1] };
+		expect(
+			parseProgress(JSON.stringify({ ...sam, profiles: [bad] })),
+		).toBeNull();
 	});
 
 	test("refuses broken JSON", () => {

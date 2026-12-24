@@ -5,8 +5,12 @@ import { Keyboard } from "#/components/computer/keyboard";
 import { Modal } from "#/components/modal";
 import { TypingLine } from "#/components/typing-line";
 import { Button, buttonVariants } from "#/components/ui/button";
-import { describeFinger, fingerFor } from "#/domain/curriculum/keyboard";
-import type { LessonPart } from "#/domain/curriculum/lessons";
+import {
+	describeFinger,
+	fingerFor,
+	keyLabel,
+} from "#/domain/curriculum/keyboard";
+import type { LessonPart } from "#/domain/curriculum/lesson-parts";
 import { createLineSession } from "#/domain/curriculum/line-session";
 import type { SessionResult } from "#/domain/typing/session";
 import { connectKeyboard } from "#/platform/keyboard";
@@ -58,7 +62,6 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 	const [line] = state.targets;
 	const next = line ? line.text[line.typed] : null;
 	const finger = next === null ? null : fingerFor(next);
-	const keyName = next === " " ? "Space" : next?.toUpperCase();
 
 	return (
 		<>
@@ -75,7 +78,7 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 						)}
 						<p aria-live="polite" className="text-[1.25em]">
 							{missed !== null && <strong>Nearly. </strong>}
-							Press <strong>{keyName}</strong>
+							Press <strong>{next !== null && keyLabel(next)}</strong>
 							{finger && ` with your ${describeFinger(finger)}`}.
 						</p>
 					</>
@@ -105,7 +108,10 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 				<Modal title="Paused" onClose={resume}>
 					<form method="dialog" className="flex flex-wrap gap-4">
 						<Button type="submit">Keep going</Button>
-						<Link to="/" className={buttonVariants({ variant: "quiet" })}>
+						<Link
+							to="/lessons"
+							className={buttonVariants({ variant: "quiet" })}
+						>
 							Stop
 						</Link>
 					</form>

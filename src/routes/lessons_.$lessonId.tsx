@@ -4,10 +4,11 @@ import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { findLesson } from "#/domain/curriculum/lessons";
 import { activeProfile } from "#/domain/progress/progress";
+import { isOpen } from "#/domain/progress/unlock";
 import { LessonRun } from "#/features/lesson/lesson-run";
 import { useProgress } from "#/features/progress/use-progress";
 
-export const Route = createFileRoute("/lessons/$lessonId")({
+export const Route = createFileRoute("/lessons_/$lessonId")({
 	loader: ({ params }) => {
 		const lesson = findLesson(params.lessonId);
 		if (!lesson) throw notFound();
@@ -21,6 +22,7 @@ function LessonPage() {
 	const { loaded, progress } = useProgress();
 	const [run, setRun] = useState(0);
 	const profile = activeProfile(progress);
+	const canPlay = profile !== undefined && isOpen(profile, lesson.id);
 	return (
 		<main className="px-4 pt-4 pb-8 md:px-0">
 			<h1 className="mb-3 text-center font-display text-2xl">
@@ -29,13 +31,24 @@ function LessonPage() {
 			<p className="mb-4 hidden text-center font-bold pointer-coarse:block">
 				You need a keyboard with real keys for this.
 			</p>
-			{loaded && profile && (
+			{loaded && canPlay && (
 				<LessonRun
-					key={run}
+					key={`${lesson.id}-${run}`}
 					lesson={lesson}
 					profile={profile}
 					onAgain={() => setRun(run + 1)}
 				/>
+			)}
+			{loaded && profile && !canPlay && (
+				<Panel className="mx-auto grid max-w-xl justify-items-center gap-6 text-center">
+					<p className="text-xl">
+						This lesson is still locked. Finish the ones before it, or skip
+						ahead.
+					</p>
+					<Link to="/lessons" className={buttonVariants()}>
+						See all lessons
+					</Link>
+				</Panel>
 			)}
 			{loaded && !profile && (
 				<Panel className="mx-auto grid max-w-xl justify-items-center gap-6 text-center">

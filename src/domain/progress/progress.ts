@@ -33,6 +33,8 @@ export type Profile = {
 	name: string;
 	avatar: Avatar;
 	lessons: Record<string, LessonRecord>;
+	/** Lessons the learner chose to go past. They can still be played. */
+	skippedLessons: string[];
 	keyAttempts: KeyAttempts;
 };
 
@@ -67,6 +69,7 @@ export function addProfile(
 		name: cleanName(name),
 		avatar,
 		lessons: {},
+		skippedLessons: [],
 		keyAttempts: {},
 	};
 	return { ...progress, activeProfileId: id, profiles: [...profiles, profile] };
@@ -100,6 +103,19 @@ export function removeProfile(progress: Progress, id: string): Progress {
 			progress.activeProfileId === id ? null : progress.activeProfileId,
 		profiles: progress.profiles.filter((p) => p.id !== id),
 	};
+}
+
+/** Opens the next lesson without marking this one as done. */
+export function skipLesson(
+	progress: Progress,
+	profileId: string,
+	lessonId: string,
+): Progress {
+	return updateProfile(progress, profileId, (profile) =>
+		profile.skippedLessons.includes(lessonId)
+			? profile
+			: { ...profile, skippedLessons: [...profile.skippedLessons, lessonId] },
+	);
 }
 
 export function starsFor(result: SessionResult): StarCount {

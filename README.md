@@ -2,7 +2,7 @@
 
 A free, ad-free, retro-styled typing course for beginners. Working title.
 
-**Status:** lesson 1 works from start to finish, with players and saved stars. The look and feel is in place: run `pnpm dev` and open `/styles` to see every component. The other lessons and the games are not built yet.
+**Status:** all 20 lessons work, with a lesson map, players and saved stars. Lessons 2–20 are a draft. The look and feel is in place: run `pnpm dev` and open `/styles` to see every component. Free practice and the games are not built yet.
 
 ## Commands
 

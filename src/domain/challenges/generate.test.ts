@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { lessonKeys } from "#/domain/curriculum/key-order";
+import { lessons } from "#/domain/curriculum/lessons";
 import { hasBlockedLetters } from "./blocked";
 import { generateLines, MAX_LINE_LENGTH, wordsFor } from "./generate";
 import { WORDS } from "./words";
@@ -7,7 +7,7 @@ import { WORDS } from "./words";
 const RUNS = 1000;
 const isWord = (item: string) => WORDS.includes(item);
 
-describe.each(lessonKeys)("lesson $id", ({ keys, newKeys }) => {
+describe.each(lessons)("lesson $id", ({ keys, newKeys }) => {
 	test.each(["patterns", "words"] as const)("%s follow every rule", (kind) => {
 		// Collected and checked once, since an expect per run is slow.
 		const problems = new Set<string>();
@@ -58,7 +58,7 @@ test("the same seed gives the same exercise", () => {
 });
 
 test("real words start at lesson 4", () => {
-	const counts = lessonKeys.map(({ keys }) => wordsFor(keys).length);
+	const counts = lessons.map(({ keys }) => wordsFor(keys).length);
 	expect(counts.slice(0, 3)).toEqual([0, 0, 0]);
 	expect(counts[3]).toBeGreaterThanOrEqual(12);
 	expect(counts[16]).toBe(WORDS.length);
@@ -76,7 +76,7 @@ test("words are mixed with patterns when few fit", () => {
 });
 
 test("word length can be limited", () => {
-	const { keys } = lessonKeys[17];
+	const { keys } = lessons[17];
 	const items = generateLines({
 		kind: "words",
 		keys,

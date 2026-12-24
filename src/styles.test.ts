@@ -30,6 +30,7 @@ test.each([
 	["ink-soft", "cap"],
 	["ink-soft", "blank"],
 	["ink", "red"],
+	["cap", "teal-deep"],
 	["ink", "red-light"],
 	["ink", "orange"],
 	["ink", "yellow"],
