@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { lessonKeys } from "./key-order";
 import { describeFinger, fingerFor, KEY_ROWS } from "./keyboard";
 import { lessons } from "./lessons";
 import { createLineSession } from "./line-session";
@@ -14,6 +15,18 @@ test("every taught key has a finger", () => {
 test.each(lessons)("lesson $id asks only for its own keys", (lesson) => {
 	const asked = lesson.parts.flatMap((part) => part.lines).join("");
 	expect([...asked].filter((char) => !lesson.keys.includes(char))).toEqual([]);
+});
+
+test("20 lessons bring in each key once, and all but the slash", () => {
+	expect(lessonKeys).toHaveLength(20);
+	const met = lessonKeys.flatMap(({ newKeys }) => [...newKeys]);
+	const taught = [...KEY_ROWS.join("")].filter((key) => key !== "/");
+	expect(met.sort()).toEqual(taught.sort());
+});
+
+test.each(lessons)("lesson $id has the keys the order gives it", (lesson) => {
+	const planned = lessonKeys.find(({ id }) => id === lesson.id);
+	expect(lesson.keys).toBe(planned?.keys);
 });
 
 test("a line session goes through each line, then finishes", () => {
