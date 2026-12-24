@@ -91,7 +91,7 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 		<Exercise
 			key={partIndex}
 			heading={`Part ${partIndex + 1} of ${parts.length}: ${part.title}`}
-			part={part}
+			lines={part.lines}
 			keys={lesson.keys}
 			onDone={finishPart}
 		/>

@@ -16,6 +16,7 @@ export default defineConfig({
 			// Listed because no pre-rendered page links to them.
 			pages: [
 				{ path: "/lessons" },
+				{ path: "/practice" },
 				...lessons.map(({ id }) => ({ path: `/lessons/${id}` })),
 			],
 			prerender: {

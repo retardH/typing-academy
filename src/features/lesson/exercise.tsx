@@ -10,28 +10,42 @@ import {
 	fingerFor,
 	keyLabel,
 } from "#/domain/curriculum/keyboard";
-import type { LessonPart } from "#/domain/curriculum/lesson-parts";
 import { createLineSession } from "#/domain/curriculum/line-session";
+import { formatTime } from "#/domain/practice/timer";
 import type { SessionResult } from "#/domain/typing/session";
 import { connectKeyboard } from "#/platform/keyboard";
+import { useTimeLeft } from "./use-time-left";
 
 type ExerciseProps = {
 	/** Shown small at the top of the screen. */
 	heading: string;
-	part: LessonPart;
+	/** May be endless, if there is a time limit or it can be finished early. */
+	lines: Iterable<string>;
+	/** Keys to colour in. */
 	keys: string;
+	timeLimitMs?: number | null;
+	/** Lets the learner end early and still see results. */
+	canFinish?: boolean;
 	onDone: (result: SessionResult) => void;
 };
 
-/** Runs one part of a lesson. Give it a new `key` for each part. */
-export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
+/** The typing screen for lessons and practice. Needs a new `key` each time. */
+export function Exercise({
+	heading,
+	lines,
+	keys,
+	timeLimitMs = null,
+	canFinish = false,
+	onDone,
+}: ExerciseProps) {
 	const [session] = useState(() =>
-		createLineSession(part.lines, () => performance.now()),
+		createLineSession(lines, () => performance.now()),
 	);
 	const [state, setState] = useState(() => session.getState());
 	const [missed, setMissed] = useState<string | null>(null);
 	const [capsLock, setCapsLock] = useState(false);
 	const [otherLayout, setOtherLayout] = useState(false);
+	const timeLeft = useTimeLeft(session, timeLimitMs);
 	const done = useEffectEvent(onDone);
 
 	useEffect(() => {
@@ -59,6 +73,8 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 		session.resume(performance.now());
 	}
 
+	const finish = () => session.finish(performance.now());
+
 	const [line] = state.targets;
 	const next = line ? line.text[line.typed] : null;
 	const finger = next === null ? null : fingerFor(next);
@@ -68,7 +84,10 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 			<Computer
 				screen={
 					<>
-						<p className="text-glow-dim">{heading}</p>
+						<p className="text-glow-dim">
+							{heading}
+							{timeLeft !== null && `, ${formatTime(timeLeft)} left`}
+						</p>
 						{line && (
 							<TypingLine
 								text={line.text}
@@ -84,20 +103,25 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 					</>
 				}
 				controls={
-					<Button
-						variant="quiet"
-						size="inline"
-						onClick={() => session.pause(performance.now())}
-					>
-						Pause
-					</Button>
+					<>
+						{canFinish && (
+							<Button variant="quiet" size="inline" onClick={finish}>
+								Finish
+							</Button>
+						)}
+						<Button
+							variant="quiet"
+							size="inline"
+							onClick={() => session.pause(performance.now())}
+						>
+							Pause
+						</Button>
+					</>
 				}
 				keyboard={<Keyboard coloured={keys} next={next} missed={missed} />}
 			/>
 			{capsLock && (
-				<p className="mt-4 text-center">
-					Caps Lock is on. That is fine for this lesson.
-				</p>
+				<p className="mt-4 text-center">Caps Lock is on. That is fine here.</p>
 			)}
 			{otherLayout && (
 				<p className="mt-4 text-center">
@@ -108,12 +132,18 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 				<Modal title="Paused" onClose={resume}>
 					<form method="dialog" className="flex flex-wrap gap-4">
 						<Button type="submit">Keep going</Button>
-						<Link
-							to="/lessons"
-							className={buttonVariants({ variant: "quiet" })}
-						>
-							Stop
-						</Link>
+						{canFinish ? (
+							<Button variant="quiet" onClick={finish}>
+								Finish
+							</Button>
+						) : (
+							<Link
+								to="/lessons"
+								className={buttonVariants({ variant: "quiet" })}
+							>
+								Stop
+							</Link>
+						)}
 					</form>
 				</Modal>
 			)}

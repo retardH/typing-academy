@@ -105,6 +105,18 @@ export function removeProfile(progress: Progress, id: string): Progress {
 	};
 }
 
+/** Practice adds to the learner's key history, but gives no stars. */
+export function recordPractice(
+	progress: Progress,
+	profileId: string,
+	{ keyAttempts }: SessionResult,
+): Progress {
+	return updateProfile(progress, profileId, (profile) => ({
+		...profile,
+		keyAttempts: mergeKeyAttempts(profile.keyAttempts, keyAttempts),
+	}));
+}
+
 /** Opens the next lesson without marking this one as done. */
 export function skipLesson(
 	progress: Progress,

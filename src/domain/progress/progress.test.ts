@@ -7,6 +7,7 @@ import {
 	emptyProgress,
 	MAX_PROFILES,
 	recordLesson,
+	recordPractice,
 	removeProfile,
 	renameProfile,
 	selectProfile,
@@ -70,6 +71,11 @@ describe("lessons", () => {
 		});
 		expect(short.profiles[0].keyAttempts.f).toHaveLength(3);
 	});
+});
+
+test("practice adds only to key history", () => {
+	const [profile] = recordPractice(sam, "1", run(10, 0)).profiles;
+	expect(profile).toEqual({ ...sam.profiles[0], keyAttempts: { f: [true] } });
 });
 
 describe("unlocking", () => {

@@ -1,18 +1,23 @@
 import { createTypingSession } from "#/domain/typing/session";
 
-/** A session that asks for one line at a time and finishes after the last. */
-export function createLineSession(lines: string[], now: () => number) {
+/**
+ * A session that asks for one line at a time and finishes after the last.
+ * With endless lines, call `finish` to end it.
+ */
+export function createLineSession(lines: Iterable<string>, now: () => number) {
 	const session = createTypingSession({ ignoreCase: true });
-	let next = 0;
+	const source = lines[Symbol.iterator]();
+	let count = 0;
 	const addNext = () => {
-		session.addTarget({ id: String(next), text: lines[next] });
-		next += 1;
+		const { value, done } = source.next();
+		if (done) return false;
+		session.addTarget({ id: String(count), text: value });
+		count += 1;
+		return true;
 	};
 	addNext();
 	session.on((event) => {
-		if (event.type !== "targetCompleted") return;
-		if (next < lines.length) addNext();
-		else session.finish(now());
+		if (event.type === "targetCompleted" && !addNext()) session.finish(now());
 	});
 	return session;
 }

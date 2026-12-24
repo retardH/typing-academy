@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { FormEvent } from "react";
+import { Choice } from "#/components/choice";
 import { Button } from "#/components/ui/button";
 import {
 	AVATARS,
@@ -36,20 +37,17 @@ export function NewPlayerForm() {
 				<legend className="mb-2 font-bold text-lg">Pick a character</legend>
 				<div className="-ml-2 flex flex-wrap">
 					{AVATARS.map((avatar, index) => (
-						<label
+						<Choice
 							key={avatar}
-							className="relative grid cursor-pointer justify-items-center gap-1 rounded-2xl border-3 border-transparent p-2 text-center capitalize hover:bg-blank has-checked:border-ink has-checked:bg-yellow has-focus-visible:outline-3 has-focus-visible:outline-ink has-focus-visible:outline-offset-3"
+							type="radio"
+							name="avatar"
+							value={avatar}
+							defaultChecked={index === 0}
+							className="capitalize"
 						>
-							<input
-								type="radio"
-								name="avatar"
-								value={avatar}
-								defaultChecked={index === 0}
-								className="peer sr-only"
-							/>
 							<AvatarPicture avatar={avatar} />
 							<span className="peer-checked:font-bold">{avatar}</span>
-						</label>
+						</Choice>
 					))}
 				</div>
 			</fieldset>
