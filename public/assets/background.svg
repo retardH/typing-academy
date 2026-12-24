@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+  <!-- Rings and dots -->
+  <circle cx="92" cy="96" r="42"/>
+  <circle cx="440" cy="292" r="34" fill="#000" stroke="none"/>
+  <circle cx="556" cy="520" r="46"/>
+  <circle cx="556" cy="520" r="14" fill="#000" stroke="none"/>
+  <circle cx="246" cy="214" r="13" fill="#000" stroke="none"/>
+  <circle cx="58" cy="330" r="13" fill="#000" stroke="none"/>
+  <circle cx="400" cy="600" r="13" fill="#000" stroke="none"/>
+  <!-- Key caps -->
+  <g transform="rotate(-14 270 88)"><rect x="232" y="50" width="76" height="76" rx="18"/><path d="M252 104h36"/></g>
+  <g transform="rotate(12 130 462)"><rect x="88" y="420" width="84" height="84" rx="20"/><path d="M110 480h40"/></g>
+  <!-- Triangles -->
+  <path d="M452 62l66 22-52 46z"/>
+  <path d="M284 372l58 44-70 28z" fill="#000"/>
+  <!-- Squiggles -->
+  <path d="M118 250q16-32 32 0t32 0 32 0" transform="rotate(16 166 250)"/>
+  <path d="M488 400q17-34 34 0t34 0 34 0" transform="rotate(-20 540 400)"/>
+  <path d="M226 562q16-32 32 0t32 0 32 0" transform="rotate(-8 274 562)"/>
+  <!-- Crosses -->
+  <path d="M576 196v48M552 220h48" transform="rotate(20 576 220)"/>
+  <path d="M376 176v44M354 198h44" transform="rotate(-12 376 198)"/>
+  <path d="M52 574v40M32 594h40" transform="rotate(30 52 594)"/>
+  <!-- Small ones, to fill the gaps -->
+  <circle cx="318" cy="296" r="22"/>
+  <circle cx="590" cy="92" r="20"/>
+  <circle cx="180" cy="156" r="11" fill="#000" stroke="none"/>
+  <circle cx="484" cy="196" r="11" fill="#000" stroke="none"/>
+  <circle cx="376" cy="36" r="11" fill="#000" stroke="none"/>
+  <g transform="rotate(-10 428 486)"><rect x="400" y="458" width="56" height="56" rx="14"/><path d="M416 498h24"/></g>
+  <path d="M206 342v36M188 360h36" transform="rotate(24 206 360)"/>
+  <path d="M150 566l36 14-28 26z"/>
+</svg>

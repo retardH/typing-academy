@@ -166,6 +166,10 @@
 
   body {
     @apply bg-background font-sans text-foreground;
+    /* Drawn in see-through black, so it only darkens the page and light text
+       stays readable. */
+    background-image: url('/assets/background.svg');
+    background-size: 32rem;
     min-height: 100dvh;
     line-height: 1.5;
     font-size-adjust: from-font;

@@ -14,6 +14,16 @@ export type AssetEntry = {
 /** Every file in public/assets must be listed here; a test checks this. */
 export const assets: AssetEntry[] = [
 	{
+		name: "Background shapes",
+		author: "Retro Typing Academy",
+		sourceUrl: "",
+		license: "original",
+		licenseUrl: null,
+		checkedOn: "2026-12-25",
+		files: ["public/assets/background.svg"],
+		modifications: "None",
+	},
+	{
 		name: "Righteous",
 		author: "Astigmatic",
 		sourceUrl: "https://fonts.google.com/specimen/Righteous",
