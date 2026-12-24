@@ -11,13 +11,13 @@ type TypingLineProps = {
 /** Text to type, for use on a dark screen. */
 export function TypingLine({ text, typed, missed = false }: TypingLineProps) {
 	return (
-		<p className="whitespace-pre-wrap font-screen text-5xl leading-normal">
+		<p className="whitespace-pre-wrap font-screen text-[3em] leading-normal">
 			{[...text].map((char, index) => (
 				<span
 					// biome-ignore lint/suspicious/noArrayIndexKey: position is identity here
 					key={index}
 					className={cn(
-						"relative rounded-md px-1",
+						"relative rounded-[0.12em] px-[0.08em]",
 						index < typed && "text-glow-dim",
 						index === typed && "bg-glow text-screen",
 						index === typed &&

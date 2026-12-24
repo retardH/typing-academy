@@ -50,7 +50,7 @@ export function AvatarPicture({
 	const { body, rows } = HALVES[avatar];
 	return (
 		// Characters live on a little screen, where pixels belong.
-		<span className="inline-block rounded-xl bg-screen p-2.5">
+		<span className="inline-block rounded-[0.75em] bg-screen p-[0.6em]">
 			<PixelArt
 				pixel={pixel}
 				rows={rows

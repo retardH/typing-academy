@@ -22,7 +22,7 @@ function LessonPage() {
 	const [run, setRun] = useState(0);
 	const profile = activeProfile(progress);
 	return (
-		<main className="px-6 pt-4 pb-8">
+		<main className="px-4 pt-4 pb-8 md:px-0">
 			<h1 className="mb-3 text-center font-display text-2xl">
 				Lesson {lesson.id}: {lesson.title}
 			</h1>

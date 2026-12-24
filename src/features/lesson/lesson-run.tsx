@@ -69,12 +69,14 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 			<Computer
 				screen={
 					<>
-						<h2 className="font-screen text-4xl">Good work!</h2>
-						<p className="text-xl">Next: {lesson.parts[partIndex + 1].title}</p>
+						<h2 className="font-screen text-[2.25em]">Good work!</h2>
+						<p className="text-[1.25em]">
+							Next: {lesson.parts[partIndex + 1].title}
+						</p>
 					</>
 				}
 				controls={
-					<Button autoFocus size="small" onClick={startNextPart}>
+					<Button autoFocus size="inline" onClick={startNextPart}>
 						Continue
 					</Button>
 				}

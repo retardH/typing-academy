@@ -73,7 +73,7 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 								missed={missed !== null}
 							/>
 						)}
-						<p aria-live="polite" className="text-xl">
+						<p aria-live="polite" className="text-[1.25em]">
 							{missed !== null && <strong>Nearly. </strong>}
 							Press <strong>{keyName}</strong>
 							{finger && ` with your ${describeFinger(finger)}`}.
@@ -83,7 +83,7 @@ export function Exercise({ heading, part, keys, onDone }: ExerciseProps) {
 				controls={
 					<Button
 						variant="quiet"
-						size="small"
+						size="inline"
 						onClick={() => session.pause(performance.now())}
 					>
 						Pause

@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Stars } from "#/components/stars";
-import { Stripes } from "#/components/stripes";
 import { buttonVariants } from "#/components/ui/button";
 import { KEY_ROWS } from "#/domain/curriculum/keyboard";
 import { lessons } from "#/domain/curriculum/lessons";
@@ -23,19 +22,20 @@ function Home() {
 		.map(({ keys }) => keys)
 		.join("");
 	return (
-		<main className="relative isolate grid min-h-dvh content-center gap-6 overflow-hidden px-6 py-8">
-			<Stripes className="absolute inset-x-0 top-1/2 -z-10 h-40" />
+		<main className="grid min-h-dvh content-center gap-6 px-4 py-6 md:px-0">
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
 				Retro Typing Academy
 			</h1>
 			<Computer
 				screen={
 					profile ? (
-						<div className="flex flex-wrap items-center justify-center gap-6 text-left">
+						<div className="flex flex-wrap items-center justify-center gap-[1.5em] text-left">
 							<AvatarPicture avatar={profile.avatar} pixel={6} />
 							<div>
-								<p className="font-screen text-4xl">Hello, {profile.name}!</p>
-								<p className="mt-1 text-glow-dim text-lg">
+								<p className="font-screen text-[2.25em]">
+									Hello, {profile.name}!
+								</p>
+								<p className="mt-[0.25em] text-glow-dim text-[1.125em]">
 									{learned
 										? "Coloured keys are the ones you know."
 										: "Learn keys to colour in your keyboard."}
@@ -45,8 +45,8 @@ function Home() {
 						</div>
 					) : (
 						<>
-							<p className="font-screen text-4xl">Ready to type?</p>
-							<p className="text-glow-dim text-lg">
+							<p className="font-screen text-[2.25em]">Ready to type?</p>
+							<p className="text-glow-dim text-[1.125em]">
 								Find F and J, the two keys with bumps. Press them and watch.
 							</p>
 						</>
@@ -59,20 +59,20 @@ function Home() {
 						<>
 							<Link
 								to="/players"
-								className={buttonVariants({ variant: "quiet", size: "small" })}
+								className={buttonVariants({ variant: "quiet", size: "inline" })}
 							>
 								Change player
 							</Link>
 							<Link
 								to="/lessons/$lessonId"
 								params={{ lessonId: lesson.id }}
-								className={buttonVariants({ size: "small" })}
+								className={buttonVariants({ size: "inline" })}
 							>
 								Start lesson {lesson.id}
 							</Link>
 						</>
 					) : (
-						<Link to="/players" className={buttonVariants({ size: "small" })}>
+						<Link to="/players" className={buttonVariants({ size: "inline" })}>
 							Start
 						</Link>
 					))

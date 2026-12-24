@@ -47,28 +47,30 @@ export function LessonResults({
 					<h2
 						ref={heading}
 						tabIndex={-1}
-						className="font-screen text-4xl shadow-none outline-none"
+						className="font-screen text-[2.25em] shadow-none outline-none"
 					>
 						{HEADLINES[stars]}
 					</h2>
 					<Stars earned={stars} />
-					<p className="text-2xl">
+					<p className="text-[1.5em]">
 						<strong>{Math.floor(score * 100)}%</strong> of your key presses were
 						right.
 					</p>
 					{isBest && (
-						<p className="font-bold text-lg">That is your best yet!</p>
+						<p className="font-bold text-[1.125em]">That is your best yet!</p>
 					)}
 					{wpm !== null && (
-						<p className="text-glow-dim text-lg">
+						<p className="text-glow-dim text-[1.125em]">
 							Speed: {Math.round(wpm)} words a minute
 						</p>
 					)}
 					{practise.length > 0 && (
-						<p className="text-lg">Keys to practise: {practise.join(", ")}</p>
+						<p className="text-[1.125em]">
+							Keys to practise: {practise.join(", ")}
+						</p>
 					)}
 					{stars === 1 && (
-						<p className="text-lg">Go slowly next time. Slow is good.</p>
+						<p className="text-[1.125em]">Go slowly next time. Slow is good.</p>
 					)}
 				</>
 			}
@@ -76,11 +78,11 @@ export function LessonResults({
 				<>
 					<Link
 						to="/"
-						className={buttonVariants({ variant: "quiet", size: "small" })}
+						className={buttonVariants({ variant: "quiet", size: "inline" })}
 					>
 						Home
 					</Link>
-					<Button size="small" onClick={onAgain}>
+					<Button size="inline" onClick={onAgain}>
 						Go again
 					</Button>
 				</>

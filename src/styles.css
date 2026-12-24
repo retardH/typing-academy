@@ -196,6 +196,17 @@
   font-size-adjust: from-font;
 }
 
+/* 80% of the window, or all of a narrow one. The second limit keeps the
+   computer's height, which follows its width, within the window. */
+@utility computer-size {
+  width: 100%;
+  max-width: max(36rem, (100dvh - 10rem) * 1.78);
+
+  @media (width >= 48rem) {
+    width: 80%;
+  }
+}
+
 /* A raised plastic part. The border is only seen in forced colours, which
    drop shadows. */
 @utility plastic {

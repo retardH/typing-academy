@@ -9,18 +9,26 @@ type ComputerProps = {
 	keyboard: ReactNode;
 };
 
-/** The toy computer that holds lessons and the home page. */
+/**
+ * The toy computer that holds lessons and the home page. It takes a share of
+ * the window's width, unless that would make it too tall to fit. Parts inside
+ * are sized in `em`, so they grow and shrink with it.
+ */
 export function Computer({ screen, controls, keyboard }: ComputerProps) {
 	return (
-		<div className="plastic mx-auto w-full max-w-4xl rounded-[2rem] bg-case p-4 text-ink shadow-[0_10px_0_var(--case-deep)]">
-			<div className="plastic grid min-h-40 content-center justify-items-center gap-2 rounded-2xl bg-screen px-6 py-4 text-center text-glow shadow-[inset_0_6px_0_rgb(0_0_0/0.35),0_3px_0_var(--cap)]">
-				{screen}
+		<div className="computer-size @container mx-auto">
+			<div className="plastic rounded-[2em] bg-case p-[1em] text-[clamp(0.9rem,1.8cqi,2.25rem)] text-ink shadow-[0_0.6em_0_var(--case-deep)]">
+				<div className="plastic grid min-h-[10em] content-center justify-items-center gap-[0.5em] rounded-[1em] bg-screen px-[1.5em] py-[1em] text-center text-glow shadow-[inset_0_0.4em_0_rgb(0_0_0/0.35),0_0.2em_0_var(--cap)]">
+					{screen}
+				</div>
+				<div className="flex min-h-[4em] items-center justify-between gap-[1em] px-[0.5em] pt-[0.75em] pb-[0.5em]">
+					<Stripes className="h-[1.75em] w-[7em] shrink-0 -skew-x-20 overflow-hidden rounded-[0.25em]" />
+					<div className="flex flex-wrap items-center justify-end gap-[0.75em]">
+						{controls}
+					</div>
+				</div>
+				{keyboard}
 			</div>
-			<div className="flex min-h-16 items-center justify-between gap-4 px-2 pt-3 pb-2">
-				<Stripes className="h-7 w-28 -skew-x-20 overflow-hidden rounded-sm" />
-				<div className="flex items-center gap-3">{controls}</div>
-			</div>
-			{keyboard}
 		</div>
 	);
 }

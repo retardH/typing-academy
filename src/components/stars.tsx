@@ -7,14 +7,14 @@ export function Stars({ earned }: { earned: 0 | 1 | 2 | 3 }) {
 		<span
 			role="img"
 			aria-label={`${earned} of 3 stars`}
-			className="inline-flex gap-1"
+			className="inline-flex gap-[0.25em]"
 		>
 			{[1, 2, 3].map((star) => (
 				<svg
 					key={star}
 					aria-hidden="true"
 					viewBox="0 0 40 40"
-					className="size-11 stroke-current"
+					className="size-[2.75em] stroke-current"
 					strokeWidth={3.5}
 					strokeLinejoin="round"
 				>

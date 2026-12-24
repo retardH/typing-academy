@@ -50,7 +50,7 @@ function Styles() {
 			<Sample title="Buttons and stars">
 				<Button>Start lesson</Button>
 				<Button variant="quiet">Skip ahead</Button>
-				<Button size="small">Small</Button>
+				<Button size="inline">Inline</Button>
 				<Stars earned={2} />
 			</Sample>
 			<Computer

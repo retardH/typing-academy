@@ -5,6 +5,7 @@ export function PixelArt({
 	colors = { "1": "fill-current" },
 }: {
 	rows: string[];
+	/** The size of one pixel, in sixteenths of the text size. */
 	pixel: number;
 	/** The fill class for each character. */
 	colors?: Record<string, string>;
@@ -19,8 +20,8 @@ export function PixelArt({
 	return (
 		<svg
 			aria-hidden="true"
-			width={width * pixel}
-			height={rows.length * pixel}
+			width={`${(width * pixel) / 16}em`}
+			height={`${(rows.length * pixel) / 16}em`}
 			viewBox={`0 0 ${width} ${rows.length}`}
 			shapeRendering="crispEdges"
 		>
