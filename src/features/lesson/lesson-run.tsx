@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Button } from "#/components/ui/button";
@@ -14,6 +14,9 @@ import type { SessionResult } from "#/domain/typing/session";
 import { updateProgress } from "#/features/progress/use-progress";
 import { Exercise } from "./exercise";
 import { LessonResults } from "./lesson-results";
+
+/** Long enough for keys pressed just after the last letter to be over. */
+const IGNORE_KEYS_MS = 500;
 
 type Stage =
 	| { name: "typing" }
@@ -71,19 +74,10 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 
 	if (stage.name === "between")
 		return (
-			<Computer
-				screen={
-					<>
-						<h2 className="font-screen text-[2.25em]">Good work!</h2>
-						<p className="text-[1.25em]">Next: {parts[partIndex + 1].title}</p>
-					</>
-				}
-				controls={
-					<Button autoFocus size="inline" onClick={startNextPart}>
-						Continue
-					</Button>
-				}
-				keyboard={<Keyboard coloured={lesson.keys} />}
+			<BetweenParts
+				nextTitle={parts[partIndex + 1].title}
+				keys={lesson.keys}
+				onContinue={startNextPart}
 			/>
 		);
 
@@ -94,6 +88,40 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 			lines={part.lines}
 			keys={lesson.keys}
 			onDone={finishPart}
+		/>
+	);
+}
+
+type BetweenPartsProps = {
+	nextTitle: string;
+	keys: string;
+	onContinue: () => void;
+};
+
+function BetweenParts({ nextTitle, keys, onContinue }: BetweenPartsProps) {
+	const [shownAt] = useState(() => performance.now());
+
+	function handleClick({ detail, timeStamp }: MouseEvent) {
+		// The button has the focus, so one Space too many would press it.
+		// Clicks made with a key have a detail of 0.
+		if (detail === 0 && timeStamp - shownAt < IGNORE_KEYS_MS) return;
+		onContinue();
+	}
+
+	return (
+		<Computer
+			screen={
+				<>
+					<h2 className="font-screen text-[2.25em]">Good work!</h2>
+					<p className="text-[1.25em]">Next: {nextTitle}</p>
+				</>
+			}
+			controls={
+				<Button autoFocus size="inline" onClick={handleClick}>
+					Continue
+				</Button>
+			}
+			keyboard={<Keyboard coloured={keys} />}
 		/>
 	);
 }

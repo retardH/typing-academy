@@ -22,7 +22,9 @@ export function TypingLine({ text, typed, missed = false }: TypingLineProps) {
 						index === typed && "bg-glow text-screen",
 						index === typed &&
 							missed &&
-							"bg-red underline decoration-4 underline-offset-8 motion-safe:animate-nudge",
+							// The bar sits below the box, clear of tails such as j's. It is a
+							// border so that it still shows in forced colours.
+							"bg-red after:absolute after:inset-x-0 after:top-[calc(100%+0.06em)] after:rounded-full after:border-[0.04em] after:border-red motion-safe:animate-nudge",
 					)}
 				>
 					{char}
