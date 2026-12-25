@@ -24,6 +24,9 @@ function LessonMap() {
 					<Link to="/practice" className="rounded-md underline">
 						Practice
 					</Link>
+					<Link to="/games/balloon-pop" className="rounded-md underline">
+						Balloon Pop
+					</Link>
 					<Link to="/" className="rounded-md underline">
 						Home
 					</Link>

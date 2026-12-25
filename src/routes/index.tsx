@@ -62,15 +62,26 @@ function Home() {
 								Change player
 							</Link>
 							{learned && (
-								<Link
-									to="/practice"
-									className={buttonVariants({
-										variant: "quiet",
-										size: "inline",
-									})}
-								>
-									Practice
-								</Link>
+								<>
+									<Link
+										to="/practice"
+										className={buttonVariants({
+											variant: "quiet",
+											size: "inline",
+										})}
+									>
+										Practice
+									</Link>
+									<Link
+										to="/games/balloon-pop"
+										className={buttonVariants({
+											variant: "quiet",
+											size: "inline",
+										})}
+									>
+										Games
+									</Link>
+								</>
 							)}
 							<Link
 								to="/lessons"

@@ -211,6 +211,21 @@
   }
 }
 
+/* A game's screen: 320 by 180 pixels, enlarged by a whole number so that they
+   all look the same size. Dense displays can also use half steps. */
+@utility game-size {
+  --step: 320px;
+  width: max(
+    320px,
+    round(down, min(100vw - 5rem, (100dvh - 13rem) * 16 / 9), var(--step))
+  );
+  aspect-ratio: 16 / 9;
+
+  @media (min-resolution: 2dppx) {
+    --step: 160px;
+  }
+}
+
 /* A raised plastic part. The border is only seen in forced colours, which
    drop shadows. */
 @utility plastic {

@@ -14,6 +14,7 @@ import { Route as LessonsRouteImport } from './routes/lessons'
 import { Route as PlayersRouteImport } from './routes/players'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as StylesRouteImport } from './routes/styles'
+import { Route as GamesBalloonPopRouteImport } from './routes/games.balloon-pop'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons_.$lessonId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const StylesRoute = StylesRouteImport.update({
   path: '/styles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesBalloonPopRoute = GamesBalloonPopRouteImport.update({
+  id: '/games/balloon-pop',
+  path: '/games/balloon-pop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
   id: '/lessons_/$lessonId',
   path: '/lessons/$lessonId',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
   '/styles': typeof StylesRoute
+  '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
   '/styles': typeof StylesRoute
+  '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
   '/styles': typeof StylesRoute
+  '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/lessons_/$lessonId': typeof LessonsLessonIdRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/players'
     | '/practice'
     | '/styles'
+    | '/games/balloon-pop'
     | '/lessons/$lessonId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/players'
     | '/practice'
     | '/styles'
+    | '/games/balloon-pop'
     | '/lessons/$lessonId'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/players'
     | '/practice'
     | '/styles'
+    | '/games/balloon-pop'
     | '/lessons_/$lessonId'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   PlayersRoute: typeof PlayersRoute
   PracticeRoute: typeof PracticeRoute
   StylesRoute: typeof StylesRoute
+  GamesBalloonPopRoute: typeof GamesBalloonPopRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StylesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/balloon-pop': {
+      id: '/games/balloon-pop'
+      path: '/games/balloon-pop'
+      fullPath: '/games/balloon-pop'
+      preLoaderRoute: typeof GamesBalloonPopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons_/$lessonId': {
       id: '/lessons_/$lessonId'
       path: '/lessons/$lessonId'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlayersRoute: PlayersRoute,
   PracticeRoute: PracticeRoute,
   StylesRoute: StylesRoute,
+  GamesBalloonPopRoute: GamesBalloonPopRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
 }
 export const routeTree = rootRouteImport
