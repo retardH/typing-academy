@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
+import { Choice } from "#/components/choice";
 import { Panel } from "#/components/panel";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { activeProfile, type Profile } from "#/domain/progress/progress";
 import { learnedKeys } from "#/domain/progress/unlock";
 import { BalloonGame } from "#/features/games/balloon-game";
 import { useProgress } from "#/features/progress/use-progress";
-import type { Mode } from "#/games/balloon-pop/round";
+import type { Level, Mode } from "#/games/balloon-pop/round";
 
 export const Route = createFileRoute("/games/balloon-pop")({
 	component: BalloonPopPage,
@@ -23,6 +24,12 @@ const MODES: { mode: Mode; title: string; about: string }[] = [
 		title: "Adventure",
 		about: "The balloons float up. Pop five waves of them.",
 	},
+];
+
+const LEVELS: { level: Level; label: string }[] = [
+	{ level: "easy", label: "Easy" },
+	{ level: "medium", label: "Medium" },
+	{ level: "hard", label: "Hard" },
 ];
 
 function BalloonPopPage() {
@@ -59,6 +66,7 @@ function GameLayout({ children }: { children: ReactNode }) {
 
 function Playing({ profile }: { profile: Profile }) {
 	const [mode, setMode] = useState<Mode | null>(null);
+	const [level, setLevel] = useState<Level>("easy");
 	const [run, setRun] = useState(0);
 	const learned = learnedKeys(profile);
 
@@ -72,6 +80,7 @@ function Playing({ profile }: { profile: Profile }) {
 				<BalloonGame
 					key={run}
 					mode={mode}
+					level={level}
 					profile={profile}
 					learned={learned}
 					onAgain={() => setRun(run + 1)}
@@ -113,6 +122,28 @@ function Playing({ profile }: { profile: Profile }) {
 								{title}
 							</h2>
 							<p className="text-lg">{about}</p>
+							{mode === "adventure" && (
+								<fieldset className="mt-5">
+									<legend className="mb-2 font-bold text-lg">
+										How fast do you want to start?
+									</legend>
+									<div className="flex flex-wrap gap-3">
+										{LEVELS.map(({ level: value, label }) => (
+											<Choice
+												key={value}
+												type="radio"
+												name="level"
+												value={value}
+												checked={level === value}
+												onChange={() => setLevel(value)}
+												className="bg-cap px-5 py-3 text-lg"
+											>
+												{label}
+											</Choice>
+										))}
+									</div>
+								</fieldset>
+							)}
 						</div>
 						<Button aria-describedby={mode} onClick={() => setMode(mode)}>
 							Play

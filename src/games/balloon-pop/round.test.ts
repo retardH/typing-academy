@@ -5,6 +5,8 @@ import { lessons } from "#/domain/curriculum/lessons";
 import { createTypingSession } from "#/domain/typing/session";
 import {
 	createBalloonRound,
+	FIRST_STEP,
+	type Level,
 	type Mode,
 	READABLE_HEIGHT,
 	RELAXED_POPS,
@@ -17,6 +19,7 @@ const FRAME = 50;
 
 function play({
 	mode = "adventure" as Mode,
+	level = undefined as Level | undefined,
 	learned = "fjdksla; ",
 	weak = "",
 	seed = 1,
@@ -27,6 +30,7 @@ function play({
 	const round = createBalloonRound({
 		session,
 		mode,
+		level,
 		learned,
 		weak,
 		random: createRandom(seed),
@@ -140,6 +144,29 @@ test("a good wave steps up and a poor one steps down", () => {
 	for (let i = 0; i < 4; i += 1) game.press("z");
 	game.popWave();
 	expect(full()).toBe(STEPS[0].balloons);
+});
+
+test.each<Level>([
+	"easy",
+	"medium",
+	"hard",
+])("%s starts at its own step and still changes from there", (level) => {
+	const game = play({ level });
+	/** Fills the sky, then measures it without popping any. */
+	const step = () => {
+		game.wait(9000);
+		const balloons = game.round.getBalloons();
+		const newest = balloons[balloons.length - 1];
+		const before = newest.height;
+		game.wait(FRAME);
+		const crossMs = Math.round(FRAME / (newest.height - before));
+		return { crossMs, balloons: balloons.length };
+	};
+	const first = FIRST_STEP[level];
+	expect(step()).toEqual(STEPS[first]);
+	for (let i = 0; i < 4; i += 1) game.press("z");
+	game.popWave();
+	expect(step()).toEqual(STEPS[Math.max(first - 1, 0)]);
 });
 
 test("a fair wave stays at the same step", () => {

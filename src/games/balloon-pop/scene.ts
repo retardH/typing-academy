@@ -4,24 +4,24 @@ import {
 	BALLOON,
 	BALLOON_COLOURS,
 	LETTER,
-	LETTERS,
-	type Paint,
-	POP_FRAMES,
+	LETTER_RISE,
+	POP,
 	paintBalloon,
 	paintLetter,
 	paintPop,
-	paintSky,
+	type Size,
 	SKY,
 } from "./pictures";
 import type { BalloonRound } from "./round";
 
-const POP_FRAME_MS = 70;
-const WOBBLE_MS = 300;
+const POP_MS = 260;
 
 type SceneOptions = {
 	session: TypingSession;
 	round: BalloonRound;
-	/** Leaves out bobbing and wobbling. */
+	/** Every key that can come up. */
+	letters: string;
+	/** Leaves out bobbing and flying drops. */
 	reducedMotion: boolean;
 	onReady: () => void;
 };
@@ -39,35 +39,27 @@ class BalloonScene extends Phaser.Scene {
 	private readonly drawn = new Map<string, Drawn>();
 	/** Runs only while the learner can type. */
 	private clock = 0;
-	private wobbleUntil = 0;
 
-	constructor(options: SceneOptions) {
+	constructor(
+		options: SceneOptions,
+		/** Canvas pixels in one unit of `SKY`. */
+		private readonly zoom: number,
+	) {
 		super("balloons");
 		this.options = options;
 	}
 
 	create() {
-		this.paint("sky", SKY, paintSky);
-		for (const char of LETTERS)
-			this.paint(`letter-${char}`, LETTER, (paint) => paintLetter(paint, char));
+		const { letters, onReady } = this.options;
+		for (const char of letters)
+			this.paint(`letter-${char}`, LETTER, (to) => paintLetter(to, char));
 		for (const [index, colours] of BALLOON_COLOURS.entries()) {
-			this.paint(`balloon-${index}`, BALLOON, (paint) =>
-				paintBalloon(paint, colours),
+			this.paint(`balloon-${index}`, BALLOON, (to) =>
+				paintBalloon(to, colours),
 			);
-			for (let frame = 0; frame < POP_FRAMES; frame += 1)
-				this.paint(`pop-${index}-${frame}`, BALLOON, (paint) =>
-					paintPop(paint, colours, frame),
-				);
+			this.paint(`pop-${index}`, POP, (to) => paintPop(to, colours));
 		}
-		this.add.image(0, 0, "sky").setOrigin(0);
 
-		const { session, reducedMotion, onReady } = this.options;
-		const unsubscribe = session.on(({ type }) => {
-			if (type === "mistake" && !reducedMotion)
-				this.wobbleUntil = this.clock + WOBBLE_MS;
-		});
-		// Destroying the game does not shut its scenes down first.
-		this.events.once(Phaser.Scenes.Events.DESTROY, unsubscribe);
 		onReady();
 	}
 
@@ -76,22 +68,18 @@ class BalloonScene extends Phaser.Scene {
 		if (session.getState().status === "running") this.clock += delta;
 		round.advance(delta);
 
-		const wobble =
-			this.clock < this.wobbleUntil
-				? Math.round(Math.sin(this.clock / 20) * 2)
-				: 0;
 		const gone = new Set(this.drawn.keys());
 		for (const { id, char, x, height } of round.getBalloons()) {
 			gone.delete(id);
 			const { box, phase } = this.drawn.get(id) ?? this.addBalloon(id, char);
 			const bob =
 				round.mode === "relaxed" && !reducedMotion
-					? Math.round(Math.sin(this.clock / 700 + phase) * 3)
+					? Math.sin(this.clock / 700 + phase) * 10
 					: 0;
 			const travel = SKY.height + BALLOON.height;
 			box.setPosition(
-				Math.round(x * SKY.width) + wobble,
-				Math.round(SKY.height + BALLOON.height / 2 - height * travel) + bob,
+				x * SKY.width * this.zoom,
+				(SKY.height + BALLOON.height / 2 - height * travel + bob) * this.zoom,
 			);
 		}
 		for (const id of gone) this.pop(id);
@@ -101,7 +89,7 @@ class BalloonScene extends Phaser.Scene {
 		const colour = Number(id) % BALLOON_COLOURS.length;
 		const box = this.add.container(0, 0, [
 			this.add.image(0, 0, `balloon-${colour}`),
-			this.add.image(0, -5, `letter-${char}`),
+			this.add.image(0, -LETTER_RISE * this.zoom, `letter-${char}`),
 		]);
 		const drawn = { box, colour, phase: Number(id) * 2 };
 		this.drawn.set(id, drawn);
@@ -114,34 +102,47 @@ class BalloonScene extends Phaser.Scene {
 		this.drawn.delete(id);
 		const { x, y } = drawn.box;
 		drawn.box.destroy();
-		const burst = this.add.image(x, y, `pop-${drawn.colour}-0`);
-		for (let frame = 1; frame <= POP_FRAMES; frame += 1)
-			this.time.delayedCall(frame * POP_FRAME_MS, () => {
-				if (frame === POP_FRAMES) burst.destroy();
-				else burst.setTexture(`pop-${drawn.colour}-${frame}`);
-			});
+		const drops = this.add.image(
+			x,
+			y - LETTER_RISE * this.zoom,
+			`pop-${drawn.colour}`,
+		);
+		this.tweens.add({
+			targets: drops,
+			alpha: { from: 1, to: 0 },
+			scale: this.options.reducedMotion ? 0.8 : { from: 0.5, to: 1 },
+			duration: POP_MS,
+			onComplete: () => drops.destroy(),
+		});
 	}
 
 	private paint(
 		key: string,
-		{ width, height }: { width: number; height: number },
-		draw: (paint: Paint) => void,
+		{ width, height }: Size,
+		draw: (context: CanvasRenderingContext2D) => void,
 	) {
-		const texture = this.textures.createCanvas(key, width, height);
+		const texture = this.textures.createCanvas(
+			key,
+			Math.ceil(width * this.zoom),
+			Math.ceil(height * this.zoom),
+		);
 		if (!texture) return;
-		const { context } = texture;
-		draw((colour, x, y, w, h) => {
-			context.fillStyle = colour;
-			context.fillRect(x, y, w, h);
-		});
+		texture.context.scale(this.zoom, this.zoom);
+		draw(texture.context);
 		texture.refresh();
 	}
 }
 
 export function startPhaser(parent: HTMLElement, options: SceneOptions) {
+	// As many pixels as the screen will show, so that the letters are sharp.
+	const width = Math.round(
+		parent.clientWidth * Math.min(window.devicePixelRatio, 2),
+	);
+	const zoom = width / SKY.width;
 	return new Phaser.Game({
 		type: Phaser.AUTO,
-		pixelArt: true,
+		// The page draws the meadow behind the canvas.
+		transparent: true,
 		banner: false,
 		// The typing session does this. Phaser must not listen as well.
 		input: false,
@@ -149,12 +150,11 @@ export function startPhaser(parent: HTMLElement, options: SceneOptions) {
 		audio: { noAudio: true },
 		scale: {
 			parent,
-			// CSS gives the parent a size that keeps the pixels even.
 			mode: Phaser.Scale.FIT,
 			expandParent: false,
-			width: SKY.width,
-			height: SKY.height,
+			width,
+			height: Math.round(SKY.height * zoom),
 		},
-		scene: new BalloonScene(options),
+		scene: new BalloonScene(options, zoom),
 	});
 }

@@ -3,6 +3,7 @@ import { pick, type Random } from "#/domain/challenges/random";
 import type { TypingSession } from "#/domain/typing/session";
 
 export type Mode = "relaxed" | "adventure";
+export type Level = "easy" | "medium" | "hard";
 
 export type Balloon = {
 	id: string;
@@ -28,6 +29,13 @@ export const STEPS = [
 	{ crossMs: 6_000, balloons: 6 },
 ];
 
+/** Where an adventure starts in `STEPS`. It moves on from there as usual. */
+export const FIRST_STEP: Record<Level, number> = {
+	easy: 0,
+	medium: 2,
+	hard: 4,
+};
+
 /** How high a balloon is once its letter can be read. */
 export const READABLE_HEIGHT = 0.14;
 
@@ -46,6 +54,8 @@ type RoundOptions = {
 	/** Should ignore case. The round adds the targets and ends the session. */
 	session: TypingSession;
 	mode: Mode;
+	/** For adventures only. */
+	level?: Level;
 	/** Every key the learner has reached. Space is left out. */
 	learned: string;
 	/** Learned keys that are often missed. */
@@ -62,6 +72,7 @@ export type BalloonRound = ReturnType<typeof createBalloonRound>;
 export function createBalloonRound({
 	session,
 	mode,
+	level = "easy",
 	learned,
 	weak,
 	random,
@@ -77,7 +88,7 @@ export function createBalloonRound({
 	const balloons = new Map<string, Balloon>();
 	let made = 0;
 	let wave = 1;
-	let step = 0;
+	let step = FIRST_STEP[level];
 	/** Balloons still to come in this wave, or in a relaxed round. */
 	let toMake = relaxed ? RELAXED_POPS : WAVE_SIZE;
 	let sinceLastMs = Number.POSITIVE_INFINITY;

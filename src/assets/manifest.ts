@@ -24,6 +24,42 @@ export const assets: AssetEntry[] = [
 		modifications: "None",
 	},
 	{
+		name: "Background Elements Remastered",
+		author: "Kenney",
+		sourceUrl: "https://kenney.nl/assets/background-elements-remastered",
+		license: "CC0-1.0",
+		licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+		checkedOn: "2026-12-25",
+		files: ["public/assets/balloon-pop/meadow.svg"],
+		modifications:
+			"One scene from vector_backgrounds.svg, cropped to 16:9, without its three large trees.",
+	},
+	{
+		name: "Interface Sounds",
+		author: "Kenney",
+		sourceUrl: "https://kenney.nl/assets/interface-sounds",
+		license: "CC0-1.0",
+		licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+		checkedOn: "2026-12-25",
+		files: [
+			"public/assets/sounds/pop.wav",
+			"public/assets/sounds/mistake.wav",
+			"public/assets/sounds/wave.wav",
+		],
+		modifications:
+			"drop_003, error_004 and confirmation_001, converted to mono WAV and renamed.",
+	},
+	{
+		name: "Music Jingles",
+		author: "Kenney",
+		sourceUrl: "https://kenney.nl/assets/music-jingles",
+		license: "CC0-1.0",
+		licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+		checkedOn: "2026-12-25",
+		files: ["public/assets/sounds/finish.wav"],
+		modifications: "jingles_STEEL02, converted to 22 kHz mono WAV and renamed.",
+	},
+	{
 		name: "Righteous",
 		author: "Astigmatic",
 		sourceUrl: "https://fonts.google.com/specimen/Righteous",

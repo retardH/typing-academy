@@ -1,7 +1,10 @@
 import type { TypingSession } from "#/domain/typing/session";
+import { LETTER_FONT } from "./pictures";
 import type { BalloonRound } from "./round";
 
 type Options = {
+	/** Every key that can come up. */
+	letters: string;
 	reducedMotion: boolean;
 	onReady: () => void;
 	/** Phaser could not be downloaded or started. */
@@ -21,8 +24,11 @@ export function createGame(
 	let game: { destroy: (removeCanvas: boolean) => void } | null = null;
 	let destroyed = false;
 
-	import("./scene")
-		.then(({ startPhaser }) => {
+	// A canvas does not wait for fonts. Without this one, another is used.
+	const font = document.fonts.load(LETTER_FONT).catch(() => []);
+
+	Promise.all([import("./scene"), font])
+		.then(([{ startPhaser }]) => {
 			if (!destroyed)
 				game = startPhaser(parent, { session, round, ...options });
 		})

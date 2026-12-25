@@ -1,136 +1,92 @@
 /**
- * Simple art drawn from code. Task 5.4 replaces it or finishes it.
- * One unit is one game pixel.
+ * The balloons and their letters, drawn from code so that they are sharp at
+ * any size. All lengths are in the units of `SKY`.
  */
-export type Paint = (
-	colour: string,
-	x: number,
-	y: number,
-	width: number,
-	height: number,
-) => void;
+export type Size = { width: number; height: number };
 
-export const SKY = { width: 320, height: 180 };
-export const BALLOON = { width: 28, height: 40 };
-export const LETTER = { width: 16, height: 18 };
-export const POP_FRAMES = 3;
+export const SKY: Size = { width: 1280, height: 720 };
+/** Includes the string. */
+export const BALLOON: Size = { width: 168, height: 240 };
+export const LETTER: Size = { width: 140, height: 140 };
+export const POP: Size = { width: 260, height: 260 };
+/** From the middle of a balloon's picture up to the middle of its round part. */
+export const LETTER_RISE = 26;
 
-/** Not the finger colours, because a balloon's colour means nothing. */
+export const INK = "#2a2433";
+
+/**
+ * Pale, so that the letters stand out. Not the finger colours, because a
+ * balloon's colour means nothing.
+ */
 export const BALLOON_COLOURS = [
-	{ body: "#e87fb4", edge: "#b34f83", shine: "#f9c3dc" },
-	{ body: "#43b3a5", edge: "#24786d", shine: "#a5e3da" },
-	{ body: "#f3efe2", edge: "#b9ae92", shine: "#ffffff" },
-	{ body: "#8b84c9", edge: "#5a5398", shine: "#c9c5ee" },
+	{ body: "#f8abd0", edge: "#e07fb0" },
+	{ body: "#86dacb", edge: "#4fb7a6" },
+	{ body: "#fff3cf", edge: "#e5cf94" },
+	{ body: "#c6bff5", edge: "#9d92e0" },
 ];
 
-const INK = "#2a2433";
-const PAPER = "#fbf7ec";
+type Colours = (typeof BALLOON_COLOURS)[number];
 
-// Five wide and seven high. Capitals, as on the keys.
-const GLYPHS: Record<string, string> = {
-	a: ".###. #...# #...# ##### #...# #...# #...#",
-	b: "####. #...# #...# ####. #...# #...# ####.",
-	c: ".#### #.... #.... #.... #.... #.... .####",
-	d: "####. #...# #...# #...# #...# #...# ####.",
-	e: "##### #.... #.... ####. #.... #.... #####",
-	f: "##### #.... #.... ####. #.... #.... #....",
-	g: ".#### #.... #.... #..## #...# #...# .####",
-	h: "#...# #...# #...# ##### #...# #...# #...#",
-	i: "##### ..#.. ..#.. ..#.. ..#.. ..#.. #####",
-	j: "..### ...#. ...#. ...#. ...#. #..#. .##..",
-	k: "#...# #..#. #.#.. ##... #.#.. #..#. #...#",
-	l: "#.... #.... #.... #.... #.... #.... #####",
-	m: "#...# ##.## #.#.# #.#.# #...# #...# #...#",
-	n: "#...# ##..# #.#.# #.#.# #..## #...# #...#",
-	o: ".###. #...# #...# #...# #...# #...# .###.",
-	p: "####. #...# #...# ####. #.... #.... #....",
-	q: ".###. #...# #...# #...# #.#.# #..#. .##.#",
-	r: "####. #...# #...# ####. #.#.. #..#. #...#",
-	s: ".#### #.... #.... .###. ....# ....# ####.",
-	t: "##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..",
-	u: "#...# #...# #...# #...# #...# #...# .###.",
-	v: "#...# #...# #...# #...# #...# .#.#. ..#..",
-	w: "#...# #...# #...# #.#.# #.#.# ##.## #...#",
-	x: "#...# #...# .#.#. ..#.. .#.#. #...# #...#",
-	y: "#...# #...# .#.#. ..#.. ..#.. ..#.. ..#..",
-	z: "##### ....# ...#. ..#.. .#... #.... #####",
-	";": "..... .##.. .##.. ..... .##.. .##.. .#...",
-	",": "..... ..... ..... ..... .##.. .##.. .#...",
-	".": "..... ..... ..... ..... ..... .##.. .##..",
-	"/": "....# ....# ...#. ..#.. .#... #.... #....",
-};
+/** Capitals, as on the keys. The page's reading font keeps them distinct. */
+export const LETTER_FONT = '700 128px "Atkinson Hyperlegible Next", sans-serif';
 
-export const LETTERS = Object.keys(GLYPHS);
-
-/** A letter at twice its size on a plain patch, so any balloon can hold it. */
-export function paintLetter(paint: Paint, char: string) {
-	paint(PAPER, 1, 0, LETTER.width - 2, LETTER.height);
-	paint(PAPER, 0, 1, LETTER.width, LETTER.height - 2);
-	for (const [y, row] of GLYPHS[char].split(" ").entries())
-		for (const [x, cell] of [...row].entries())
-			if (cell === "#") paint(INK, 3 + x * 2, 2 + y * 2, 2, 2);
-}
-
-/** Paints an oval, one row at a time. */
-function paintOval(
-	paint: Paint,
-	colour: string,
-	[left, top, width, height]: [number, number, number, number],
-) {
-	for (let row = 0; row < height; row += 1) {
-		const fromMiddle = ((row + 0.5) / height) * 2 - 1;
-		const half = Math.round((width / 2) * Math.sqrt(1 - fromMiddle ** 2));
-		paint(colour, left + width / 2 - half, top + row, half * 2, 1);
-	}
+export function paintLetter(context: CanvasRenderingContext2D, char: string) {
+	context.font = LETTER_FONT;
+	context.textAlign = "center";
+	context.fillStyle = INK;
+	// One baseline for all, so that a comma sits low, as it does in a line.
+	const capHeight = context.measureText("H").actualBoundingBoxAscent;
+	context.fillText(
+		char.toUpperCase(),
+		LETTER.width / 2,
+		(LETTER.height + capHeight) / 2,
+	);
 }
 
 export function paintBalloon(
-	paint: Paint,
-	{ body, edge, shine }: (typeof BALLOON_COLOURS)[number],
+	context: CanvasRenderingContext2D,
+	{ body, edge }: Colours,
 ) {
-	paintOval(paint, edge, [0, 0, 28, 31]);
-	paintOval(paint, body, [1, 1, 26, 27]);
-	paint(shine, 6, 4, 5, 2);
-	paint(shine, 4, 6, 3, 4);
-	paint(edge, 12, 31, 4, 2);
-	paint(edge, 14, 33, 1, 3);
-	paint(edge, 13, 36, 1, 2);
-	paint(edge, 14, 38, 1, 2);
+	const string = new Path2D("M84 200C98 212 70 222 84 238");
+	context.strokeStyle = INK;
+	context.lineWidth = 3;
+	context.lineCap = "round";
+	context.stroke(string);
+
+	const knot = new Path2D("M84 184L97 203Q84 197 71 203Z");
+	context.fillStyle = edge;
+	context.fill(knot);
+
+	const round = new Path2D(
+		"M84 190C46 180 3 140 3 86C3 38 39 3 84 3C129 3 165 38 165 86C165 140 122 180 84 190Z",
+	);
+	context.fill(round);
+	// The same shape, moved up and left, leaves a darker lower edge.
+	context.save();
+	context.clip(round);
+	context.translate(-7, -9);
+	context.fillStyle = body;
+	context.fill(round);
+	context.restore();
+
+	context.fillStyle = "#ffffff";
+	context.beginPath();
+	context.ellipse(38, 42, 9, 20, 0.7, 0, Math.PI * 2);
+	context.fill();
 }
 
-/** Pieces flying out, thinner in each frame. */
+/** Drops flying out from where a balloon was. */
 export function paintPop(
-	paint: Paint,
-	{ body, edge }: (typeof BALLOON_COLOURS)[number],
-	frame: number,
+	context: CanvasRenderingContext2D,
+	{ body, edge }: Colours,
 ) {
-	const pieces = 8;
-	const size = POP_FRAMES + 1 - frame;
-	const distance = 6 + frame * 4;
-	for (let piece = 0; piece < pieces; piece += 1) {
-		const angle = (piece / pieces) * Math.PI * 2;
-		paint(
-			piece % 2 ? body : edge,
-			Math.round(14 + Math.cos(angle) * distance - size / 2),
-			Math.round(15 + Math.sin(angle) * distance - size / 2),
-			size,
-			size,
-		);
+	const drops = 10;
+	context.translate(POP.width / 2, POP.height / 2);
+	for (let drop = 0; drop < drops; drop += 1) {
+		context.rotate((Math.PI * 2) / drops);
+		context.fillStyle = drop % 2 ? body : edge;
+		context.beginPath();
+		context.ellipse(0, drop % 2 ? -108 : -86, 11, 20, 0, 0, Math.PI * 2);
+		context.fill();
 	}
-}
-
-export function paintSky(paint: Paint) {
-	paint("#bfe5ee", 0, 0, SKY.width, SKY.height);
-	for (const [x, y] of [
-		[30, 28],
-		[212, 18],
-		[138, 62],
-		[270, 82],
-	]) {
-		paint("#e6f6f8", x, y + 5, 44, 7);
-		paint("#e6f6f8", x + 8, y, 24, 5);
-	}
-	paintOval(paint, "#9fd3b0", [-60, 142, 220, 90]);
-	paintOval(paint, "#9fd3b0", [170, 148, 220, 90]);
-	paintOval(paint, "#84c09a", [60, 158, 210, 70]);
 }
