@@ -26,7 +26,10 @@ function Home() {
 				screen={
 					profile ? (
 						<div className="flex flex-wrap items-center justify-center gap-[1.5em] text-left">
-							<AvatarPicture avatar={profile.avatar} pixel={6} />
+							<AvatarPicture
+								avatar={profile.avatar}
+								className="h-[6em] w-[6em]"
+							/>
 							<div>
 								<p className="font-screen text-[2.25em]">
 									Hello, {profile.name}!
