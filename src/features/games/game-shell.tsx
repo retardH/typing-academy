@@ -10,15 +10,14 @@ import { Modal } from "#/components/modal";
 import { Button } from "#/components/ui/button";
 import { recordPractice } from "#/domain/progress/progress";
 import type { SessionResult, TypingSession } from "#/domain/typing/session";
-import { updateProgress } from "#/features/progress/use-progress";
+import {
+	changeSettings,
+	updateProgress,
+	useProgress,
+} from "#/features/progress/use-progress";
 import type { StartGame } from "#/games/shared/mount";
 import { connectKeyboard } from "#/platform/keyboard";
-import {
-	isSoundOn,
-	playSound,
-	prepareSounds,
-	setSoundOn,
-} from "#/platform/sound";
+import { playSound, prepareSounds, setSoundOn } from "#/platform/sound";
 import { GameResults } from "./game-results";
 
 /** What every game's page is told about a run. */
@@ -69,7 +68,7 @@ export function GameShell({
 	const [completed, setCompleted] = useState(0);
 	const [missed, setMissed] = useState<string | null>(null);
 	const [result, setResult] = useState<SessionResult | null>(null);
-	const [sound, setSound] = useState(isSoundOn);
+	const { sound, motion } = useProgress().progress.settings;
 	const screen = useRef<HTMLDivElement>(null);
 	const done = useEffectEvent((finished: SessionResult) => {
 		if (finished.correct + finished.mistakes === 0) return onChange();
@@ -78,6 +77,14 @@ export function GameShell({
 		playSound("finish");
 		updateProgress((latest) => recordPractice(latest, profileId, finished));
 	});
+
+	const isMotionReduced = useEffectEvent(
+		() =>
+			motion === "less" ||
+			matchMedia("(prefers-reduced-motion: reduce)").matches,
+	);
+
+	useEffect(() => setSoundOn(sound), [sound]);
 
 	useEffect(() => {
 		if (!screen.current) return;
@@ -101,7 +108,7 @@ export function GameShell({
 			onBackspace: () => session.release(),
 		});
 		const game = start(screen.current, {
-			reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+			reducedMotion: isMotionReduced(),
 			onReady: () => setLoading("ready"),
 			onError: () => setLoading("failed"),
 		});
@@ -117,11 +124,6 @@ export function GameShell({
 		setPlaying(true);
 		session.start();
 		session.resume(performance.now());
-	}
-
-	function toggleSound() {
-		setSoundOn(!sound);
-		setSound(!sound);
 	}
 
 	const finish = () => session.finish(performance.now());
@@ -166,7 +168,7 @@ export function GameShell({
 					{status({ completed, missed, over: result !== null })}
 					<Button
 						variant="quiet"
-						onClick={toggleSound}
+						onClick={() => changeSettings({ sound: !sound })}
 						className="ml-auto min-w-40 gap-2 px-5"
 					>
 						{sound ? (

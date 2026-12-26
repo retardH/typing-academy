@@ -4,12 +4,12 @@ import { parseProgress } from "./parse";
 import {
 	activeProfile,
 	addProfile,
+	editProfile,
 	emptyProgress,
 	MAX_PROFILES,
 	recordLesson,
 	recordPractice,
 	removeProfile,
-	renameProfile,
 	selectProfile,
 	skipLesson,
 	starsFor,
@@ -41,10 +41,13 @@ describe("profiles", () => {
 		expect(addProfile(full, { name: "y", avatar: "cat" })).toBe(full);
 	});
 
-	test("rename, select and remove touch only one profile", () => {
-		expect(renameProfile(both, "1", "Max").profiles.map((p) => p.name)).toEqual(
-			["Max", "Ada"],
-		);
+	test("edit, select and remove touch only one profile", () => {
+		const edited = editProfile(both, "1", { name: " Max ", avatar: "frog" });
+		expect(edited.profiles).toEqual([
+			{ ...both.profiles[0], name: "Max", avatar: "frog" },
+			both.profiles[1],
+		]);
+		expect(editProfile(both, "1", { name: " ", avatar: "frog" })).toBe(both);
 		expect(selectProfile(both, "1").activeProfileId).toBe("1");
 		expect(selectProfile(both, "9")).toBe(both);
 		expect(removeProfile(both, "1").activeProfileId).toBe("2");
@@ -160,6 +163,29 @@ describe("parsing", () => {
 		expect(
 			parseProgress(JSON.stringify({ ...sam, profiles: [bad] })),
 		).toBeNull();
+	});
+
+	test("saves made before settings existed get the defaults", () => {
+		const { settings: _, ...old } = saved;
+		expect(parseProgress(JSON.stringify(old))).toEqual(saved);
+	});
+
+	test.each([
+		null,
+		7,
+		[],
+		{ sound: "loud", level: "wild", motion: 1 },
+	])("settings of %j do not cost anyone their progress", (settings) => {
+		expect(parseProgress(JSON.stringify({ ...saved, settings }))).toEqual(
+			saved,
+		);
+	});
+
+	test("keeps the good settings beside a bad one", () => {
+		const settings = { sound: false, level: "wild", motion: "less" };
+		expect(
+			parseProgress(JSON.stringify({ ...saved, settings }))?.settings,
+		).toEqual({ sound: false, level: "easy", motion: "less" });
 	});
 
 	test("refuses broken JSON", () => {

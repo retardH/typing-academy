@@ -9,6 +9,7 @@ import {
 } from "#/domain/progress/progress";
 import { nextLesson } from "#/domain/progress/unlock";
 import { LessonTile } from "#/features/lesson/lesson-tile";
+import { NeedsProfile } from "#/features/profile/needs-profile";
 import { updateProgress, useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/lessons")({ component: LessonMap });
@@ -32,16 +33,7 @@ function LessonMap() {
 					</Link>
 				</nav>
 			</div>
-			{loaded && !profile && (
-				<Panel className="grid justify-items-start gap-6">
-					<p className="text-xl">
-						Choose a player first, to see their lessons.
-					</p>
-					<Link to="/players" className={buttonVariants()}>
-						Choose a player
-					</Link>
-				</Panel>
-			)}
+			{loaded && !profile && <NeedsProfile />}
 			{loaded && profile && (
 				<>
 					<UpNext profile={profile} />

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { Progress } from "#/domain/progress/progress";
+import type { Settings } from "#/domain/progress/settings";
 import { createProgressStore, notLoaded } from "#/platform/progress-store";
 
 let store: ReturnType<typeof createProgressStore> | undefined;
@@ -20,4 +21,15 @@ export function useProgress() {
 
 export function updateProgress(change: (progress: Progress) => Progress) {
 	getStore().update(change);
+}
+
+export function changeSettings(change: Partial<Settings>) {
+	updateProgress((latest) => ({
+		...latest,
+		settings: { ...latest.settings, ...change },
+	}));
+}
+
+export function resetProgress() {
+	getStore().reset();
 }

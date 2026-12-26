@@ -11,8 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LessonsRouteImport } from './routes/lessons'
-import { Route as PlayersRouteImport } from './routes/players'
 import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StylesRouteImport } from './routes/styles'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesBalloonPopRouteImport } from './routes/games.balloon-pop'
@@ -29,14 +30,19 @@ const LessonsRoute = LessonsRouteImport.update({
   path: '/lessons',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlayersRoute = PlayersRouteImport.update({
-  id: '/players',
-  path: '/players',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PracticeRoute = PracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StylesRoute = StylesRouteImport.update({
@@ -68,8 +74,9 @@ const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/lessons': typeof LessonsRoute
-  '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
@@ -79,8 +86,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/lessons': typeof LessonsRoute
-  '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
@@ -91,8 +99,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/lessons': typeof LessonsRoute
-  '/players': typeof PlayersRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
@@ -104,8 +113,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/lessons'
-    | '/players'
     | '/practice'
+    | '/profile'
+    | '/settings'
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
@@ -115,8 +125,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/lessons'
-    | '/players'
     | '/practice'
+    | '/profile'
+    | '/settings'
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
@@ -126,8 +137,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/lessons'
-    | '/players'
     | '/practice'
+    | '/profile'
+    | '/settings'
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
@@ -138,8 +150,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LessonsRoute: typeof LessonsRoute
-  PlayersRoute: typeof PlayersRoute
   PracticeRoute: typeof PracticeRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
   StylesRoute: typeof StylesRoute
   GamesBalloonPopRoute: typeof GamesBalloonPopRoute
   GamesCosmicRescueRoute: typeof GamesCosmicRescueRoute
@@ -163,18 +176,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LessonsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/players': {
-      id: '/players'
-      path: '/players'
-      fullPath: '/players'
-      preLoaderRoute: typeof PlayersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/practice': {
       id: '/practice'
       path: '/practice'
       fullPath: '/practice'
       preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/styles': {
@@ -218,8 +238,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LessonsRoute: LessonsRoute,
-  PlayersRoute: PlayersRoute,
   PracticeRoute: PracticeRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
   StylesRoute: StylesRoute,
   GamesBalloonPopRoute: GamesBalloonPopRoute,
   GamesCosmicRescueRoute: GamesCosmicRescueRoute,

@@ -1,5 +1,7 @@
+import type { Level } from "#/domain/progress/settings";
+
+export type { Level };
 export type Mode = "relaxed" | "adventure";
-export type Level = "easy" | "medium" | "hard";
 
 /** Every game has five steps. An adventure starts here and moves on as usual. */
 export const FIRST_STEP: Record<Level, number> = {

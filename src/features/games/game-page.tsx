@@ -1,19 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
-import { Choice } from "#/components/choice";
 import { Panel } from "#/components/panel";
-import { Button, buttonVariants } from "#/components/ui/button";
+import { Button } from "#/components/ui/button";
 import { activeProfile, type Profile } from "#/domain/progress/progress";
 import { learnedKeys } from "#/domain/progress/unlock";
+import { NeedsProfile } from "#/features/profile/needs-profile";
 import { useProgress } from "#/features/progress/use-progress";
+import { LevelChoice } from "#/features/settings/level-choice";
 import type { Level, Mode } from "#/games/shared/difficulty";
 import type { GameRunProps } from "./game-shell";
-
-const LEVELS: { level: Level; label: string }[] = [
-	{ level: "easy", label: "Easy" },
-	{ level: "medium", label: "Medium" },
-	{ level: "hard", label: "Hard" },
-];
 
 const GAMES_LINK = (
 	<Link to="/games" className="rounded-md underline">
@@ -50,14 +45,7 @@ export function GamePage(props: GamePageProps) {
 		return <Playing key={profile.id} profile={profile} {...props} />;
 	return (
 		<GameLayout title={props.title} nav={GAMES_LINK}>
-			{loaded && (
-				<Panel className="grid justify-items-start gap-6">
-					<p className="text-xl">Choose a player first, to see their keys.</p>
-					<Link to="/players" className={buttonVariants()}>
-						Choose a player
-					</Link>
-				</Panel>
-			)}
+			{loaded && <NeedsProfile />}
 		</GameLayout>
 	);
 }
@@ -97,7 +85,7 @@ function Playing({
 	children,
 }: GamePageProps & { profile: Profile }) {
 	const [mode, setMode] = useState<Mode | null>(null);
-	const [level, setLevel] = useState<Level>("easy");
+	const { level } = useProgress().progress.settings;
 	const [run, setRun] = useState(0);
 	const learned = learnedKeys(profile);
 
@@ -146,21 +134,7 @@ function Playing({
 						<legend className="mb-2 font-bold text-lg">
 							How fast do you want to start?
 						</legend>
-						<div className="flex flex-wrap gap-3">
-							{LEVELS.map(({ level: value, label }) => (
-								<Choice
-									key={value}
-									type="radio"
-									name="level"
-									value={value}
-									checked={level === value}
-									onChange={() => setLevel(value)}
-									className="bg-cap px-5 py-3 text-lg"
-								>
-									{label}
-								</Choice>
-							))}
-						</div>
+						<LevelChoice />
 					</fieldset>
 				</ModePanel>
 			</div>

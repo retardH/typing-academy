@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { useProgress } from "#/features/progress/use-progress";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -50,8 +51,10 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const { motion } = useProgress().progress.settings;
 	return (
-		<html lang="en">
+		// styles.css turns off extra movement when this says "less".
+		<html lang="en" data-motion={motion}>
 			<head>
 				<HeadContent />
 			</head>

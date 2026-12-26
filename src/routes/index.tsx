@@ -5,7 +5,7 @@ import { buttonVariants } from "#/components/ui/button";
 import { KEY_ROWS } from "#/domain/curriculum/keyboard";
 import { activeProfile } from "#/domain/progress/progress";
 import { learnedKeys, nextLesson } from "#/domain/progress/unlock";
-import { AvatarPicture } from "#/features/players/avatar-picture";
+import { AvatarPicture } from "#/features/profile/avatar-picture";
 import { useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -18,20 +18,32 @@ function Home() {
 	const next = profile && nextLesson(profile);
 	const learned = profile ? learnedKeys(profile) : "";
 	return (
-		<main className="grid min-h-dvh content-center gap-6 px-4 py-6 md:px-0">
+		<main className="relative grid min-h-dvh content-center gap-6 px-4 py-6 md:px-0">
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
 				Retro Typing Academy
 			</h1>
+			<nav className="absolute top-4 right-6 flex gap-6 text-lg">
+				<Link to="/profile" className="rounded-md underline">
+					Profile
+				</Link>
+				<Link to="/settings" className="rounded-md underline">
+					Settings
+				</Link>
+			</nav>
 			<Computer
 				screen={
 					profile ? (
-						<div className="flex flex-wrap items-center justify-center gap-[1.5em] text-left">
+						<Link
+							to="/profile"
+							aria-label={`Hello, ${profile.name}! Your profile`}
+							className="group flex flex-wrap items-center justify-center gap-[1.5em] rounded-[1em] p-[0.5em] text-left [--focus:var(--glow)]"
+						>
 							<AvatarPicture
 								avatar={profile.avatar}
 								className="h-[6em] w-[6em]"
 							/>
 							<div>
-								<p className="font-screen text-[2.25em]">
+								<p className="font-screen text-[2.25em] group-hover:underline">
 									Hello, {profile.name}!
 								</p>
 								<p className="mt-[0.25em] text-glow-dim text-[1.125em]">
@@ -40,7 +52,7 @@ function Home() {
 										: "Learn keys to colour in your keyboard."}
 								</p>
 							</div>
-						</div>
+						</Link>
 					) : (
 						<>
 							<p className="font-screen text-[2.25em]">Ready to type?</p>
@@ -55,12 +67,6 @@ function Home() {
 					loaded &&
 					(profile ? (
 						<>
-							<Link
-								to="/players"
-								className={buttonVariants({ variant: "quiet", size: "inline" })}
-							>
-								Change player
-							</Link>
 							{learned && (
 								<>
 									<Link
@@ -103,7 +109,7 @@ function Home() {
 							)}
 						</>
 					) : (
-						<Link to="/players" className={buttonVariants({ size: "inline" })}>
+						<Link to="/profile" className={buttonVariants({ size: "inline" })}>
 							Start
 						</Link>
 					))

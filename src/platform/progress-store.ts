@@ -79,5 +79,18 @@ export function createProgressStore(win: Window) {
 			}
 			set({ loaded: true, canSave, progress });
 		},
+
+		/** Deletes everything, with any unreadable saves that were set aside. */
+		reset() {
+			let canSave = true;
+			try {
+				const { localStorage } = win;
+				for (const key of Object.keys(localStorage))
+					if (key.startsWith(STORAGE_KEY)) localStorage.removeItem(key);
+			} catch {
+				canSave = false;
+			}
+			set({ loaded: true, canSave, progress: emptyProgress });
+		},
 	};
 }

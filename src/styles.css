@@ -3,6 +3,15 @@
 
 @import 'tw-animate-css';
 
+/* Extra movement needs both the computer and our own setting to allow it. */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion='less']) *) {
+      @slot;
+    }
+  }
+}
+
 @font-face {
   font-family: 'Righteous';
   src: url('/assets/fonts/righteous.woff2') format('woff2');

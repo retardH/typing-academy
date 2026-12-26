@@ -4,6 +4,7 @@ import {
 	wordsPerMinute,
 } from "#/domain/stats/stats";
 import type { KeyAttempts, SessionResult } from "#/domain/typing/session";
+import { defaultSettings, type Settings } from "./settings";
 
 export const MAX_PROFILES = 4;
 export const MAX_NAME_LENGTH = 12;
@@ -42,12 +43,14 @@ export type Progress = {
 	version: 1;
 	activeProfileId: string | null;
 	profiles: Profile[];
+	settings: Settings;
 };
 
 export const emptyProgress: Progress = {
 	version: 1,
 	activeProfileId: null,
 	profiles: [],
+	settings: defaultSettings,
 };
 
 export function activeProfile(progress: Progress) {
@@ -86,9 +89,17 @@ function updateProfile(
 	};
 }
 
-export function renameProfile(progress: Progress, id: string, name: string) {
+export function editProfile(
+	progress: Progress,
+	id: string,
+	{ name, avatar }: Pick<Profile, "name" | "avatar">,
+) {
 	if (!cleanName(name)) return progress;
-	return updateProfile(progress, id, (p) => ({ ...p, name: cleanName(name) }));
+	return updateProfile(progress, id, (profile) => ({
+		...profile,
+		name: cleanName(name),
+		avatar,
+	}));
 }
 
 export function selectProfile(progress: Progress, id: string): Progress {

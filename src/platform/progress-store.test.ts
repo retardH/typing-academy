@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { addProfile } from "#/domain/progress/progress";
+import { addProfile, emptyProgress } from "#/domain/progress/progress";
 import { createProgressStore, STORAGE_KEY } from "./progress-store";
 
 function fakeWindow({ full = false, blocked = false } = {}) {
@@ -12,11 +12,16 @@ function fakeWindow({ full = false, blocked = false } = {}) {
 			data.set(key, value);
 		},
 	};
+	// Real storage lists its saved keys as its own properties.
+	const listed = new Proxy(localStorage, {
+		ownKeys: () => [...data.keys()],
+		getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+	});
 	const win = new EventTarget();
 	Object.defineProperty(win, "localStorage", {
 		get() {
 			if (blocked) throw new Error("blocked");
-			return localStorage;
+			return listed;
 		},
 	});
 	return { win: win as unknown as Window, data };
@@ -81,4 +86,24 @@ test("two tabs do not overwrite each other", () => {
 	const event = Object.assign(new Event("storage"), { key: STORAGE_KEY });
 	win.dispatchEvent(event);
 	expect(first.getSnapshot().progress.profiles).toHaveLength(2);
+});
+
+test("reset deletes our saves, set-aside ones too, and nothing else", () => {
+	const { win, data } = fakeWindow();
+	data.set("another-app", "keep");
+	data.set(STORAGE_KEY, "{oops");
+	const store = createProgressStore(win);
+	store.update(addSam);
+	expect(data.size).toBe(3);
+	store.reset();
+	expect([...data.keys()]).toEqual(["another-app"]);
+	expect(store.getSnapshot().progress).toEqual(emptyProgress);
+});
+
+test("reset still clears memory when storage is blocked", () => {
+	const store = createProgressStore(fakeWindow({ blocked: true }).win);
+	store.update(addSam);
+	store.reset();
+	expect(store.getSnapshot()).toMatchObject({ canSave: false });
+	expect(store.getSnapshot().progress.profiles).toHaveLength(0);
 });

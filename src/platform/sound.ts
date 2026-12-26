@@ -7,9 +7,7 @@ let context: AudioContext | null = null;
 const loaded = new Map<Sound, AudioBuffer>();
 let on = true;
 
-export const isSoundOn = () => on;
-
-/** Lasts until the page is reloaded. Settings will save it. */
+/** Follows the saved setting, which React keeps. */
 export function setSoundOn(value: boolean) {
 	on = value;
 }

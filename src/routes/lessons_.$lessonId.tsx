@@ -6,6 +6,7 @@ import { findLesson } from "#/domain/curriculum/lessons";
 import { activeProfile } from "#/domain/progress/progress";
 import { isOpen } from "#/domain/progress/unlock";
 import { LessonRun } from "#/features/lesson/lesson-run";
+import { NeedsProfile } from "#/features/profile/needs-profile";
 import { useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/lessons_/$lessonId")({
@@ -51,14 +52,9 @@ function LessonPage() {
 				</Panel>
 			)}
 			{loaded && !profile && (
-				<Panel className="mx-auto grid max-w-xl justify-items-center gap-6 text-center">
-					<p className="text-xl">
-						Choose a player first, so we can save stars.
-					</p>
-					<Link to="/players" className={buttonVariants()}>
-						Choose a player
-					</Link>
-				</Panel>
+				<div className="mx-auto max-w-xl">
+					<NeedsProfile />
+				</div>
 			)}
 		</main>
 	);

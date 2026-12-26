@@ -9,6 +9,7 @@ import {
 	PracticeForm,
 } from "#/features/practice/practice-form";
 import { PracticeRun } from "#/features/practice/practice-run";
+import { NeedsProfile } from "#/features/profile/needs-profile";
 import { useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/practice")({
@@ -23,18 +24,7 @@ function PracticePage() {
 	const profile = activeProfile(progress);
 	if (loaded && profile)
 		return <Practising key={profile.id} profile={profile} />;
-	return (
-		<PracticeLayout>
-			{loaded && (
-				<Panel className="grid justify-items-start gap-6">
-					<p className="text-xl">Choose a player first, to see their keys.</p>
-					<Link to="/players" className={buttonVariants()}>
-						Choose a player
-					</Link>
-				</Panel>
-			)}
-		</PracticeLayout>
-	);
+	return <PracticeLayout>{loaded && <NeedsProfile />}</PracticeLayout>;
 }
 
 function PracticeLayout({ children }: { children: React.ReactNode }) {

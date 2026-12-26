@@ -6,6 +6,7 @@ import {
 	type Profile,
 	type Progress,
 } from "./progress";
+import { parseSettings } from "./settings";
 
 type Fields = Record<string, unknown>;
 
@@ -74,5 +75,6 @@ export function parseProgress(json: string): Progress | null {
 		version: 1,
 		activeProfileId: activeProfileId as string | null,
 		profiles,
+		settings: parseSettings(data.settings),
 	};
 }
