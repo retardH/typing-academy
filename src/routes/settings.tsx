@@ -30,9 +30,14 @@ function SettingsPage() {
 		<main className="mx-auto grid max-w-4xl gap-6 p-6">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<h1 className="font-display text-4xl">Settings</h1>
-				<Link to="/" className="rounded-md text-lg underline">
-					Home
-				</Link>
+				<nav className="flex gap-6 text-lg">
+					<Link to="/about" className="rounded-md underline">
+						About
+					</Link>
+					<Link to="/" className="rounded-md underline">
+						Home
+					</Link>
+				</nav>
 			</div>
 			{!canSave && (
 				<p className="font-bold text-lg">

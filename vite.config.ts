@@ -8,6 +8,8 @@ import { lessons } from "./src/domain/curriculum/lessons.ts";
 
 export default defineConfig({
 	resolve: { tsconfigPaths: true },
+	// The notices of the packages we ship. The About page links to it.
+	build: { license: { fileName: "licences.txt" } },
 	plugins: [
 		devtools(),
 		tailwindcss(),
@@ -25,8 +27,8 @@ export default defineConfig({
 			prerender: {
 				enabled: true,
 				crawlLinks: true,
-				// The component gallery is for development only.
-				filter: ({ path }) => path !== "/styles",
+				// The gallery is for development only, and the licences are a file.
+				filter: ({ path }) => path !== "/styles" && path !== "/licences.txt",
 			},
 		}),
 		viteReact(),
