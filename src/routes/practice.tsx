@@ -11,8 +11,10 @@ import {
 import { PracticeRun } from "#/features/practice/practice-run";
 import { NeedsProfile } from "#/features/profile/needs-profile";
 import { useProgress } from "#/features/progress/use-progress";
+import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/practice")({
+	head: () => pageTitle("Practice"),
 	/** `keys` ticks those keys at first, such as from a lesson's results. */
 	validateSearch: (search): { keys?: string } =>
 		typeof search.keys === "string" ? { keys: search.keys } : {},

@@ -2,8 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { type AssetEntry, assets } from "#/assets/manifest";
 import { Panel } from "#/components/panel";
+import { pageTitle } from "#/lib/page-title";
 
-export const Route = createFileRoute("/about")({ component: AboutPage });
+export const Route = createFileRoute("/about")({
+	head: () => pageTitle("About"),
+	component: AboutPage,
+});
 
 /**
  * Our own work needs no credit. The fonts' licence asks for its text to be

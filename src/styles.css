@@ -195,6 +195,11 @@
     outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
+
+  /* Focused by code so that it is read out. There is nothing to press. */
+  h1[tabindex='-1'] {
+    outline: none;
+  }
 }
 
 /* These repeat from-font because the inherited value is the body font's. */

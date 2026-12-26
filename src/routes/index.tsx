@@ -22,7 +22,7 @@ function Home() {
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
 				Retro Typing Academy
 			</h1>
-			<nav className="absolute top-4 right-6 flex gap-6 text-lg">
+			<nav className="flex justify-center gap-6 text-lg lg:absolute lg:top-4 lg:right-6">
 				<Link to="/profile" className="rounded-md underline">
 					Profile
 				</Link>

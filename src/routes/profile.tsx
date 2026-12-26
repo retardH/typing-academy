@@ -11,8 +11,12 @@ import {
 import { ProfileForm } from "#/features/profile/profile-form";
 import { ProfileList } from "#/features/profile/profile-list";
 import { updateProgress, useProgress } from "#/features/progress/use-progress";
+import { pageTitle } from "#/lib/page-title";
 
-export const Route = createFileRoute("/profile")({ component: ProfilePage });
+export const Route = createFileRoute("/profile")({
+	head: () => pageTitle("Your profile"),
+	component: ProfilePage,
+});
 
 function ProfilePage() {
 	const { loaded, canSave, progress } = useProgress();

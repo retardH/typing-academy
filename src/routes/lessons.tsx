@@ -11,8 +11,12 @@ import { nextLesson } from "#/domain/progress/unlock";
 import { LessonTile } from "#/features/lesson/lesson-tile";
 import { NeedsProfile } from "#/features/profile/needs-profile";
 import { updateProgress, useProgress } from "#/features/progress/use-progress";
+import { pageTitle } from "#/lib/page-title";
 
-export const Route = createFileRoute("/lessons")({ component: LessonMap });
+export const Route = createFileRoute("/lessons")({
+	head: () => pageTitle("Lessons"),
+	component: LessonMap,
+});
 
 function LessonMap() {
 	const { loaded, progress } = useProgress();

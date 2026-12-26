@@ -4,8 +4,12 @@ import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { GameLayout } from "#/features/games/game-page";
 import { BALLOON_COLOURS, BALLOON_PATHS } from "#/games/balloon-pop/pictures";
+import { pageTitle } from "#/lib/page-title";
 
-export const Route = createFileRoute("/games/")({ component: GamesPage });
+export const Route = createFileRoute("/games/")({
+	head: () => pageTitle("Games"),
+	component: GamesPage,
+});
 
 function GamesPage() {
 	return (

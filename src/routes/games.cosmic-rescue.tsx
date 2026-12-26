@@ -3,8 +3,10 @@ import { buttonVariants } from "#/components/ui/button";
 import { hasWordsFor } from "#/domain/practice/practice";
 import { GamePage } from "#/features/games/game-page";
 import { RescueGame } from "#/features/games/rescue-game";
+import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/games/cosmic-rescue")({
+	head: () => pageTitle("Cosmic Rescue"),
 	component: CosmicRescuePage,
 });
 

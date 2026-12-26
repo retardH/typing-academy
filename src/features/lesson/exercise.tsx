@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Modal } from "#/components/modal";
@@ -47,6 +47,10 @@ export function Exercise({
 	const [otherLayout, setOtherLayout] = useState(false);
 	const timeLeft = useTimeLeft(session, timeLimitMs);
 	const done = useEffectEvent(onDone);
+	const typing = useRef<HTMLDivElement>(null);
+	const headingId = useId();
+	const helpId = useId();
+	const focusTyping = () => typing.current?.focus({ preventScroll: true });
 
 	useEffect(() => {
 		const unsubscribe = session.on((event) => {
@@ -60,6 +64,7 @@ export function Exercise({
 			onOtherLayout: () => setOtherLayout(true),
 		});
 		session.start();
+		typing.current?.focus({ preventScroll: true });
 		return () => {
 			unsubscribe();
 			disconnect();
@@ -67,9 +72,8 @@ export function Exercise({
 	}, [session]);
 
 	function resume() {
-		// Otherwise Space could press the Pause button that opened the menu.
-		if (document.activeElement instanceof HTMLElement)
-			document.activeElement.blur();
+		// Also keeps Space from pressing the Pause button that opened the menu.
+		focusTyping();
 		session.resume(performance.now());
 	}
 
@@ -84,18 +88,29 @@ export function Exercise({
 			<Computer
 				screen={
 					<>
-						<p className="text-glow-dim">
+						<p id={headingId} className="text-glow-dim">
 							{heading}
 							{timeLeft !== null && `, ${formatTime(timeLeft)} left`}
 						</p>
-						{line && (
-							<TypingLine
-								text={line.text}
-								typed={line.typed}
-								missed={missed !== null}
-							/>
-						)}
-						<p aria-live="polite" className="text-[1.25em]">
+						{/* Screen readers keep letter keys for their own shortcuts, except
+						    inside an application that has the focus. */}
+						<div
+							ref={typing}
+							role="application"
+							tabIndex={-1}
+							aria-labelledby={headingId}
+							aria-describedby={helpId}
+							className="outline-none"
+						>
+							{line && (
+								<TypingLine
+									text={line.text}
+									typed={line.typed}
+									missed={missed !== null}
+								/>
+							)}
+						</div>
+						<p id={helpId} aria-live="polite" className="text-[1.25em]">
 							{missed !== null && <strong>Nearly. </strong>}
 							Press <strong>{next !== null && keyLabel(next)}</strong>
 							{finger && ` with your ${describeFinger(finger)}`}.
@@ -120,14 +135,14 @@ export function Exercise({
 				}
 				keyboard={<Keyboard coloured={keys} next={next} missed={missed} />}
 			/>
-			{capsLock && (
-				<p className="mt-4 text-center">Caps Lock is on. That is fine here.</p>
-			)}
-			{otherLayout && (
-				<p className="mt-4 text-center">
-					Your keyboard letters may be in different places from this picture.
-				</p>
-			)}
+			<div aria-live="polite" className="text-center *:mt-4">
+				{capsLock && <p>Caps Lock is on. That is fine here.</p>}
+				{otherLayout && (
+					<p>
+						Your keyboard letters may be in different places from this picture.
+					</p>
+				)}
+			</div>
 			{state.status === "paused" && (
 				<Modal title="Paused" onClose={resume}>
 					<form method="dialog" className="flex flex-wrap gap-4">

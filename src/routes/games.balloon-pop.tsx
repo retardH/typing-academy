@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { buttonVariants } from "#/components/ui/button";
 import { BalloonGame } from "#/features/games/balloon-game";
 import { GamePage } from "#/features/games/game-page";
+import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/games/balloon-pop")({
+	head: () => pageTitle("Balloon Pop"),
 	component: BalloonPopPage,
 });
 

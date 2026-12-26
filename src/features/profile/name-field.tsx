@@ -29,7 +29,7 @@ export function NameField({ label, hint, defaultValue }: NameFieldProps) {
 				aria-describedby={hint ? hintId : undefined}
 				onInvalid={explain}
 				onInput={clear}
-				className="min-h-13 w-72 max-w-full rounded-xl border-2 bg-cap px-4 text-xl"
+				className="min-h-13 w-full max-w-72 rounded-xl border-2 bg-cap px-4 text-xl"
 			/>
 			{hint && (
 				<p id={hintId} className="text-ink-soft">

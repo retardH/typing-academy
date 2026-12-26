@@ -10,8 +10,12 @@ import {
 	useProgress,
 } from "#/features/progress/use-progress";
 import { LevelChoice } from "#/features/settings/level-choice";
+import { pageTitle } from "#/lib/page-title";
 
-export const Route = createFileRoute("/settings")({ component: SettingsPage });
+export const Route = createFileRoute("/settings")({
+	head: () => pageTitle("Settings"),
+	component: SettingsPage,
+});
 
 const SOUNDS = [
 	{ value: true, label: "On" },

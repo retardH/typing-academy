@@ -1,4 +1,4 @@
-import { type MouseEvent, useState } from "react";
+import { type MouseEvent, useId, useState } from "react";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { Button } from "#/components/ui/button";
@@ -99,6 +99,7 @@ type BetweenPartsProps = {
 };
 
 function BetweenParts({ nextTitle, keys, onContinue }: BetweenPartsProps) {
+	const messageId = useId();
 	const [shownAt] = useState(() => performance.now());
 
 	function handleClick({ detail, timeStamp }: MouseEvent) {
@@ -111,13 +112,18 @@ function BetweenParts({ nextTitle, keys, onContinue }: BetweenPartsProps) {
 	return (
 		<Computer
 			screen={
-				<>
+				<div id={messageId} className="grid gap-[0.5em]">
 					<h2 className="font-screen text-[2.25em]">Good work!</h2>
 					<p className="text-[1.25em]">Next: {nextTitle}</p>
-				</>
+				</div>
 			}
 			controls={
-				<Button autoFocus size="inline" onClick={handleClick}>
+				<Button
+					autoFocus
+					aria-describedby={messageId}
+					size="inline"
+					onClick={handleClick}
+				>
 					Continue
 				</Button>
 			}

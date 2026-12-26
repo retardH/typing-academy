@@ -8,6 +8,7 @@ import { isOpen } from "#/domain/progress/unlock";
 import { LessonRun } from "#/features/lesson/lesson-run";
 import { NeedsProfile } from "#/features/profile/needs-profile";
 import { useProgress } from "#/features/progress/use-progress";
+import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/lessons_/$lessonId")({
 	loader: ({ params }) => {
@@ -15,6 +16,9 @@ export const Route = createFileRoute("/lessons_/$lessonId")({
 		if (!lesson) throw notFound();
 		return lesson;
 	},
+	// There is no lesson when the address is wrong.
+	head: ({ loaderData }) =>
+		loaderData ? pageTitle(`Lesson ${loaderData.id}: ${loaderData.title}`) : {},
 	component: LessonPage,
 });
 
