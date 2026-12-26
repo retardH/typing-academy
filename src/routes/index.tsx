@@ -73,7 +73,7 @@ function Home() {
 										Practice
 									</Link>
 									<Link
-										to="/games/balloon-pop"
+										to="/games"
 										className={buttonVariants({
 											variant: "quiet",
 											size: "inline",

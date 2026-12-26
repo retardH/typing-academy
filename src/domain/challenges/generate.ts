@@ -5,7 +5,8 @@ import { WORDS } from "./words";
 /** What fits across the computer's screen. */
 export const MAX_LINE_LENGTH = 20;
 
-const ENOUGH_WORDS = 12;
+/** With fewer words than this, patterns are mixed in. */
+export const ENOUGH_WORDS = 12;
 const WORD_GAP = 5;
 const MAX_SAME_PATTERNS = 2;
 

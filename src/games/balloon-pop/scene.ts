@@ -1,29 +1,22 @@
-import Phaser from "phaser";
+import type Phaser from "phaser";
 import type { TypingSession } from "#/domain/typing/session";
+import { BURST, paintBurst, VIEW } from "#/games/shared/pictures";
+import { GameScene, type SceneOptions, startScene } from "#/games/shared/scene";
 import {
 	BALLOON,
 	BALLOON_COLOURS,
 	LETTER,
 	LETTER_RISE,
-	POP,
 	paintBalloon,
 	paintLetter,
-	paintPop,
-	type Size,
-	SKY,
 } from "./pictures";
 import type { BalloonRound } from "./round";
 
-const POP_MS = 260;
-
-type SceneOptions = {
+type BalloonOptions = SceneOptions & {
 	session: TypingSession;
 	round: BalloonRound;
 	/** Every key that can come up. */
 	letters: string;
-	/** Leaves out bobbing and flying drops. */
-	reducedMotion: boolean;
-	onReady: () => void;
 };
 
 type Drawn = {
@@ -34,19 +27,16 @@ type Drawn = {
 };
 
 /** Draws the round. The rules are all in `round.ts`. */
-class BalloonScene extends Phaser.Scene {
-	private readonly options: SceneOptions;
+class BalloonScene extends GameScene {
 	private readonly drawn = new Map<string, Drawn>();
 	/** Runs only while the learner can type. */
 	private clock = 0;
 
 	constructor(
-		options: SceneOptions,
-		/** Canvas pixels in one unit of `SKY`. */
-		private readonly zoom: number,
+		zoom: number,
+		private readonly options: BalloonOptions,
 	) {
-		super("balloons");
-		this.options = options;
+		super("balloons", zoom, options.reducedMotion);
 	}
 
 	create() {
@@ -57,9 +47,10 @@ class BalloonScene extends Phaser.Scene {
 			this.paint(`balloon-${index}`, BALLOON, (to) =>
 				paintBalloon(to, colours),
 			);
-			this.paint(`pop-${index}`, POP, (to) => paintPop(to, colours));
+			this.paint(`pop-${index}`, BURST, (to) =>
+				paintBurst(to, [colours.edge, colours.body]),
+			);
 		}
-
 		onReady();
 	}
 
@@ -76,10 +67,10 @@ class BalloonScene extends Phaser.Scene {
 				round.mode === "relaxed" && !reducedMotion
 					? Math.sin(this.clock / 700 + phase) * 10
 					: 0;
-			const travel = SKY.height + BALLOON.height;
+			const travel = VIEW.height + BALLOON.height;
 			box.setPosition(
-				x * SKY.width * this.zoom,
-				(SKY.height + BALLOON.height / 2 - height * travel + bob) * this.zoom,
+				x * VIEW.width * this.zoom,
+				(VIEW.height + BALLOON.height / 2 - height * travel + bob) * this.zoom,
 			);
 		}
 		for (const id of gone) this.pop(id);
@@ -102,59 +93,10 @@ class BalloonScene extends Phaser.Scene {
 		this.drawn.delete(id);
 		const { x, y } = drawn.box;
 		drawn.box.destroy();
-		const drops = this.add.image(
-			x,
-			y - LETTER_RISE * this.zoom,
-			`pop-${drawn.colour}`,
-		);
-		this.tweens.add({
-			targets: drops,
-			alpha: { from: 1, to: 0 },
-			scale: this.options.reducedMotion ? 0.8 : { from: 0.5, to: 1 },
-			duration: POP_MS,
-			onComplete: () => drops.destroy(),
-		});
-	}
-
-	private paint(
-		key: string,
-		{ width, height }: Size,
-		draw: (context: CanvasRenderingContext2D) => void,
-	) {
-		const texture = this.textures.createCanvas(
-			key,
-			Math.ceil(width * this.zoom),
-			Math.ceil(height * this.zoom),
-		);
-		if (!texture) return;
-		texture.context.scale(this.zoom, this.zoom);
-		draw(texture.context);
-		texture.refresh();
+		this.burst(x, y - LETTER_RISE * this.zoom, `pop-${drawn.colour}`);
 	}
 }
 
-export function startPhaser(parent: HTMLElement, options: SceneOptions) {
-	// As many pixels as the screen will show, so that the letters are sharp.
-	const width = Math.round(
-		parent.clientWidth * Math.min(window.devicePixelRatio, 2),
-	);
-	const zoom = width / SKY.width;
-	return new Phaser.Game({
-		type: Phaser.AUTO,
-		// The page draws the meadow behind the canvas.
-		transparent: true,
-		banner: false,
-		// The typing session does this. Phaser must not listen as well.
-		input: false,
-		autoFocus: false,
-		audio: { noAudio: true },
-		scale: {
-			parent,
-			mode: Phaser.Scale.FIT,
-			expandParent: false,
-			width,
-			height: Math.round(SKY.height * zoom),
-		},
-		scene: new BalloonScene(options, zoom),
-	});
+export function startBalloonPop(parent: HTMLElement, options: BalloonOptions) {
+	return startScene(parent, (zoom) => new BalloonScene(zoom, options));
 }

@@ -3,11 +3,9 @@ import { hasBlockedLetters } from "#/domain/challenges/blocked";
 import { createRandom } from "#/domain/challenges/random";
 import { lessons } from "#/domain/curriculum/lessons";
 import { createTypingSession } from "#/domain/typing/session";
+import { FIRST_STEP, type Level, type Mode } from "#/games/shared/difficulty";
 import {
 	createBalloonRound,
-	FIRST_STEP,
-	type Level,
-	type Mode,
 	READABLE_HEIGHT,
 	RELAXED_POPS,
 	STEPS,

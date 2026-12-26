@@ -1,5 +1,5 @@
 /** Each sound and how loud it is, from 0 to 1. */
-const VOLUMES = { pop: 0.9, mistake: 0.35, wave: 0.35, finish: 0.5 };
+const VOLUMES = { pop: 0.9, mistake: 0.35, wave: 0.35, bump: 0.9, finish: 0.5 };
 
 export type Sound = keyof typeof VOLUMES;
 

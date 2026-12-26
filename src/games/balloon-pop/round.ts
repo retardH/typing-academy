@@ -1,9 +1,12 @@
 import { hasBlockedLetters } from "#/domain/challenges/blocked";
 import { pick, type Random } from "#/domain/challenges/random";
 import type { TypingSession } from "#/domain/typing/session";
-
-export type Mode = "relaxed" | "adventure";
-export type Level = "easy" | "medium" | "hard";
+import {
+	FIRST_STEP,
+	type Level,
+	type Mode,
+	nextStep,
+} from "#/games/shared/difficulty";
 
 export type Balloon = {
 	id: string;
@@ -29,13 +32,6 @@ export const STEPS = [
 	{ crossMs: 6_000, balloons: 6 },
 ];
 
-/** Where an adventure starts in `STEPS`. It moves on from there as usual. */
-export const FIRST_STEP: Record<Level, number> = {
-	easy: 0,
-	medium: 2,
-	hard: 4,
-};
-
 /** How high a balloon is once its letter can be read. */
 export const READABLE_HEIGHT = 0.14;
 
@@ -46,8 +42,6 @@ const NEXT_BALLOON_MS = 1200;
 const NEXT_RELAXED_MS = 400;
 /** Long enough to see the last balloon pop and read which wave is next. */
 const WAVE_BREAK_MS = 1500;
-const STEP_UP_ACCURACY = 0.95;
-const STEP_DOWN_ACCURACY = 0.8;
 const WEAK_SHARE = 1 / 3;
 
 type RoundOptions = {
@@ -107,9 +101,7 @@ export function createBalloonRound({
 	function endWave() {
 		breakLeftMs = WAVE_BREAK_MS;
 		if (isLastWave()) return;
-		const score = waveCorrect / (waveCorrect + waveMistakes);
-		if (score >= STEP_UP_ACCURACY) step = Math.min(step + 1, STEPS.length - 1);
-		if (score < STEP_DOWN_ACCURACY) step = Math.max(step - 1, 0);
+		step = nextStep(step, waveCorrect, waveMistakes);
 		wave += 1;
 		toMake = WAVE_SIZE;
 		waveCorrect = 0;
