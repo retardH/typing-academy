@@ -45,7 +45,7 @@ export function ProfileForm({
 				defaultValue={info?.name}
 			/>
 			<fieldset>
-				<legend className="mb-2 font-bold text-lg">Pick a character</legend>
+				<legend className="mb-2 font-semibold text-lg">Pick a character</legend>
 				<div className="-ml-2 flex flex-wrap gap-2">
 					{AVATARS.map((avatar) => (
 						<Choice

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { lessons, stages } from "#/domain/curriculum/lessons";
@@ -23,44 +24,33 @@ function LessonMap() {
 	const profile = activeProfile(progress);
 	return (
 		<main className="mx-auto grid max-w-5xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">Lessons</h1>
-				<nav className="flex gap-6 text-lg">
-					<Link to="/practice" className="rounded-md underline">
-						Practice
-					</Link>
-					<Link to="/games" className="rounded-md underline">
-						Games
-					</Link>
-					<Link to="/" className="rounded-md underline">
-						Home
-					</Link>
-				</nav>
-			</div>
+			<PageHeader title="Lessons" />
 			{loaded && !profile && <NeedsProfile />}
 			{loaded && profile && (
 				<>
 					<UpNext profile={profile} />
-					{stages.map(({ title }, index) => (
-						<section
-							key={title}
-							aria-labelledby={`stage-${index + 1}`}
-							className="grid items-center gap-3 md:grid-cols-[8rem_1fr]"
-						>
-							<h2 id={`stage-${index + 1}`} className="font-display text-xl">
-								{title}
-							</h2>
-							<ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
-								{lessons
-									.filter(({ stage }) => stage === index + 1)
-									.map((lesson) => (
-										<li key={lesson.id}>
-											<LessonTile lesson={lesson} profile={profile} />
-										</li>
-									))}
-							</ol>
-						</section>
-					))}
+					<div className="grid gap-4">
+						{stages.map(({ title }, index) => (
+							<section
+								key={title}
+								aria-labelledby={`stage-${index + 1}`}
+								className="grid items-center gap-3 md:grid-cols-[8rem_1fr]"
+							>
+								<h2 id={`stage-${index + 1}`} className="font-display text-xl">
+									{title}
+								</h2>
+								<ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+									{lessons
+										.filter(({ stage }) => stage === index + 1)
+										.map((lesson) => (
+											<li key={lesson.id}>
+												<LessonTile lesson={lesson} profile={profile} />
+											</li>
+										))}
+								</ol>
+							</section>
+						))}
+					</div>
 				</>
 			)}
 		</main>

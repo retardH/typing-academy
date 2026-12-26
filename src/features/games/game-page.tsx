@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { Button } from "#/components/ui/button";
 import { activeProfile, type Profile } from "#/domain/progress/progress";
@@ -10,14 +10,10 @@ import { LevelChoice } from "#/features/settings/level-choice";
 import type { Level, Mode } from "#/games/shared/difficulty";
 import type { GameRunProps } from "./game-shell";
 
-const GAMES_LINK = (
-	<Link to="/games" className="rounded-md underline">
-		Games
-	</Link>
-);
-
 type GamePageProps = {
 	title: string;
+	/** Shown beside the choices. */
+	picture: ReactNode;
 	/** How to play. */
 	intro: ReactNode;
 	/** One line about each mode. */
@@ -44,33 +40,20 @@ export function GamePage(props: GamePageProps) {
 	if (loaded && profile)
 		return <Playing key={profile.id} profile={profile} {...props} />;
 	return (
-		<GameLayout title={props.title} nav={GAMES_LINK}>
-			{loaded && <NeedsProfile />}
-		</GameLayout>
+		<GameLayout title={props.title}>{loaded && <NeedsProfile />}</GameLayout>
 	);
 }
 
 export function GameLayout({
 	title,
-	nav,
 	children,
 }: {
 	title: string;
-	/** Links to put before "Home". */
-	nav?: ReactNode;
 	children: ReactNode;
 }) {
 	return (
 		<main className="mx-auto grid max-w-5xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">{title}</h1>
-				<nav className="flex gap-6 text-lg">
-					{nav}
-					<Link to="/" className="rounded-md underline">
-						Home
-					</Link>
-				</nav>
-			</div>
+			<PageHeader title={title} />
 			{children}
 		</main>
 	);
@@ -79,6 +62,7 @@ export function GameLayout({
 function Playing({
 	profile,
 	title,
+	picture,
 	intro,
 	about,
 	locked,
@@ -111,32 +95,39 @@ function Playing({
 	const lock = locked(learned);
 	if (lock)
 		return (
-			<GameLayout title={title} nav={GAMES_LINK}>
+			<GameLayout title={title}>
 				<Panel className="grid justify-items-start gap-6">{lock}</Panel>
 			</GameLayout>
 		);
 
 	return (
-		<GameLayout title={title} nav={GAMES_LINK}>
-			<p className="text-xl">{intro}</p>
-			<div className="grid gap-6 sm:grid-cols-2">
-				<ModePanel
-					title="Relaxed"
-					about={about.relaxed}
-					onPlay={() => setMode("relaxed")}
-				/>
-				<ModePanel
-					title="Adventure"
-					about={about.adventure}
-					onPlay={() => setMode("adventure")}
-				>
-					<fieldset className="mt-5">
-						<legend className="mb-2 font-bold text-lg">
-							How fast do you want to start?
-						</legend>
-						<LevelChoice />
-					</fieldset>
-				</ModePanel>
+		<GameLayout title={title}>
+			<div className="grid gap-6 lg:grid-cols-2">
+				<Panel aria-label="How to play" className="flex flex-col gap-6">
+					<div className="min-h-48 flex-1 overflow-hidden rounded-xl">
+						{picture}
+					</div>
+					<p className="text-xl">{intro}</p>
+				</Panel>
+				<div className="grid gap-4">
+					<ModePanel
+						title="Relaxed"
+						about={about.relaxed}
+						onPlay={() => setMode("relaxed")}
+					/>
+					<ModePanel
+						title="Adventure"
+						about={about.adventure}
+						onPlay={() => setMode("adventure")}
+					>
+						<fieldset className="mt-5">
+							<legend className="mb-2 font-semibold text-lg">
+								How fast do you want to start?
+							</legend>
+							<LevelChoice />
+						</fieldset>
+					</ModePanel>
+				</div>
 			</div>
 		</GameLayout>
 	);

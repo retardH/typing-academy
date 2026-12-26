@@ -30,12 +30,14 @@ export function ProfileList({ progress }: { progress: Progress }) {
 		<>
 			<ul className="mb-6 grid gap-4">
 				{profiles.map((profile) => (
-					<li key={profile.id} className="flex flex-wrap items-center gap-4">
+					<li
+						key={profile.id}
+						aria-current={profile.id === activeProfileId || undefined}
+						className="flex flex-wrap items-center gap-4"
+					>
 						<AvatarPicture avatar={profile.avatar} />
 						<span className="min-w-40 font-bold text-2xl">{profile.name}</span>
-						{profile.id === activeProfileId ? (
-							<span className="w-32 text-lg">In use</span>
-						) : (
+						{profile.id !== activeProfileId && (
 							<Button
 								aria-label={`Switch to ${profile.name}`}
 								onClick={() =>

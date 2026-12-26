@@ -215,10 +215,11 @@
 }
 
 /* 80% of the window, or all of a narrow one. The second limit keeps the
-   computer's height, which follows its width, within the window. */
+   computer's height, which follows its width, within the window. A page with
+   more than a heading around it sets --around to the height that needs. */
 @utility computer-size {
   width: 100%;
-  max-width: max(36rem, (100dvh - 10rem) * 1.78);
+  max-width: max(36rem, (100dvh - var(--around, 10rem)) * 1.78);
 
   @media (width >= 48rem) {
     width: 80%;

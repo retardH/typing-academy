@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { buttonVariants } from "#/components/ui/button";
 import { BalloonGame } from "#/features/games/balloon-game";
 import { GamePage } from "#/features/games/game-page";
+import { BalloonPicture } from "#/features/games/game-pictures";
 import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/games/balloon-pop")({
@@ -13,6 +14,7 @@ function BalloonPopPage() {
 	return (
 		<GamePage
 			title="Balloon Pop"
+			picture={<BalloonPicture />}
 			intro="Type a letter to pop its balloon."
 			about={{
 				relaxed: "The balloons wait for you. Take your time.",

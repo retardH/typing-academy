@@ -14,7 +14,7 @@ export function NameField({ label, hint, defaultValue }: NameFieldProps) {
 
 	return (
 		<div className="grid justify-items-start gap-2">
-			<label htmlFor={id} className="font-bold text-lg">
+			<label htmlFor={id} className="font-semibold text-lg">
 				{label}
 			</label>
 			<input

@@ -1,13 +1,13 @@
 import { type FormEvent, useState } from "react";
 import { Choice } from "#/components/choice";
 import { Button } from "#/components/ui/button";
-import { keyLabel } from "#/domain/curriculum/keyboard";
 import {
 	hasWordsFor,
 	type Practice,
 	weakLearnedKeys,
 } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
+import { KeyPicker } from "./key-picker";
 
 export type PracticeChoice = {
 	practice: Practice;
@@ -82,7 +82,7 @@ export function PracticeForm({
 	return (
 		<form onSubmit={submit} className="grid gap-7">
 			<fieldset>
-				<legend className="mb-2 font-bold text-lg">
+				<legend className="mb-2 font-semibold text-lg">
 					What do you want to practise?
 				</legend>
 				<div className="flex flex-wrap gap-3">
@@ -105,23 +105,12 @@ export function PracticeForm({
 			</fieldset>
 			{kind === "keys" && (
 				<fieldset aria-describedby={needsKey ? "needs-key" : undefined}>
-					<legend className="mb-2 font-bold text-lg">Pick your keys</legend>
-					<div className="flex flex-wrap gap-2">
-						{letters.map((key) => (
-							<Choice
-								key={key}
-								type="checkbox"
-								name="key"
-								value={key}
-								aria-label={keyLabel(key)}
-								defaultChecked={initial.includes(key)}
-								onChange={() => setNeedsKey(false)}
-								className="size-13 content-center bg-cap p-0 font-bold text-xl"
-							>
-								<span aria-hidden="true">{key.toUpperCase()}</span>
-							</Choice>
-						))}
-					</div>
+					<legend className="mb-2 font-semibold text-lg">Pick your keys</legend>
+					<KeyPicker
+						learned={learned}
+						initial={initial}
+						onPick={() => setNeedsKey(false)}
+					/>
 					{needsKey && (
 						<p id="needs-key" role="alert" className="mt-3 font-bold">
 							Pick at least one key first.
@@ -130,7 +119,7 @@ export function PracticeForm({
 				</fieldset>
 			)}
 			<fieldset>
-				<legend className="mb-2 font-bold text-lg">For how long?</legend>
+				<legend className="mb-2 font-semibold text-lg">For how long?</legend>
 				<div className="flex flex-wrap gap-3">
 					{TIMES.map(({ value, label }) => (
 						<Choice

@@ -3,7 +3,7 @@ import { type ReactNode, useId } from "react";
 import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { GameLayout } from "#/features/games/game-page";
-import { BALLOON_COLOURS, BALLOON_PATHS } from "#/games/balloon-pop/pictures";
+import { BalloonPicture, RescuePicture } from "#/features/games/game-pictures";
 import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/games/")({
@@ -20,47 +20,14 @@ function GamesPage() {
 					about="Find single keys. Opens after lesson 1."
 					to="/games/balloon-pop"
 				>
-					<div className="flex size-full items-center justify-around bg-[#cfeffc] bg-[url(/assets/balloon-pop/meadow.svg)] bg-cover px-[8%]">
-						{BALLOON_COLOURS.slice(0, 3).map(({ body, edge }, index) => (
-							<svg
-								key={body}
-								aria-hidden="true"
-								viewBox="0 0 168 240"
-								className={index === 1 ? "mb-[14%] w-1/5" : "w-1/5"}
-							>
-								<path
-									d={BALLOON_PATHS.string}
-									className="fill-none stroke-ink"
-									strokeWidth={3}
-								/>
-								<path d={BALLOON_PATHS.knot} fill={edge} />
-								<path d={BALLOON_PATHS.round} fill={body} />
-							</svg>
-						))}
-					</div>
+					<BalloonPicture />
 				</GameCard>
 				<GameCard
 					title="Cosmic Rescue"
 					about="Type whole words. Opens after lesson 4."
 					to="/games/cosmic-rescue"
 				>
-					<div className="flex size-full items-center justify-around bg-[#1f2350]">
-						<img
-							src="/assets/cosmic-rescue/ship.svg"
-							alt=""
-							className="w-1/4 rotate-90"
-						/>
-						<img
-							src="/assets/cosmic-rescue/rock-1.svg"
-							alt=""
-							className="w-1/5"
-						/>
-						<img
-							src="/assets/cosmic-rescue/robot.svg"
-							alt=""
-							className="w-1/4"
-						/>
-					</div>
+					<RescuePicture />
 				</GameCard>
 			</div>
 		</GameLayout>

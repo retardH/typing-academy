@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Choice } from "#/components/choice";
 import { Modal } from "#/components/modal";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { Button } from "#/components/ui/button";
 import {
@@ -31,18 +32,8 @@ function SettingsPage() {
 	const { loaded, canSave, progress } = useProgress();
 	const { sound, motion } = progress.settings;
 	return (
-		<main className="mx-auto grid max-w-4xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">Settings</h1>
-				<nav className="flex gap-6 text-lg">
-					<Link to="/about" className="rounded-md underline">
-						About
-					</Link>
-					<Link to="/" className="rounded-md underline">
-						Home
-					</Link>
-				</nav>
-			</div>
+		<main className="mx-auto grid max-w-5xl gap-6 p-6">
+			<PageHeader title="Settings" />
 			{!canSave && (
 				<p className="font-bold text-lg">
 					This browser is not letting us save. Your choices will last until you
@@ -54,7 +45,9 @@ function SettingsPage() {
 					<Panel aria-label="Choices for every profile" className="grid gap-7">
 						<p className="text-lg">These are for every profile.</p>
 						<fieldset>
-							<legend className="mb-2 font-bold text-lg">Game sounds</legend>
+							<legend className="mb-2 font-semibold text-lg">
+								Game sounds
+							</legend>
 							<div className="flex flex-wrap gap-3">
 								{SOUNDS.map(({ value, label }) => (
 									<Choice
@@ -71,13 +64,13 @@ function SettingsPage() {
 							</div>
 						</fieldset>
 						<fieldset>
-							<legend className="mb-2 font-bold text-lg">
+							<legend className="mb-2 font-semibold text-lg">
 								Starting speed in Adventure games
 							</legend>
 							<LevelChoice />
 						</fieldset>
 						<fieldset aria-describedby="about-motion">
-							<legend className="mb-2 font-bold text-lg">Movement</legend>
+							<legend className="mb-2 font-semibold text-lg">Movement</legend>
 							<div className="flex flex-wrap gap-3">
 								{MOTIONS.map(({ value, label }) => (
 									<Choice
@@ -99,6 +92,11 @@ function SettingsPage() {
 						</fieldset>
 					</Panel>
 					<StartOver />
+					<p className="text-lg">
+						<Link to="/about" className="rounded-md underline">
+							Privacy and credits
+						</Link>
+					</p>
 				</>
 			)}
 		</main>

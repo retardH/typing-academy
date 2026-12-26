@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { type AssetEntry, assets } from "#/assets/manifest";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { pageTitle } from "#/lib/page-title";
 
@@ -19,18 +20,8 @@ const credited = assets.filter(
 
 function AboutPage() {
 	return (
-		<main className="mx-auto grid max-w-4xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">About</h1>
-				<nav className="flex gap-6 text-lg">
-					<Link to="/settings" className="rounded-md underline">
-						Settings
-					</Link>
-					<Link to="/" className="rounded-md underline">
-						Home
-					</Link>
-				</nav>
-			</div>
+		<main className="mx-auto grid max-w-5xl gap-6 p-6">
+			<PageHeader title="About" />
 			<Panel aria-labelledby="privacy" className="grid gap-4 text-lg">
 				<h2 id="privacy" className="font-display text-3xl">
 					Privacy

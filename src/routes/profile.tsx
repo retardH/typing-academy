@@ -1,5 +1,6 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { Button } from "#/components/ui/button";
 import {
@@ -23,13 +24,8 @@ function ProfilePage() {
 	const profile = activeProfile(progress);
 	const hasProfiles = progress.profiles.length > 0;
 	return (
-		<main className="mx-auto grid max-w-4xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">Your profile</h1>
-				<Link to="/" className="rounded-md text-lg underline">
-					Home
-				</Link>
-			</div>
+		<main className="mx-auto grid max-w-5xl gap-6 p-6">
+			<PageHeader title="Your profile" />
 			{!canSave && (
 				<p className="font-bold text-lg">
 					This browser is not letting us save. You can still type, but your

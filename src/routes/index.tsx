@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
+import { SiteNav } from "#/components/page-header";
 import { buttonVariants } from "#/components/ui/button";
 import { KEY_ROWS } from "#/domain/curriculum/keyboard";
 import { activeProfile } from "#/domain/progress/progress";
@@ -18,18 +19,11 @@ function Home() {
 	const next = profile && nextLesson(profile);
 	const learned = profile ? learnedKeys(profile) : "";
 	return (
-		<main className="relative grid min-h-dvh content-center gap-6 px-4 py-6 md:px-0">
+		<main className="[--around:14.25rem] grid min-h-dvh content-center gap-3.5 px-4 py-4 md:px-0">
+			<SiteNav className="justify-self-center" />
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
 				Retro Typing Academy
 			</h1>
-			<nav className="flex justify-center gap-6 text-lg lg:absolute lg:top-4 lg:right-6">
-				<Link to="/profile" className="rounded-md underline">
-					Profile
-				</Link>
-				<Link to="/settings" className="rounded-md underline">
-					Settings
-				</Link>
-			</nav>
 			<Computer
 				screen={
 					profile ? (
@@ -43,7 +37,7 @@ function Home() {
 								className="h-[6em] w-[6em]"
 							/>
 							<div>
-								<p className="font-screen text-[2.25em] group-hover:underline">
+								<p className="font-display text-[2.25em] group-hover:underline">
 									Hello, {profile.name}!
 								</p>
 								<p className="mt-[0.25em] text-glow-dim text-[1.125em]">
@@ -55,7 +49,7 @@ function Home() {
 						</Link>
 					) : (
 						<>
-							<p className="font-screen text-[2.25em]">Ready to type?</p>
+							<p className="font-display text-[2.25em]">Ready to type?</p>
 							<p className="text-glow-dim text-[1.125em]">
 								Find F and J, the two keys with bumps. Press them and watch.
 							</p>
@@ -66,48 +60,22 @@ function Home() {
 					// Left out until saved progress is read, so the buttons do not change.
 					loaded &&
 					(profile ? (
-						<>
-							{learned && (
-								<>
-									<Link
-										to="/practice"
-										className={buttonVariants({
-											variant: "quiet",
-											size: "inline",
-										})}
-									>
-										Practice
-									</Link>
-									<Link
-										to="/games"
-										className={buttonVariants({
-											variant: "quiet",
-											size: "inline",
-										})}
-									>
-										Games
-									</Link>
-								</>
-							)}
+						next ? (
+							<Link
+								to="/lessons/$lessonId"
+								params={{ lessonId: next.id }}
+								className={buttonVariants({ size: "inline" })}
+							>
+								Start lesson {next.id}
+							</Link>
+						) : (
 							<Link
 								to="/lessons"
-								className={buttonVariants({
-									variant: next ? "quiet" : "primary",
-									size: "inline",
-								})}
+								className={buttonVariants({ size: "inline" })}
 							>
-								Lessons
+								See all lessons
 							</Link>
-							{next && (
-								<Link
-									to="/lessons/$lessonId"
-									params={{ lessonId: next.id }}
-									className={buttonVariants({ size: "inline" })}
-								>
-									Start lesson {next.id}
-								</Link>
-							)}
-						</>
+						)
 					) : (
 						<Link to="/profile" className={buttonVariants({ size: "inline" })}>
 							Start

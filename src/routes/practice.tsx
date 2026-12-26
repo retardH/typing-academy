@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { PageHeader } from "#/components/page-header";
 import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { activeProfile, type Profile } from "#/domain/progress/progress";
@@ -32,12 +33,7 @@ function PracticePage() {
 function PracticeLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<main className="mx-auto grid max-w-5xl gap-6 p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<h1 className="font-display text-4xl">Practice</h1>
-				<Link to="/" className="rounded-md text-lg underline">
-					Home
-				</Link>
-			</div>
+			<PageHeader title="Practice" />
 			{children}
 		</main>
 	);

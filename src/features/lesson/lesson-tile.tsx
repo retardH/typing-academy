@@ -15,11 +15,11 @@ export function LessonTile({ lesson, profile }: LessonTileProps) {
 	const label = (
 		<>
 			<span className="font-display text-2xl leading-none">{lesson.id}</span>
-			<span className="leading-tight">{lesson.title}</span>
+			<span className="text-[0.95rem] leading-tight">{lesson.title}</span>
 		</>
 	);
 	const shape =
-		"grid h-full min-h-28 content-between justify-items-center gap-1 rounded-2xl p-3 text-center";
+		"grid h-full min-h-28 content-between justify-items-center rounded-2xl px-2 py-2 text-center";
 
 	if (!isOpen(profile, lesson.id))
 		return (
@@ -38,7 +38,7 @@ export function LessonTile({ lesson, profile }: LessonTileProps) {
 			params={{ lessonId: lesson.id }}
 			className={cn(
 				shape,
-				"pb-4 text-ink transition-[translate] duration-75 active:translate-y-0.5 forced-colors:border-2",
+				"pb-3 text-ink transition-[translate] duration-75 active:translate-y-0.5 forced-colors:border-2",
 				isNext
 					? "bg-yellow shadow-[inset_0_-6px_0_var(--yellow-deep)]"
 					: "bg-cap shadow-[inset_0_-6px_0_var(--cap-deep)] hover:bg-white",
