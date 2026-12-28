@@ -1,13 +1,12 @@
 import type Phaser from "phaser";
 import type { TypingSession } from "#/domain/typing/session";
+import { LABEL, paintLabel } from "#/games/shared/label";
 import { BURST, paintBurst, VIEW } from "#/games/shared/pictures";
 import { GameScene, type SceneOptions, startScene } from "#/games/shared/scene";
 import {
 	CELL_COLOURS,
 	FLAME,
-	LABEL,
 	paintFlame,
-	paintLabel,
 	paintRing,
 	paintStar,
 	RING,
@@ -58,7 +57,6 @@ class RescueScene extends GameScene {
 	private ring?: Phaser.GameObjects.Image;
 	private flame?: Phaser.GameObjects.Image;
 	private shields = MAX_SHIELDS;
-	private failed = false;
 	/** Runs only while the learner can type. */
 	private clock = 0;
 
@@ -70,16 +68,8 @@ class RescueScene extends GameScene {
 	}
 
 	preload() {
-		this.load.on("loaderror", () => {
-			this.failed = true;
-		});
-		for (const [name, size] of Object.entries(SIZES)) {
-			const pixels = Math.ceil(size * this.zoom);
-			this.load.svg(name, `/assets/cosmic-rescue/${name}.svg`, {
-				width: pixels,
-				height: pixels,
-			});
-		}
+		for (const [name, size] of Object.entries(SIZES))
+			this.loadPicture("cosmic-rescue", name, { width: size, height: size });
 	}
 
 	create() {
@@ -150,10 +140,6 @@ class RescueScene extends GameScene {
 			});
 		}
 		for (const id of gone) this.removeThing(id);
-	}
-
-	private at(units: number) {
-		return units * this.zoom;
 	}
 
 	private moveStars(ms: number) {

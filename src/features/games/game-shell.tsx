@@ -39,13 +39,15 @@ type GameShellProps = GameRunProps & {
 	status: (state: {
 		/** How many targets are done. */
 		completed: number;
-		/** The last key, if it was wrong. */
-		missed: string | null;
+		/** The last key was wrong. */
+		missed: boolean;
 		over: boolean;
 	}) => ReactNode;
 	headline: string;
 	/** What was completed, such as "balloons popped". */
 	countLabel: (count: number) => string;
+	/** Backspace lets go of a word. Otherwise it does nothing. */
+	canLetGo?: boolean;
 };
 
 /** The frame round a game, with loading, pausing, sound and results. */
@@ -57,6 +59,7 @@ export function GameShell({
 	status,
 	headline,
 	countLabel,
+	canLetGo = false,
 	onAgain,
 	onChange,
 }: GameShellProps) {
@@ -66,7 +69,7 @@ export function GameShell({
 	const [playing, setPlaying] = useState(false);
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [completed, setCompleted] = useState(0);
-	const [missed, setMissed] = useState<string | null>(null);
+	const [missed, setMissed] = useState(false);
 	const [result, setResult] = useState<SessionResult | null>(null);
 	const { sound, motion } = useProgress().progress.settings;
 	const screen = useRef<HTMLDivElement>(null);
@@ -90,10 +93,10 @@ export function GameShell({
 		if (!screen.current) return;
 		const unsubscribe = session.on((event) => {
 			if (event.type === "mistake") {
-				setMissed(event.char);
+				setMissed(true);
 				playSound("mistake");
 			}
-			if (event.type === "correct") setMissed(null);
+			if (event.type === "correct") setMissed(false);
 			if (event.type === "targetCompleted") {
 				setCompleted((count) => count + 1);
 				playSound("pop");
@@ -105,7 +108,7 @@ export function GameShell({
 			if (event.type === "finished") done(event.result);
 		});
 		const disconnect = connectKeyboard(session, {
-			onBackspace: () => session.release(),
+			onBackspace: canLetGo ? () => session.release() : undefined,
 		});
 		const game = start(screen.current, {
 			reducedMotion: isMotionReduced(),
@@ -117,7 +120,7 @@ export function GameShell({
 			disconnect();
 			game.destroy();
 		};
-	}, [session, start]);
+	}, [session, start, canLetGo]);
 
 	function play() {
 		prepareSounds();
@@ -165,7 +168,11 @@ export function GameShell({
 				</div>
 				{/* As wide as the screen above, whichever buttons it holds. */}
 				<div className="flex min-h-14 w-0 min-w-full flex-wrap items-center gap-4 px-1 pt-4">
-					{status({ completed, missed, over: result !== null })}
+					{status({
+						completed,
+						missed,
+						over: result !== null,
+					})}
 					<Button
 						variant="quiet"
 						onClick={() => changeSettings({ sound: !sound })}

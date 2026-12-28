@@ -12,6 +12,9 @@ export type SceneOptions = {
 
 /** What the scenes of every game need. */
 export abstract class GameScene extends Phaser.Scene {
+	/** A picture did not load. Known from `create` on. */
+	protected failed = false;
+
 	constructor(
 		key: string,
 		/** Canvas pixels in one unit of `VIEW`. */
@@ -19,6 +22,23 @@ export abstract class GameScene extends Phaser.Scene {
 		private readonly reducedMotion: boolean,
 	) {
 		super(key);
+	}
+
+	/** Turns units of `VIEW` into canvas pixels. */
+	protected at(units: number) {
+		return units * this.zoom;
+	}
+
+	/** Call from `preload`. The texture has the file's name. */
+	protected loadPicture(folder: string, name: string, size: Size) {
+		if (this.load.listenerCount("loaderror") === 0)
+			this.load.on("loaderror", () => {
+				this.failed = true;
+			});
+		this.load.svg(name, `/assets/${folder}/${name}.svg`, {
+			width: Math.ceil(this.at(size.width)),
+			height: Math.ceil(this.at(size.height)),
+		});
 	}
 
 	/** Makes a texture by drawing in the units of `VIEW`. */
@@ -36,6 +56,19 @@ export abstract class GameScene extends Phaser.Scene {
 		texture.context.scale(this.zoom, this.zoom);
 		draw(texture.context);
 		texture.refresh();
+	}
+
+	/** Spreads pictures along the way, and brings them round again. */
+	protected scroll(
+		images: Phaser.GameObjects.Image[],
+		size: number,
+		moved: number,
+	) {
+		const width = VIEW.width + size * 2;
+		for (const [index, image] of images.entries()) {
+			const x = (index * width) / images.length - moved;
+			image.setX(this.at((((x % width) + width) % width) - size));
+		}
 	}
 
 	/** Shows a texture made with `paintBurst` for a moment. */

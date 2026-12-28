@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { INK } from "#/games/shared/pictures";
 import { contrast } from "#/lib/contrast";
-import { PLATES } from "./pictures";
+import { PLATES } from "./label";
+import { INK } from "./pictures";
 
 // WCAG AAA asks for 7.
 test.each(

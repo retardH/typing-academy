@@ -3,7 +3,12 @@ import { type ReactNode, useId } from "react";
 import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { GameLayout } from "#/features/games/game-page";
-import { BalloonPicture, RescuePicture } from "#/features/games/game-pictures";
+import {
+	BalloonPicture,
+	FrogPicture,
+	RescuePicture,
+	TurboPicture,
+} from "#/features/games/game-pictures";
 import { pageTitle } from "#/lib/page-title";
 
 export const Route = createFileRoute("/games/")({
@@ -23,11 +28,25 @@ function GamesPage() {
 					<BalloonPicture />
 				</GameCard>
 				<GameCard
+					title="Frog Hop"
+					about="Type short patterns. Opens after lesson 2."
+					to="/games/frog-hop"
+				>
+					<FrogPicture />
+				</GameCard>
+				<GameCard
 					title="Cosmic Rescue"
 					about="Type whole words. Opens after lesson 4."
 					to="/games/cosmic-rescue"
 				>
 					<RescuePicture />
+				</GameCard>
+				<GameCard
+					title="Turbo Typers"
+					about="Type lines of words. Opens after lesson 4."
+					to="/games/turbo-typers"
+				>
+					<TurboPicture />
 				</GameCard>
 			</div>
 		</GameLayout>

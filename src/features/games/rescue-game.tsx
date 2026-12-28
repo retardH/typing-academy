@@ -1,9 +1,7 @@
 import { Shield } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Stripes } from "#/components/stripes";
 import { TypingLine } from "#/components/typing-line";
 import { createRandom } from "#/domain/challenges/random";
-import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -87,14 +85,13 @@ export function RescueGame({
 			{...run}
 			session={session}
 			start={start}
+			canLetGo
 			profileId={profile.id}
 			headline={robot === "safe" ? "Robot rescued!" : "Good flying!"}
 			countLabel={(count) => (count === 1 ? "word typed" : "words typed")}
 			background={<div className="absolute inset-0 bg-[#1f2350]" />}
 			status={({ completed, missed, over }) =>
-				over ? (
-					<Stripes className="h-7 w-24 shrink-0 -skew-x-20 overflow-hidden rounded-sm" />
-				) : (
+				!over && (
 					<div className="flex min-w-72 flex-1 items-center gap-4">
 						<div className="shrink-0">
 							<p className="font-bold text-lg leading-tight">
@@ -112,17 +109,15 @@ export function RescueGame({
 									<TypingLine
 										text={word.text}
 										typed={word.typed}
-										missed={missed !== null}
+										missed={missed}
 										still
 									/>
 								</div>
 							) : (
 								<p aria-live="polite">
-									{missed !== null
-										? `Nearly. No word starts with ${keyLabel(missed)}.`
-										: robot === "coming"
-											? "Type the word to save the robot."
-											: "Type a word you can see."}
+									{robot === "coming"
+										? "Type the word to save the robot."
+										: "Type a word you can see."}
 								</p>
 							)}
 						</div>

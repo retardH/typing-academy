@@ -21,7 +21,9 @@ export default defineConfig({
 				{ path: "/practice" },
 				{ path: "/games" },
 				{ path: "/games/balloon-pop" },
+				{ path: "/games/frog-hop" },
 				{ path: "/games/cosmic-rescue" },
+				{ path: "/games/turbo-typers" },
 				...lessons.map(({ id }) => ({ path: `/lessons/${id}` })),
 			],
 			prerender: {

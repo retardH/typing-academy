@@ -1,4 +1,4 @@
-import { gameFont } from "./pictures";
+import { gameFont, lineFont } from "./pictures";
 import type { SceneOptions } from "./scene";
 
 /** Starts a game inside `parent`. */
@@ -23,10 +23,12 @@ export function createStart(
 		let game: PhaserGame | null = null;
 		let destroyed = false;
 
-		// A canvas does not wait for fonts. Without this one, another is used.
-		const font = document.fonts.load(gameFont(16)).catch(() => []);
+		// A canvas does not wait for fonts. Without these, others are used.
+		const fonts = Promise.all(
+			[gameFont(16), lineFont(16)].map((font) => document.fonts.load(font)),
+		).catch(() => []);
 
-		Promise.all([load(), font])
+		Promise.all([load(), fonts])
 			.then(([start]) => {
 				if (!destroyed) game = start(parent, options);
 			})

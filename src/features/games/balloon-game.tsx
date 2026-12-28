@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { Stripes } from "#/components/stripes";
 import { createRandom } from "#/domain/challenges/random";
-import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -77,27 +75,15 @@ export function BalloonGame({
 					className="absolute inset-0 size-full bg-[#cfeffc]"
 				/>
 			}
-			status={({ completed, missed, over }) => (
-				<>
-					<Stripes className="h-7 w-24 shrink-0 -skew-x-20 overflow-hidden rounded-sm" />
-					{!over && (
-						<div className="flex min-w-48 flex-1 flex-wrap gap-x-4 text-lg">
-							<p className="font-bold">
-								{mode === "adventure"
-									? `Wave ${wave} of ${WAVES}`
-									: `${completed} of ${RELAXED_POPS} popped`}
-							</p>
-							<p aria-live="polite">
-								{missed !== null && (
-									<span className="inline-block rounded-lg bg-red-light px-3">
-										Nearly. No balloon has {keyLabel(missed)}.
-									</span>
-								)}
-							</p>
-						</div>
-					)}
-				</>
-			)}
+			status={({ completed, over }) =>
+				!over && (
+					<p className="font-bold text-lg">
+						{mode === "adventure"
+							? `Wave ${wave} of ${WAVES}`
+							: `${completed} of ${RELAXED_POPS} popped`}
+					</p>
+				)
+			}
 		/>
 	);
 }

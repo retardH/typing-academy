@@ -21,6 +21,8 @@ type ExerciseOptions = {
 	seed: number;
 	/** Shortest and longest word to use. */
 	wordLength?: [min: number, max: number];
+	/** The most characters in a line. */
+	lineLength?: number;
 };
 
 /** The listed words that can be typed with these keys. */
@@ -38,7 +40,13 @@ export function wordsFor(
 
 /** Writes lines to type. Real words are mixed with patterns when few fit. */
 export function generateLines(options: ExerciseOptions): string[] {
-	const { kind, lines, seed, wordLength } = options;
+	const {
+		kind,
+		lines,
+		seed,
+		wordLength,
+		lineLength = MAX_LINE_LENGTH,
+	} = options;
 	const random = createRandom(seed);
 	const keys = options.keys.replaceAll(" ", "");
 	if (!keys) throw new Error("An exercise needs at least one key");
@@ -60,7 +68,7 @@ export function generateLines(options: ExerciseOptions): string[] {
 	while (result.length < lines) {
 		const item = nextItem();
 		used.push(item);
-		if (line && line.length + 1 + item.length > MAX_LINE_LENGTH) {
+		if (line && line.length + 1 + item.length > lineLength) {
 			result.push(line);
 			line = item;
 		} else line = line ? `${line} ${item}` : item;

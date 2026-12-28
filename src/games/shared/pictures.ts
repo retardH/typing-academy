@@ -9,6 +9,10 @@ export const INK = "#2a2433";
 export const gameFont = (size: number) =>
 	`700 ${size}px "Atkinson Hyperlegible Next", sans-serif`;
 
+/** The font of the lessons' screen, where every letter is as wide as a space. */
+export const lineFont = (size: number) =>
+	`700 ${size}px "Atkinson Hyperlegible Mono", monospace`;
+
 export const BURST: Size = { width: 260, height: 260 };
 
 /** Drops flying out from the middle, in two colours. */

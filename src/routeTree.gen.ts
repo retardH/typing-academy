@@ -19,6 +19,8 @@ import { Route as StylesRouteImport } from './routes/styles'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesBalloonPopRouteImport } from './routes/games.balloon-pop'
 import { Route as GamesCosmicRescueRouteImport } from './routes/games.cosmic-rescue'
+import { Route as GamesFrogHopRouteImport } from './routes/games.frog-hop'
+import { Route as GamesTurboTypersRouteImport } from './routes/games.turbo-typers'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons_.$lessonId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +73,16 @@ const GamesCosmicRescueRoute = GamesCosmicRescueRouteImport.update({
   path: '/games/cosmic-rescue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesFrogHopRoute = GamesFrogHopRouteImport.update({
+  id: '/games/frog-hop',
+  path: '/games/frog-hop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesTurboTypersRoute = GamesTurboTypersRouteImport.update({
+  id: '/games/turbo-typers',
+  path: '/games/turbo-typers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
   id: '/lessons_/$lessonId',
   path: '/lessons/$lessonId',
@@ -87,6 +99,8 @@ export interface FileRoutesByFullPath {
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
+  '/games/frog-hop': typeof GamesFrogHopRoute
+  '/games/turbo-typers': typeof GamesTurboTypersRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/games/': typeof GamesIndexRoute
 }
@@ -100,6 +114,8 @@ export interface FileRoutesByTo {
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
+  '/games/frog-hop': typeof GamesFrogHopRoute
+  '/games/turbo-typers': typeof GamesTurboTypersRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/games': typeof GamesIndexRoute
 }
@@ -114,6 +130,8 @@ export interface FileRoutesById {
   '/styles': typeof StylesRoute
   '/games/balloon-pop': typeof GamesBalloonPopRoute
   '/games/cosmic-rescue': typeof GamesCosmicRescueRoute
+  '/games/frog-hop': typeof GamesFrogHopRoute
+  '/games/turbo-typers': typeof GamesTurboTypersRoute
   '/lessons_/$lessonId': typeof LessonsLessonIdRoute
   '/games/': typeof GamesIndexRoute
 }
@@ -129,6 +147,8 @@ export interface FileRouteTypes {
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
+    | '/games/frog-hop'
+    | '/games/turbo-typers'
     | '/lessons/$lessonId'
     | '/games/'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +162,8 @@ export interface FileRouteTypes {
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
+    | '/games/frog-hop'
+    | '/games/turbo-typers'
     | '/lessons/$lessonId'
     | '/games'
   id:
@@ -155,6 +177,8 @@ export interface FileRouteTypes {
     | '/styles'
     | '/games/balloon-pop'
     | '/games/cosmic-rescue'
+    | '/games/frog-hop'
+    | '/games/turbo-typers'
     | '/lessons_/$lessonId'
     | '/games/'
   fileRoutesById: FileRoutesById
@@ -169,6 +193,8 @@ export interface RootRouteChildren {
   StylesRoute: typeof StylesRoute
   GamesBalloonPopRoute: typeof GamesBalloonPopRoute
   GamesCosmicRescueRoute: typeof GamesCosmicRescueRoute
+  GamesFrogHopRoute: typeof GamesFrogHopRoute
+  GamesTurboTypersRoute: typeof GamesTurboTypersRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
   GamesIndexRoute: typeof GamesIndexRoute
 }
@@ -245,6 +271,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesCosmicRescueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/frog-hop': {
+      id: '/games/frog-hop'
+      path: '/games/frog-hop'
+      fullPath: '/games/frog-hop'
+      preLoaderRoute: typeof GamesFrogHopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/turbo-typers': {
+      id: '/games/turbo-typers'
+      path: '/games/turbo-typers'
+      fullPath: '/games/turbo-typers'
+      preLoaderRoute: typeof GamesTurboTypersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons_/$lessonId': {
       id: '/lessons_/$lessonId'
       path: '/lessons/$lessonId'
@@ -265,6 +305,8 @@ const rootRouteChildren: RootRouteChildren = {
   StylesRoute: StylesRoute,
   GamesBalloonPopRoute: GamesBalloonPopRoute,
   GamesCosmicRescueRoute: GamesCosmicRescueRoute,
+  GamesFrogHopRoute: GamesFrogHopRoute,
+  GamesTurboTypersRoute: GamesTurboTypersRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
   GamesIndexRoute: GamesIndexRoute,
 }
