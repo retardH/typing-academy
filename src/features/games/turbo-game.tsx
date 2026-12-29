@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRandom } from "#/domain/challenges/random";
+import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -11,6 +12,7 @@ import {
 	RELAXED_LINES,
 } from "#/games/turbo-typers/round";
 import { playSound } from "#/platform/sound";
+import { GameMessage } from "./game-message";
 import { type GameRunProps, GameShell } from "./game-shell";
 
 type TurboGameProps = GameRunProps & {
@@ -68,13 +70,16 @@ export function TurboGame({
 					className="absolute inset-0 size-full bg-[#2fc06c]"
 				/>
 			}
-			status={({ completed, over }) =>
+			status={({ completed, expected, over }) =>
 				!over && (
-					<p className="font-bold text-lg">
-						{mode === "adventure"
-							? `Lap ${lap} of ${LAPS}`
-							: `${completed} of ${RELAXED_LINES} lines`}
-					</p>
+					<GameMessage
+						progress={
+							mode === "adventure"
+								? `Lap ${lap} of ${LAPS}`
+								: `${completed} of ${RELAXED_LINES} lines`
+						}
+						nearly={expected !== null && `Press ${keyLabel(expected)}.`}
+					/>
 				)
 			}
 		/>

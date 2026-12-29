@@ -2,6 +2,7 @@ import { Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 import { TypingLine } from "#/components/typing-line";
 import { createRandom } from "#/domain/challenges/random";
+import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -109,15 +110,17 @@ export function RescueGame({
 									<TypingLine
 										text={word.text}
 										typed={word.typed}
-										missed={missed}
+										missed={missed !== null}
 										still
 									/>
 								</div>
 							) : (
 								<p aria-live="polite">
-									{robot === "coming"
-										? "Type the word to save the robot."
-										: "Type a word you can see."}
+									{missed !== null
+										? `Nearly. No word starts with ${keyLabel(missed)}.`
+										: robot === "coming"
+											? "Type the word to save the robot."
+											: "Type a word you can see."}
 								</p>
 							)}
 						</div>

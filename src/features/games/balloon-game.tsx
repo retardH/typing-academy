@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRandom } from "#/domain/challenges/random";
+import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -11,6 +12,7 @@ import {
 import type { Level, Mode } from "#/games/shared/difficulty";
 import { createStart } from "#/games/shared/mount";
 import { playSound } from "#/platform/sound";
+import { GameMessage } from "./game-message";
 import { type GameRunProps, GameShell } from "./game-shell";
 
 export type BalloonGameProps = GameRunProps & {
@@ -75,13 +77,16 @@ export function BalloonGame({
 					className="absolute inset-0 size-full bg-[#cfeffc]"
 				/>
 			}
-			status={({ completed, over }) =>
+			status={({ completed, missed, over }) =>
 				!over && (
-					<p className="font-bold text-lg">
-						{mode === "adventure"
-							? `Wave ${wave} of ${WAVES}`
-							: `${completed} of ${RELAXED_POPS} popped`}
-					</p>
+					<GameMessage
+						progress={
+							mode === "adventure"
+								? `Wave ${wave} of ${WAVES}`
+								: `${completed} of ${RELAXED_POPS} popped`
+						}
+						nearly={missed !== null && `No balloon has ${keyLabel(missed)}.`}
+					/>
 				)
 			}
 		/>

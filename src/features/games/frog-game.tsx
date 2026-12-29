@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRandom } from "#/domain/challenges/random";
+import { keyLabel } from "#/domain/curriculum/keyboard";
 import { weakLearnedKeys } from "#/domain/practice/practice";
 import type { Profile } from "#/domain/progress/progress";
 import { createTypingSession } from "#/domain/typing/session";
@@ -7,6 +8,7 @@ import { createFrogRound, RELAXED_HOPS, WAVES } from "#/games/frog-hop/round";
 import type { Level, Mode } from "#/games/shared/difficulty";
 import { createStart } from "#/games/shared/mount";
 import { playSound } from "#/platform/sound";
+import { GameMessage } from "./game-message";
 import { type GameRunProps, GameShell } from "./game-shell";
 
 type FrogGameProps = GameRunProps & {
@@ -65,13 +67,16 @@ export function FrogGame({
 					className="absolute inset-0 size-full bg-[#a9dff0]"
 				/>
 			}
-			status={({ completed, over }) =>
+			status={({ completed, expected, over }) =>
 				!over && (
-					<p className="font-bold text-lg">
-						{mode === "adventure"
-							? `Wave ${wave} of ${WAVES}`
-							: `${completed} of ${RELAXED_HOPS} hops`}
-					</p>
+					<GameMessage
+						progress={
+							mode === "adventure"
+								? `Wave ${wave} of ${WAVES}`
+								: `${completed} of ${RELAXED_HOPS} hops`
+						}
+						nearly={expected !== null && `Press ${keyLabel(expected)}.`}
+					/>
 				)
 			}
 		/>

@@ -84,10 +84,10 @@ export const assets: AssetEntry[] = [
 	{
 		name: "Racing Pack",
 		author: "Kenney",
-		sourceUrl: "https://opengameart.org/content/racing-pack",
+		sourceUrl: "https://kenney.nl/assets/racing-pack",
 		license: "CC0-1.0",
 		licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-		checkedOn: "2026-12-27",
+		checkedOn: "2026-12-28",
 		files: [
 			"public/assets/turbo-typers/car-1.svg",
 			"public/assets/turbo-typers/car-2.svg",

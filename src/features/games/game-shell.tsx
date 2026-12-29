@@ -39,8 +39,10 @@ type GameShellProps = GameRunProps & {
 	status: (state: {
 		/** How many targets are done. */
 		completed: number;
-		/** The last key was wrong. */
-		missed: boolean;
+		/** The last key, if it was wrong. */
+		missed: string | null;
+		/** What it should have been, when only one key was right. */
+		expected: string | null;
 		over: boolean;
 	}) => ReactNode;
 	headline: string;
@@ -69,7 +71,10 @@ export function GameShell({
 	const [playing, setPlaying] = useState(false);
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [completed, setCompleted] = useState(0);
-	const [missed, setMissed] = useState(false);
+	const [mistake, setMistake] = useState<{
+		char: string;
+		expected: string | null;
+	} | null>(null);
 	const [result, setResult] = useState<SessionResult | null>(null);
 	const { sound, motion } = useProgress().progress.settings;
 	const screen = useRef<HTMLDivElement>(null);
@@ -93,10 +98,10 @@ export function GameShell({
 		if (!screen.current) return;
 		const unsubscribe = session.on((event) => {
 			if (event.type === "mistake") {
-				setMissed(true);
+				setMistake(event);
 				playSound("mistake");
 			}
-			if (event.type === "correct") setMissed(false);
+			if (event.type === "correct") setMistake(null);
 			if (event.type === "targetCompleted") {
 				setCompleted((count) => count + 1);
 				playSound("pop");
@@ -170,7 +175,8 @@ export function GameShell({
 				<div className="flex min-h-14 w-0 min-w-full flex-wrap items-center gap-4 px-1 pt-4">
 					{status({
 						completed,
-						missed,
+						missed: mistake?.char ?? null,
+						expected: mistake?.expected ?? null,
 						over: result !== null,
 					})}
 					<Button
