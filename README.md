@@ -16,12 +16,3 @@ pnpm build       # static site in dist/client
 ```
 
 The build pre-renders every page to HTML. Deploy `dist/client` to any static host; `dist/server` is only used during the build. `vercel.json` points Vercel at that folder.
-
-## Specs
-
-- [Product requirements](docs/prd.md)
-- [Architecture](docs/architecture.md)
-- [Curriculum](docs/curriculum.md)
-- [Game design](docs/game-design.md)
-- [Assets](docs/assets.md)
-- [Tasks](docs/tasks.md)

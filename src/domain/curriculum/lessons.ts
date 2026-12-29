@@ -14,7 +14,7 @@ type StagePlan = {
 	lessons: [title: string, newKeys: string][];
 };
 
-/** The order in which lessons bring in keys. See docs/curriculum.md. */
+/** The order in which lessons bring in keys. */
 export const stages: StagePlan[] = [
 	{ title: "First keys", lessons: [["F and J", "fj"]] },
 	{
