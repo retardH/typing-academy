@@ -95,7 +95,7 @@ export function RescueGame({
 				!over && (
 					<div className="flex min-w-72 flex-1 items-center gap-4">
 						<div className="shrink-0">
-							<p className="font-bold text-lg leading-tight">
+							<p className="font-semibold text-lg leading-tight">
 								{robot !== "away"
 									? "Last word!"
 									: mode === "adventure"

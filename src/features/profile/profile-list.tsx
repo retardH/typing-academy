@@ -36,7 +36,9 @@ export function ProfileList({ progress }: { progress: Progress }) {
 						className="flex flex-wrap items-center gap-4"
 					>
 						<AvatarPicture avatar={profile.avatar} />
-						<span className="min-w-40 font-bold text-2xl">{profile.name}</span>
+						<span className="min-w-40 font-semibold text-2xl">
+							{profile.name}
+						</span>
 						{profile.id !== activeProfileId && (
 							<Button
 								aria-label={`Switch to ${profile.name}`}

@@ -5,7 +5,7 @@ import { cn } from "#/lib/utils";
 /** How far each row sits to the right, as on a real keyboard. */
 const INDENTS = ["", "sm:ml-4", "sm:ml-11"];
 
-const SIZE = "size-13 rounded-2xl content-center p-0 font-bold text-xl";
+const SIZE = "size-13 rounded-2xl content-center p-0 font-semibold text-xl";
 
 type KeyPickerProps = {
 	/** The keys that can be picked. The rest are shown flat. */

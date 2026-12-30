@@ -2,7 +2,7 @@ export type AssetEntry = {
 	name: string;
 	author: string;
 	sourceUrl: string;
-	license: "CC0-1.0" | "CC-BY-4.0" | "OFL-1.1" | "original";
+	license: "CC0-1.0" | "CC-BY-4.0" | "original";
 	/** Null only for our own work. */
 	licenseUrl: string | null;
 	checkedOn: string;
@@ -151,44 +151,5 @@ export const assets: AssetEntry[] = [
 		checkedOn: "2026-12-25",
 		files: ["public/assets/sounds/finish.wav"],
 		modifications: "jingles_STEEL02, converted to 22 kHz mono WAV and renamed.",
-	},
-	{
-		name: "Righteous",
-		author: "Astigmatic",
-		sourceUrl: "https://fonts.google.com/specimen/Righteous",
-		license: "OFL-1.1",
-		licenseUrl: "https://openfontlicense.org",
-		checkedOn: "2026-12-23",
-		files: [
-			"public/assets/fonts/righteous.woff2",
-			"public/assets/fonts/righteous-OFL.txt",
-		],
-		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
-	},
-	{
-		name: "Atkinson Hyperlegible Next",
-		author: "The Atkinson Hyperlegible Next Project Authors",
-		sourceUrl: "https://github.com/googlefonts/atkinson-hyperlegible-next",
-		license: "OFL-1.1",
-		licenseUrl: "https://openfontlicense.org",
-		checkedOn: "2026-12-23",
-		files: [
-			"public/assets/fonts/atkinson-hyperlegible-next.woff2",
-			"public/assets/fonts/atkinson-hyperlegible-next-OFL.txt",
-		],
-		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
-	},
-	{
-		name: "Atkinson Hyperlegible Mono",
-		author: "The Atkinson Hyperlegible Mono Project Authors",
-		sourceUrl: "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
-		license: "OFL-1.1",
-		licenseUrl: "https://openfontlicense.org",
-		checkedOn: "2026-12-23",
-		files: [
-			"public/assets/fonts/atkinson-hyperlegible-mono.woff2",
-			"public/assets/fonts/atkinson-hyperlegible-mono-OFL.txt",
-		],
-		modifications: "Latin subset, as packaged by Fontsource 5.3.1. Renamed.",
 	},
 ];

@@ -104,7 +104,7 @@ function KeyCap({ data, coloured, isNext, isMissed, pressed }: KeyCapProps) {
 						y={isLetter ? 28 : 31}
 						textAnchor={isLetter ? "start" : "middle"}
 						className={cn(
-							"font-bold",
+							"font-semibold",
 							finger || isMissed ? "fill-ink" : "fill-ink-soft",
 							isLetter ? "text-[23px]" : "text-[17px]",
 						)}

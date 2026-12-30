@@ -11,7 +11,7 @@ type GameMessageProps = {
 export function GameMessage({ progress, nearly }: GameMessageProps) {
 	return (
 		<div className="flex min-w-48 flex-1 flex-wrap gap-x-4 text-lg">
-			<p className="font-bold">{progress}</p>
+			<p className="font-semibold">{progress}</p>
 			<p aria-live="polite">
 				{nearly && (
 					<span className="inline-block rounded-lg bg-red-light px-3">

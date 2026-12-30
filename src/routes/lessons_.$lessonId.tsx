@@ -33,7 +33,7 @@ function LessonPage() {
 			<h1 className="mb-3 text-center font-display text-2xl">
 				Lesson {lesson.id}: {lesson.title}
 			</h1>
-			<p className="mb-4 hidden text-center font-bold pointer-coarse:block">
+			<p className="mb-4 hidden text-center font-semibold pointer-coarse:block">
 				You need a keyboard with real keys for this.
 			</p>
 			{loaded && canPlay && (

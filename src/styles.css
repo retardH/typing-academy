@@ -3,6 +3,11 @@
 
 @import 'tw-animate-css';
 
+/* Kept at 5.3.1: Righteous 6.0.0 lost its kerning, which spreads out "Ty". */
+@import '@fontsource/righteous/latin.css';
+@import '@fontsource-variable/lexend/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
+
 /* Extra movement needs both the computer and our own setting to allow it. */
 @custom-variant motion-safe {
   @media (prefers-reduced-motion: no-preference) {
@@ -10,27 +15,6 @@
       @slot;
     }
   }
-}
-
-@font-face {
-  font-family: 'Righteous';
-  src: url('/assets/fonts/righteous.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible Next';
-  src: url('/assets/fonts/atkinson-hyperlegible-next.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible Mono';
-  src: url('/assets/fonts/atkinson-hyperlegible-mono.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
 }
 
 /* The palette. styles.test.ts checks the contrast of the pairs we use.
@@ -99,9 +83,9 @@
 }
 
 @theme inline {
-  --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Lexend Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Righteous', ui-rounded, system-ui, sans-serif;
-  --font-screen: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-screen: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
 
   --color-teal: var(--teal);
   --color-teal-deep: var(--teal-deep);
@@ -182,6 +166,13 @@
     min-height: 100dvh;
     line-height: 1.5;
     font-size-adjust: from-font;
+  }
+
+  /* Lexend is never heavier than semibold. The browser's own style for these
+     is bold. */
+  b,
+  strong {
+    font-weight: 600;
   }
 
   h1,

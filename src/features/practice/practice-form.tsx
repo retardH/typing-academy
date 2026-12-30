@@ -112,7 +112,7 @@ export function PracticeForm({
 						onPick={() => setNeedsKey(false)}
 					/>
 					{needsKey && (
-						<p id="needs-key" role="alert" className="mt-3 font-bold">
+						<p id="needs-key" role="alert" className="mt-3 font-semibold">
 							Pick at least one key first.
 						</p>
 					)}

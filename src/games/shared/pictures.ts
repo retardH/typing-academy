@@ -7,11 +7,11 @@ export const INK = "#2a2433";
 
 /** The page's reading font, which keeps similar letters distinct. */
 export const gameFont = (size: number) =>
-	`700 ${size}px "Atkinson Hyperlegible Next", sans-serif`;
+	`600 ${size}px "Lexend Variable", sans-serif`;
 
 /** The font of the lessons' screen, where every letter is as wide as a space. */
 export const lineFont = (size: number) =>
-	`700 ${size}px "Atkinson Hyperlegible Mono", monospace`;
+	`700 ${size}px "Atkinson Hyperlegible Mono Variable", monospace`;
 
 export const BURST: Size = { width: 260, height: 260 };
 

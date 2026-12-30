@@ -11,12 +11,10 @@ export const Route = createFileRoute("/about")({
 });
 
 /**
- * Our own work needs no credit. The fonts' licence asks for its text to be
- * shipped with them, and it is, in public/assets/fonts.
+ * Our own work needs no credit. The fonts come from packages, so their licences
+ * are in licences.txt with the rest.
  */
-const credited = assets.filter(
-	({ license }) => license !== "original" && license !== "OFL-1.1",
-);
+const credited = assets.filter(({ license }) => license !== "original");
 
 function AboutPage() {
 	return (

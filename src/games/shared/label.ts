@@ -1,7 +1,7 @@
 import { gameFont, INK, type Size } from "./pictures";
 
 /** Room for the longest word, with the bracket round it. */
-export const LABEL: Size = { width: 320, height: 124 };
+export const LABEL: Size = { width: 340, height: 124 };
 
 /** What words are written on. */
 export const PLATES = { open: "#fbf7ec", locked: "#fbcb45" };

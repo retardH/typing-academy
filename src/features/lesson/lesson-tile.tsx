@@ -50,7 +50,7 @@ export function LessonTile({ lesson, profile }: LessonTileProps) {
 					<Stars earned={stars} />
 				</span>
 			) : (
-				<span className="font-bold text-sm">
+				<span className="font-semibold text-sm">
 					{isNext ? "Next" : isSkipped ? "Skipped" : "Open"}
 				</span>
 			)}

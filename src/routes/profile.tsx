@@ -27,7 +27,7 @@ function ProfilePage() {
 		<main className="mx-auto grid max-w-5xl gap-6 p-6">
 			<PageHeader title="Your profile" />
 			{!canSave && (
-				<p className="font-bold text-lg">
+				<p className="font-semibold text-lg">
 					This browser is not letting us save. You can still type, but your
 					progress will be gone when you close the page.
 				</p>
@@ -80,7 +80,7 @@ function EditProfile({ profile }: { profile: Profile }) {
 			}}
 		>
 			<Button type="submit">Save</Button>
-			<p aria-live="polite" className="font-bold text-lg">
+			<p aria-live="polite" className="font-semibold text-lg">
 				{saved && "Saved."}
 			</p>
 		</ProfileForm>

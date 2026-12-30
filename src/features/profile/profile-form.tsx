@@ -57,7 +57,7 @@ export function ProfileForm({
 							className="capitalize"
 						>
 							<AvatarPicture avatar={avatar} />
-							<span className="peer-checked:font-bold">{avatar}</span>
+							<span className="peer-checked:font-semibold">{avatar}</span>
 						</Choice>
 					))}
 				</div>

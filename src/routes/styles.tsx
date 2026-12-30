@@ -41,7 +41,7 @@ function Styles() {
 			<Sample title="Type">
 				<div className="grid gap-2 text-2xl">
 					<p className="font-display text-4xl">Righteous for headings</p>
-					<p>Atkinson Hyperlegible Next for reading. I l 1 | O 0 o</p>
+					<p>Lexend for reading. I l 1 | O 0 o</p>
 					<p className="font-screen">
 						Atkinson Mono for the screen. I l 1 | O 0 o
 					</p>

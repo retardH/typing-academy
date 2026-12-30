@@ -1,3 +1,6 @@
+import displayFont from "@fontsource/righteous/files/righteous-latin-400-normal.woff2?url";
+import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+import sansFont from "@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
 	createRootRoute,
@@ -52,15 +55,11 @@ export const Route = createRootRoute({
 				rel: "manifest",
 				href: "/assets/site.webmanifest",
 			},
-			...[
-				"righteous",
-				"atkinson-hyperlegible-next",
-				"atkinson-hyperlegible-mono",
-			].map((font) => ({
+			...[displayFont, sansFont, monoFont].map((href) => ({
 				rel: "preload",
 				as: "font",
 				type: "font/woff2",
-				href: `/assets/fonts/${font}.woff2`,
+				href,
 				crossOrigin: "anonymous" as const,
 			})),
 			{

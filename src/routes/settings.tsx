@@ -35,7 +35,7 @@ function SettingsPage() {
 		<main className="mx-auto grid max-w-5xl gap-6 p-6">
 			<PageHeader title="Settings" />
 			{!canSave && (
-				<p className="font-bold text-lg">
+				<p className="font-semibold text-lg">
 					This browser is not letting us save. Your choices will last until you
 					close the page.
 				</p>
@@ -128,7 +128,7 @@ function StartOver() {
 				<Button variant="quiet" onClick={() => setAsking(true)}>
 					Delete everything
 				</Button>
-				<p aria-live="polite" className="font-bold text-lg">
+				<p aria-live="polite" className="font-semibold text-lg">
 					{done && "Everything is deleted."}
 				</p>
 			</div>

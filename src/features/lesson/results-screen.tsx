@@ -42,7 +42,7 @@ export function ResultsScreen({
 				</h2>
 				{stars && <Stars earned={stars} />}
 				{isBest && (
-					<p className="font-bold text-[1.125em]">That is your best yet!</p>
+					<p className="font-semibold text-[1.125em]">That is your best yet!</p>
 				)}
 			</div>
 			<div className="grid gap-[0.25em] @3xl:text-left">
