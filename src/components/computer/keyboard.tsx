@@ -1,18 +1,9 @@
 import { useHeldKeys } from "#/components/use-held-keys";
-import { type Finger, fingerFor } from "#/domain/curriculum/keyboard";
+import { fingerFor } from "#/domain/curriculum/keyboard";
 import { cn } from "#/lib/utils";
+import { FINGER_COLOURS } from "./finger-colours";
 import { BOARD_HEIGHT, BOARD_WIDTH, KEYS, type Key, UNIT } from "./layout";
 
-const FINGER_COLOURS: Record<Finger["name"], { face: string; edge: string }> = {
-	little: { face: "fill-orange", edge: "fill-orange-deep" },
-	ring: { face: "fill-yellow", edge: "fill-yellow-deep" },
-	middle: { face: "fill-green", edge: "fill-green-deep" },
-	pointing: { face: "fill-blue", edge: "fill-blue-deep" },
-	thumb: {
-		face: "fill-violet",
-		edge: "fill-violet-deep",
-	},
-};
 const MISSED = { face: "fill-red-light", edge: "fill-red-deep" };
 const BLANK = { face: "fill-blank", edge: "fill-blank-deep" };
 
@@ -127,19 +118,32 @@ function KeyCap({ data, coloured, isNext, isMissed, pressed }: KeyCapProps) {
 	);
 }
 
-/** Light spilling out from under the key to press. */
+/**
+ * A teal ring round the key to press. No finger is teal, and red is only for
+ * mistakes. The white gap keeps the ring apart from the key's own colour.
+ */
 function KeyGlow({ width }: { width: number }) {
 	return (
-		<g className="fill-white motion-safe:animate-pulse">
+		<>
+			<g className="fill-teal motion-safe:animate-pulse">
+				<rect
+					x={-13}
+					y={-12}
+					width={width + 26}
+					height={85}
+					rx={24}
+					opacity={0.35}
+				/>
+				<rect x={-7} y={-6} width={width + 14} height={73} rx={18} />
+			</g>
 			<rect
-				x={-9}
-				y={-8}
-				width={width + 18}
-				height={77}
-				rx={20}
-				opacity={0.45}
+				x={-1}
+				y={0}
+				width={width + 2}
+				height={61}
+				rx={13}
+				className="fill-white"
 			/>
-			<rect x={-4} y={-3} width={width + 8} height={67} rx={15} />
-		</g>
+		</>
 	);
 }

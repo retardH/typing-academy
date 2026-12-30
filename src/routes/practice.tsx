@@ -5,6 +5,7 @@ import { Panel } from "#/components/panel";
 import { buttonVariants } from "#/components/ui/button";
 import { activeProfile, type Profile } from "#/domain/progress/progress";
 import { learnedKeys } from "#/domain/progress/unlock";
+import { FingerGuideButton } from "#/features/finger-guide/finger-guide-button";
 import {
 	type PracticeChoice,
 	PracticeForm,
@@ -32,9 +33,10 @@ function PracticePage() {
 
 function PracticeLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<main className="mx-auto grid max-w-5xl gap-6 p-6">
+		<main className="mx-auto grid max-w-5xl gap-6 p-6 pb-28">
 			<PageHeader title="Practice" />
 			{children}
+			<FingerGuideButton />
 		</main>
 	);
 }

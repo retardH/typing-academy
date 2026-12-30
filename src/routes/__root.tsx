@@ -85,7 +85,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				{children}
 				<TanStackDevtools
 					config={{
-						position: "bottom-right",
+						// The finger guide's button has the other corner.
+						position: "bottom-left",
 					}}
 					plugins={[
 						{

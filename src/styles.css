@@ -188,7 +188,8 @@
   }
 
   /* Focused by code so that it is read out. There is nothing to press. */
-  h1[tabindex='-1'] {
+  h1[tabindex='-1'],
+  h2[tabindex='-1'] {
     outline: none;
   }
 }

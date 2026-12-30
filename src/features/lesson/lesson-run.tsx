@@ -37,6 +37,7 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 	const [results, setResults] = useState<SessionResult[]>([]);
 	const [stage, setStage] = useState<Stage>({ name: "typing" });
 	const part = parts[partIndex];
+	const isNew = Object.keys(profile.lessons).length === 0;
 
 	function finishPart(result: SessionResult) {
 		const scored = part.scored ? [...results, result] : results;
@@ -87,6 +88,7 @@ export function LessonRun({ lesson, profile, onAgain }: LessonRunProps) {
 			heading={`Part ${partIndex + 1} of ${parts.length}: ${part.title}`}
 			lines={part.lines}
 			keys={lesson.keys}
+			guideFirst={partIndex === 0 && isNew}
 			onDone={finishPart}
 		/>
 	);

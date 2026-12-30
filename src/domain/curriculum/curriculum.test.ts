@@ -1,9 +1,16 @@
 import { expect, test } from "vitest";
 import { MAX_LINE_LENGTH } from "#/domain/challenges/generate";
-import { describeFinger, fingerFor, KEY_ROWS } from "./keyboard";
+import { describeFinger, fingerFor, KEY_ROWS, keysFor } from "./keyboard";
 import { buildParts } from "./lesson-parts";
 import { lessonAfter, lessons } from "./lessons";
 import { createLineSession } from "./line-session";
+
+test("each hand's fingers have their own keys, and thumbs share Space", () => {
+	expect(keysFor("left", "pointing")).toBe("rfvtgb");
+	expect(keysFor("right", "pointing")).toBe("yhnujm");
+	expect(keysFor("left", "thumb")).toBe(" ");
+	expect(keysFor("right", "thumb")).toBe(" ");
+});
 
 test("every taught key has a finger", () => {
 	for (const key of `${KEY_ROWS.join("")} `)

@@ -3,15 +3,14 @@ import { Computer } from "#/components/computer/computer";
 import { Keyboard } from "#/components/computer/keyboard";
 import { SiteNav } from "#/components/page-header";
 import { buttonVariants } from "#/components/ui/button";
-import { KEY_ROWS } from "#/domain/curriculum/keyboard";
+import { ALL_KEYS } from "#/domain/curriculum/keyboard";
 import { activeProfile } from "#/domain/progress/progress";
 import { learnedKeys, nextLesson } from "#/domain/progress/unlock";
+import { FingerGuideButton } from "#/features/finger-guide/finger-guide-button";
 import { AvatarPicture } from "#/features/profile/avatar-picture";
 import { useProgress } from "#/features/progress/use-progress";
 
 export const Route = createFileRoute("/")({ component: Home });
-
-const ALL_KEYS = `${KEY_ROWS.join("")} `;
 
 function Home() {
 	const { loaded, progress } = useProgress();
@@ -84,6 +83,7 @@ function Home() {
 				}
 				keyboard={<Keyboard coloured={profile ? learned : ALL_KEYS} />}
 			/>
+			<FingerGuideButton />
 		</main>
 	);
 }

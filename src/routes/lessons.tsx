@@ -9,6 +9,7 @@ import {
 	skipLesson,
 } from "#/domain/progress/progress";
 import { nextLesson } from "#/domain/progress/unlock";
+import { FingerGuideButton } from "#/features/finger-guide/finger-guide-button";
 import { LessonTile } from "#/features/lesson/lesson-tile";
 import { NeedsProfile } from "#/features/profile/needs-profile";
 import { updateProgress, useProgress } from "#/features/progress/use-progress";
@@ -23,7 +24,7 @@ function LessonMap() {
 	const { loaded, progress } = useProgress();
 	const profile = activeProfile(progress);
 	return (
-		<main className="mx-auto grid max-w-5xl gap-6 p-6">
+		<main className="mx-auto grid max-w-5xl gap-6 p-6 pb-28">
 			<PageHeader title="Lessons" />
 			{loaded && !profile && <NeedsProfile />}
 			{loaded && profile && (
@@ -53,6 +54,7 @@ function LessonMap() {
 					</div>
 				</>
 			)}
+			<FingerGuideButton />
 		</main>
 	);
 }

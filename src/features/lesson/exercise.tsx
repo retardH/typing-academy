@@ -13,6 +13,7 @@ import {
 import { createLineSession } from "#/domain/curriculum/line-session";
 import { formatTime } from "#/domain/practice/timer";
 import type { SessionResult } from "#/domain/typing/session";
+import { FingerGuide } from "#/features/finger-guide/finger-guide";
 import { connectKeyboard } from "#/platform/keyboard";
 import { useTimeLeft } from "./use-time-left";
 
@@ -26,6 +27,8 @@ type ExerciseProps = {
 	timeLimitMs?: number | null;
 	/** Lets the learner end early and still see results. */
 	canFinish?: boolean;
+	/** Opens the finger guide before the typing starts. */
+	guideFirst?: boolean;
 	onDone: (result: SessionResult) => void;
 };
 
@@ -36,6 +39,7 @@ export function Exercise({
 	keys,
 	timeLimitMs = null,
 	canFinish = false,
+	guideFirst = false,
 	onDone,
 }: ExerciseProps) {
 	const [session] = useState(() =>
@@ -44,9 +48,14 @@ export function Exercise({
 	const [state, setState] = useState(() => session.getState());
 	const [missed, setMissed] = useState<string | null>(null);
 	const [capsLock, setCapsLock] = useState(false);
+	const [guideOpen, setGuideOpen] = useState(guideFirst);
 	const [otherLayout, setOtherLayout] = useState(false);
 	const timeLeft = useTimeLeft(session, timeLimitMs);
 	const done = useEffectEvent(onDone);
+	const begin = useEffectEvent(() => {
+		session.start();
+		if (guideFirst) session.pause(performance.now());
+	});
 	const typing = useRef<HTMLDivElement>(null);
 	const headingId = useId();
 	const helpId = useId();
@@ -63,7 +72,7 @@ export function Exercise({
 			onCapsLock: setCapsLock,
 			onOtherLayout: () => setOtherLayout(true),
 		});
-		session.start();
+		begin();
 		typing.current?.focus({ preventScroll: true });
 		return () => {
 			unsubscribe();
@@ -75,6 +84,16 @@ export function Exercise({
 		// Also keeps Space from pressing the Pause button that opened the menu.
 		focusTyping();
 		session.resume(performance.now());
+	}
+
+	function openGuide() {
+		setGuideOpen(true);
+		session.pause(performance.now());
+	}
+
+	function closeGuide() {
+		setGuideOpen(false);
+		resume();
 	}
 
 	const finish = () => session.finish(performance.now());
@@ -124,6 +143,9 @@ export function Exercise({
 								Finish
 							</Button>
 						)}
+						<Button variant="quiet" size="inline" onClick={openGuide}>
+							Finger guide
+						</Button>
 						<Button
 							variant="quiet"
 							size="inline"
@@ -143,7 +165,10 @@ export function Exercise({
 					</p>
 				)}
 			</div>
-			{state.status === "paused" && (
+			{state.status === "paused" && guideOpen && (
+				<FingerGuide onClose={closeGuide} />
+			)}
+			{state.status === "paused" && !guideOpen && (
 				<Modal title="Paused" onClose={resume}>
 					<form method="dialog" className="flex flex-wrap gap-4">
 						<Button type="submit">Keep going</Button>
