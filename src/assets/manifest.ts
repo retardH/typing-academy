@@ -15,7 +15,7 @@ export type AssetEntry = {
 export const assets: AssetEntry[] = [
 	{
 		name: "Site icons",
-		author: "Retro Typing Academy",
+		author: "Typing Steps",
 		sourceUrl: "",
 		license: "original",
 		licenseUrl: null,
@@ -33,7 +33,7 @@ export const assets: AssetEntry[] = [
 	},
 	{
 		name: "Background shapes",
-		author: "Retro Typing Academy",
+		author: "Typing Steps",
 		sourceUrl: "",
 		license: "original",
 		licenseUrl: null,
@@ -73,7 +73,7 @@ export const assets: AssetEntry[] = [
 	},
 	{
 		name: "Lost robot",
-		author: "Retro Typing Academy",
+		author: "Typing Steps",
 		sourceUrl: "",
 		license: "original",
 		licenseUrl: null,
@@ -83,7 +83,7 @@ export const assets: AssetEntry[] = [
 	},
 	{
 		name: "Frog and pond",
-		author: "Retro Typing Academy",
+		author: "Typing Steps",
 		sourceUrl: "",
 		license: "original",
 		licenseUrl: null,
@@ -119,7 +119,7 @@ export const assets: AssetEntry[] = [
 	},
 	{
 		name: "Road",
-		author: "Retro Typing Academy",
+		author: "Typing Steps",
 		sourceUrl: "",
 		license: "original",
 		licenseUrl: null,

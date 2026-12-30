@@ -22,7 +22,7 @@ function Home() {
 		<main className="[--around:14.25rem] grid min-h-dvh content-center gap-3.5 px-4 py-4 md:px-0">
 			<SiteNav className="justify-self-center" />
 			<h1 className="text-center font-display text-[clamp(2rem,1rem+3vw,3.5rem)] leading-tight">
-				Retro Typing Academy
+				Typing Steps
 			</h1>
 			<Computer
 				screen={

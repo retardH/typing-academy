@@ -1,6 +1,6 @@
-# Retro Typing Academy
+# Typing Steps
 
-A free, ad-free, retro-styled typing course for beginners. Working title.
+A free, ad-free, retro-styled typing course for beginners.
 
 **Status:** all 20 lessons and free practice work, with a lesson map, players and saved stars. Lessons 2–20 are a draft. The look and feel is in place: run `pnpm dev` and open `/styles` to see every component. Four games work too: Balloon Pop, Frog Hop, Cosmic Rescue and Turbo Typers.
 

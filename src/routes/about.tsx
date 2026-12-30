@@ -26,10 +26,7 @@ function AboutPage() {
 				<h2 id="privacy" className="font-display text-3xl">
 					Privacy
 				</h2>
-				<p>
-					Retro Typing Academy is free. It has no accounts, no ads and no
-					tracking.
-				</p>
+				<p>Typing Steps is free. It has no accounts, no ads and no tracking.</p>
 				<ul className="grid list-disc gap-3 pl-6">
 					<li>
 						<strong>What is saved:</strong> nicknames, characters, lesson
