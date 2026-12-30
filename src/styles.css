@@ -158,7 +158,7 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background font-sans font-light text-foreground;
     /* Drawn in see-through black, so it only darkens the page and light text
        stays readable. */
     background-image: url('/assets/background.svg');
@@ -204,6 +204,8 @@
 @utility font-screen {
   font-family: var(--font-screen);
   font-size-adjust: from-font;
+  /* Only Lexend is light. */
+  font-weight: 400;
 }
 
 /* 80% of the window, or all of a narrow one. The second limit keeps the
