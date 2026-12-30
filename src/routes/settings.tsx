@@ -45,9 +45,7 @@ function SettingsPage() {
 					<Panel aria-label="Choices for every profile" className="grid gap-7">
 						<p className="text-lg">These are for every profile.</p>
 						<fieldset>
-							<legend className="mb-2 font-semibold text-lg">
-								Game sounds
-							</legend>
+							<legend className="mb-2 font-medium text-lg">Game sounds</legend>
 							<div className="flex flex-wrap gap-3">
 								{SOUNDS.map(({ value, label }) => (
 									<Choice
@@ -64,13 +62,13 @@ function SettingsPage() {
 							</div>
 						</fieldset>
 						<fieldset>
-							<legend className="mb-2 font-semibold text-lg">
+							<legend className="mb-2 font-medium text-lg">
 								Starting speed in Adventure games
 							</legend>
 							<LevelChoice />
 						</fieldset>
 						<fieldset aria-describedby="about-motion">
-							<legend className="mb-2 font-semibold text-lg">Movement</legend>
+							<legend className="mb-2 font-medium text-lg">Movement</legend>
 							<div className="flex flex-wrap gap-3">
 								{MOTIONS.map(({ value, label }) => (
 									<Choice

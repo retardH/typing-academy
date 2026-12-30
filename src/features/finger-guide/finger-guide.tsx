@@ -85,13 +85,13 @@ function FingerTable({ active }: { active: Finger | null }) {
 		<table className="order-last col-span-2 whitespace-nowrap text-sm md:order-none md:col-span-1 md:text-base">
 			<thead>
 				<tr className="text-ink-soft text-sm">
-					<th scope="col" className="px-2 md:px-3 text-right font-semibold">
+					<th scope="col" className="px-2 md:px-3 text-right font-medium">
 						Left hand
 					</th>
-					<th scope="col" className="px-2 md:px-3 font-semibold">
+					<th scope="col" className="px-2 md:px-3 font-medium">
 						Finger
 					</th>
-					<th scope="col" className="px-2 md:px-3 text-left font-semibold">
+					<th scope="col" className="px-2 md:px-3 text-left font-medium">
 						Right hand
 					</th>
 				</tr>
@@ -104,7 +104,7 @@ function FingerTable({ active }: { active: Finger | null }) {
 						</td>
 						<th
 							scope="row"
-							className="px-2 md:px-3 text-left font-semibold capitalize"
+							className="px-2 md:px-3 text-left font-medium capitalize"
 						>
 							<span className="flex items-center gap-2">
 								<svg

@@ -82,7 +82,7 @@ export function PracticeForm({
 	return (
 		<form onSubmit={submit} className="grid gap-7">
 			<fieldset>
-				<legend className="mb-2 font-semibold text-lg">
+				<legend className="mb-2 font-medium text-lg">
 					What do you want to practise?
 				</legend>
 				<div className="flex flex-wrap gap-3">
@@ -105,7 +105,7 @@ export function PracticeForm({
 			</fieldset>
 			{kind === "keys" && (
 				<fieldset aria-describedby={needsKey ? "needs-key" : undefined}>
-					<legend className="mb-2 font-semibold text-lg">Pick your keys</legend>
+					<legend className="mb-2 font-medium text-lg">Pick your keys</legend>
 					<KeyPicker
 						learned={learned}
 						initial={initial}
@@ -119,7 +119,7 @@ export function PracticeForm({
 				</fieldset>
 			)}
 			<fieldset>
-				<legend className="mb-2 font-semibold text-lg">For how long?</legend>
+				<legend className="mb-2 font-medium text-lg">For how long?</legend>
 				<div className="flex flex-wrap gap-3">
 					{TIMES.map(({ value, label }) => (
 						<Choice

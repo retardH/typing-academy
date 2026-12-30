@@ -121,7 +121,7 @@ function Playing({
 						onPlay={() => setMode("adventure")}
 					>
 						<fieldset className="mt-5">
-							<legend className="mb-2 font-semibold text-lg">
+							<legend className="mb-2 font-medium text-lg">
 								How fast do you want to start?
 							</legend>
 							<LevelChoice />
