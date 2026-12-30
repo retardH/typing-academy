@@ -14,6 +14,24 @@ export type AssetEntry = {
 /** Every file in public/assets must be listed here; a test checks this. */
 export const assets: AssetEntry[] = [
 	{
+		name: "Site icons",
+		author: "Retro Typing Academy",
+		sourceUrl: "",
+		license: "original",
+		licenseUrl: null,
+		checkedOn: "2026-12-30",
+		files: [
+			"public/assets/android-chrome-192x192.png",
+			"public/assets/android-chrome-512x512.png",
+			"public/assets/apple-touch-icon.png",
+			"public/assets/favicon-16x16.png",
+			"public/assets/favicon-32x32.png",
+			"public/assets/favicon.ico",
+			"public/assets/site.webmanifest",
+		],
+		modifications: "None",
+	},
+	{
 		name: "Background shapes",
 		author: "Retro Typing Academy",
 		sourceUrl: "",

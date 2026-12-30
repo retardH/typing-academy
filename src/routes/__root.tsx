@@ -23,13 +23,34 @@ export const Route = createRootRoute({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
+				// The same as --teal in styles.css and theme_color in site.webmanifest.
+				name: "theme-color",
+				content: "#1a7b86",
+			},
+			{
 				title: SITE_NAME,
 			},
 		],
 		links: [
 			{
 				rel: "icon",
-				href: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E",
+				href: "/assets/favicon.ico",
+				sizes: "48x48",
+			},
+			...["32x32", "16x16"].map((sizes) => ({
+				rel: "icon",
+				type: "image/png",
+				sizes,
+				href: `/assets/favicon-${sizes}.png`,
+			})),
+			{
+				rel: "apple-touch-icon",
+				sizes: "180x180",
+				href: "/assets/apple-touch-icon.png",
+			},
+			{
+				rel: "manifest",
+				href: "/assets/site.webmanifest",
 			},
 			...[
 				"righteous",
